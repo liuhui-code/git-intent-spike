@@ -1,0 +1,16 @@
+# Generated outputs from the future spike implementation.
+/bin/
+/dist/
+/tmp/
+/.git-intent/
+*.test
+coverage.out
+
+# Local credentials and configuration; publish only intentional examples.
+.env
+.env.*
+!.env.example
+
+# Desktop metadata.
+.DS_Store
+Thumbs.db
