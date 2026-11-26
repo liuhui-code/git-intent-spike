@@ -1,0 +1,44 @@
+{
+  "time": "2026-11-26T08:23:44.979951+00:00",
+  "fixture_root": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-crit-ml284o4z",
+  "synthetic_only": true,
+  "human_review_result": "blocked: not performed",
+  "events": [
+    {
+      "time": "2026-11-26T08:21:49.898898+00:00",
+      "cwd": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-crit-ml284o4z/task 中文 space",
+      "argv": [
+        "/private/tmp/git-intent-tools/crit-darwin-amd64",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "crit v0.24.0 (2026-11-20, f28f95b)\nInline code review for AI agent workflows\n",
+      "stderr": ""
+    },
+    {
+      "started_argv": [
+        "/private/tmp/git-intent-tools/crit-darwin-amd64",
+        "review",
+        "--range",
+        "d0d003b2475f50ca3e68da517856d4e06c9a2219..e290e60c92d8529d6b7b2796196be6a9fa937536",
+        "--no-open",
+        "--output",
+        "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-crit-ml284o4z/data-1"
+      ],
+      "cwd": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-crit-ml284o4z/task 中文 space"
+    },
+    {
+      "readiness_error": "<HTTPError 503: 'Service Unavailable'>",
+      "body": "{\"message\":\"Initializing...\",\"status\":\"loading\"}\n"
+    },
+    {
+      "last_status_stdout": "{\n  \"branch\": \"crit-probe\",\n  \"daemon\": {\n    \"pid\": 17450,\n    \"port\": 52303,\n    \"running\": true\n  },\n  \"review_file\": \"/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-crit-ml284o4z/data-1/reviews/aa94686c575e/review.json\",\n  \"review_file_exists\": false,\n  \"sessions\": [\n    {\n      \"args\": null,\n      \"branch\": \"crit-probe\",\n      \"id\": \"aa94686c575e\",\n      \"pid\": 17450,\n      \"port\": 52303,\n      \"review_file\": \"/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-crit-ml284o4z/data-1/reviews/aa94686c575e/review.json\"\n    }\n  ],\n  \"vcs\": \"git\"\n}\n",
+      "last_status_stderr": ""
+    },
+    {
+      "cleanup_exit_code": 0,
+      "stdout": "crit daemon shut down before review was finished.",
+      "stderr": "Started crit daemon at http://localhost:52303 (session aa94686c575e, PID 17450)\napproved: false\n"
+    }
+  ]
+}

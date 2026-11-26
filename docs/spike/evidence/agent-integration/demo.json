@@ -1,0 +1,958 @@
+{
+  "time": "2026-11-26T09:14:51.817632+00:00",
+  "platform": "macOS-26.6.2-x86_64-i386-64bit",
+  "fixture_root": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-agent-lkxmbddc",
+  "binary_sha256": "22e1ca4c4437d85357c2b222dc1736cc200e7865ca6ef3603dfe1faf5acefa9a",
+  "scenarios": [
+    {
+      "name": "normal",
+      "result": "pass"
+    },
+    {
+      "name": "conflict",
+      "result": "pass"
+    }
+  ],
+  "events": [
+    {
+      "time": "2026-11-26T09:14:34.622763+00:00",
+      "argv": [
+        "/Users/liuhui/Documents/code/git-intent-spike/bin/git-intent",
+        "agent",
+        "-C",
+        "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-agent-lkxmbddc/normal/source",
+        "status"
+      ],
+      "cwd": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-agent-lkxmbddc/normal/source",
+      "exit_code": 0,
+      "stdout": {
+        "protocol_version": 1,
+        "action": "status",
+        "command_ok": true,
+        "exit_code": 0,
+        "state": "idle",
+        "reason": "no task exists; begin only in an authorized disposable local-remote fixture",
+        "task": null,
+        "worktree": {
+          "head_commit_oid": "517be8df81801f216624bd94d451d122b84a7805",
+          "clean": true,
+          "changed_paths": [],
+          "unmerged_paths": []
+        },
+        "candidate": null,
+        "feedback": "",
+        "next_actions": [
+          "begin"
+        ],
+        "verified": false,
+        "error": null
+      },
+      "stderr": ""
+    },
+    {
+      "time": "2026-11-26T09:14:35.198998+00:00",
+      "argv": [
+        "/Users/liuhui/Documents/code/git-intent-spike/bin/git-intent",
+        "agent",
+        "-C",
+        "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-agent-lkxmbddc/normal/source",
+        "begin",
+        "normal",
+        "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-agent-lkxmbddc/normal/task 中文 space",
+        "main"
+      ],
+      "cwd": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-agent-lkxmbddc/normal/source",
+      "exit_code": 0,
+      "stdout": {
+        "protocol_version": 1,
+        "action": "begin",
+        "command_ok": true,
+        "exit_code": 0,
+        "state": "ready",
+        "reason": "task worktree created; sync before freezing a candidate",
+        "task": {
+          "task_id": "f237f0d6bf481f56c851d81f",
+          "worktree": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-agent-lkxmbddc/normal/task 中文 space",
+          "branch": "intent/f237f0d6bf481f56c851d81f",
+          "start_head_oid": "517be8df81801f216624bd94d451d122b84a7805",
+          "recorded_state": "ready",
+          "record_path": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-agent-lkxmbddc/normal/source/.git/git-intent/task.json"
+        },
+        "worktree": {
+          "head_commit_oid": "517be8df81801f216624bd94d451d122b84a7805",
+          "clean": true,
+          "changed_paths": [],
+          "unmerged_paths": []
+        },
+        "candidate": null,
+        "feedback": "",
+        "next_actions": [
+          "sync"
+        ],
+        "verified": false,
+        "error": null
+      },
+      "stderr": ""
+    },
+    {
+      "time": "2026-11-26T09:14:38.033812+00:00",
+      "argv": [
+        "/Users/liuhui/Documents/code/git-intent-spike/bin/git-intent",
+        "agent",
+        "-C",
+        "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-agent-lkxmbddc/normal/source",
+        "sync"
+      ],
+      "cwd": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-agent-lkxmbddc/normal/source",
+      "exit_code": 0,
+      "stdout": {
+        "protocol_version": 1,
+        "action": "sync",
+        "command_ok": true,
+        "exit_code": 0,
+        "state": "awaiting_candidate",
+        "reason": "sync completed; clean worktrees, parent ancestry and unchanged local remote refs checked",
+        "task": {
+          "task_id": "f237f0d6bf481f56c851d81f",
+          "worktree": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-agent-lkxmbddc/normal/task 中文 space",
+          "branch": "intent/f237f0d6bf481f56c851d81f",
+          "start_head_oid": "517be8df81801f216624bd94d451d122b84a7805",
+          "recorded_state": "awaiting_candidate",
+          "record_path": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-agent-lkxmbddc/normal/source/.git/git-intent/task.json"
+        },
+        "worktree": {
+          "head_commit_oid": "110c34caad8a9d458133ef51f1ca4217fe07725d",
+          "clean": true,
+          "changed_paths": [],
+          "unmerged_paths": []
+        },
+        "candidate": null,
+        "feedback": "",
+        "next_actions": [
+          "candidate"
+        ],
+        "verified": false,
+        "error": null
+      },
+      "stderr": ""
+    },
+    {
+      "time": "2026-11-26T09:14:39.357311+00:00",
+      "argv": [
+        "/Users/liuhui/Documents/code/git-intent-spike/bin/git-intent",
+        "agent",
+        "-C",
+        "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-agent-lkxmbddc/normal/source",
+        "candidate",
+        "refs/remotes/origin/main",
+        "--",
+        "message.txt"
+      ],
+      "cwd": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-agent-lkxmbddc/normal/source",
+      "exit_code": 0,
+      "stdout": {
+        "protocol_version": 1,
+        "action": "candidate",
+        "command_ok": true,
+        "exit_code": 0,
+        "state": "awaiting_review",
+        "reason": "candidate frozen; review and validation must target this round",
+        "task": {
+          "task_id": "f237f0d6bf481f56c851d81f",
+          "worktree": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-agent-lkxmbddc/normal/task 中文 space",
+          "branch": "intent/f237f0d6bf481f56c851d81f",
+          "start_head_oid": "517be8df81801f216624bd94d451d122b84a7805",
+          "recorded_state": "awaiting_review",
+          "record_path": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-agent-lkxmbddc/normal/source/.git/git-intent/task.json"
+        },
+        "worktree": {
+          "head_commit_oid": "110c34caad8a9d458133ef51f1ca4217fe07725d",
+          "clean": true,
+          "changed_paths": [],
+          "unmerged_paths": []
+        },
+        "candidate": {
+          "round_id": "7e9cac82972646687ec80c2c",
+          "review_base_ref": "refs/remotes/origin/main",
+          "review_base_commit_oid": "20d2fb0cf8ebc8895ad24c81da579a95349f38e9",
+          "review_base_tree_oid": "2815910a6b5fd1b97665c9de8cf9ddf6e7dea954",
+          "candidate_commit_oid": "110c34caad8a9d458133ef51f1ca4217fe07725d",
+          "candidate_tree_oid": "d9398376a8309ed544ecd92263c3f59fc2a0e9a7",
+          "paths": [
+            "message.txt"
+          ],
+          "content_current": true,
+          "validation_passed": false,
+          "validation": null,
+          "review_state": "not_reviewed",
+          "crit_session": ""
+        },
+        "feedback": "",
+        "next_actions": [
+          "validate",
+          "review"
+        ],
+        "verified": false,
+        "error": null
+      },
+      "stderr": ""
+    },
+    {
+      "time": "2026-11-26T09:14:40.570655+00:00",
+      "argv": [
+        "/Users/liuhui/Documents/code/git-intent-spike/bin/git-intent",
+        "agent",
+        "-C",
+        "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-agent-lkxmbddc/normal/source",
+        "validate",
+        "--",
+        "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+        "-c",
+        "from pathlib import Path; import sys; assert Path(\"message.txt\").read_text() == sys.argv[2]; print(sys.argv[1], end=\"\")",
+        "literal 中文 space `not shell` $(not shell) \"quote\"",
+        "hello feature\n"
+      ],
+      "cwd": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-agent-lkxmbddc/normal/source",
+      "exit_code": 0,
+      "stdout": {
+        "protocol_version": 1,
+        "action": "validate",
+        "command_ok": true,
+        "exit_code": 0,
+        "state": "awaiting_review",
+        "reason": "validation passed for this candidate; Crit approval binding still required",
+        "task": {
+          "task_id": "f237f0d6bf481f56c851d81f",
+          "worktree": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-agent-lkxmbddc/normal/task 中文 space",
+          "branch": "intent/f237f0d6bf481f56c851d81f",
+          "start_head_oid": "517be8df81801f216624bd94d451d122b84a7805",
+          "recorded_state": "awaiting_review",
+          "record_path": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-agent-lkxmbddc/normal/source/.git/git-intent/task.json"
+        },
+        "worktree": {
+          "head_commit_oid": "110c34caad8a9d458133ef51f1ca4217fe07725d",
+          "clean": true,
+          "changed_paths": [],
+          "unmerged_paths": []
+        },
+        "candidate": {
+          "round_id": "7e9cac82972646687ec80c2c",
+          "review_base_ref": "refs/remotes/origin/main",
+          "review_base_commit_oid": "20d2fb0cf8ebc8895ad24c81da579a95349f38e9",
+          "review_base_tree_oid": "2815910a6b5fd1b97665c9de8cf9ddf6e7dea954",
+          "candidate_commit_oid": "110c34caad8a9d458133ef51f1ca4217fe07725d",
+          "candidate_tree_oid": "d9398376a8309ed544ecd92263c3f59fc2a0e9a7",
+          "paths": [
+            "message.txt"
+          ],
+          "content_current": true,
+          "validation_passed": true,
+          "validation": {
+            "time": "2026-11-26T09:14:39.660313Z",
+            "cwd": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-agent-lkxmbddc/normal/task 中文 space",
+            "argv": [
+              "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+              "-c",
+              "from pathlib import Path; import sys; assert Path(\"message.txt\").read_text() == sys.argv[2]; print(sys.argv[1], end=\"\")",
+              "literal 中文 space `not shell` $(not shell) \"quote\"",
+              "hello feature\n"
+            ],
+            "exit_code": 0,
+            "stdout": "literal 中文 space `not shell` $(not shell) \"quote\"",
+            "stderr": ""
+          },
+          "review_state": "not_reviewed",
+          "crit_session": ""
+        },
+        "feedback": "",
+        "next_actions": [
+          "review"
+        ],
+        "verified": false,
+        "error": null
+      },
+      "stderr": ""
+    },
+    {
+      "time": "2026-11-26T09:14:41.571831+00:00",
+      "argv": [
+        "/Users/liuhui/Documents/code/git-intent-spike/bin/git-intent",
+        "agent",
+        "-C",
+        "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-agent-lkxmbddc/normal/source",
+        "validate",
+        "--",
+        "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+        "-c",
+        "raise SystemExit(7)"
+      ],
+      "cwd": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-agent-lkxmbddc/normal/source",
+      "exit_code": 1,
+      "stdout": {
+        "protocol_version": 1,
+        "action": "validate",
+        "command_ok": false,
+        "exit_code": 1,
+        "state": "failed",
+        "reason": "[\"/Applications/Xcode.app/Contents/Developer/usr/bin/python3\" \"-c\" \"raise SystemExit(7)\"] exit 7: ",
+        "task": {
+          "task_id": "f237f0d6bf481f56c851d81f",
+          "worktree": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-agent-lkxmbddc/normal/task 中文 space",
+          "branch": "intent/f237f0d6bf481f56c851d81f",
+          "start_head_oid": "517be8df81801f216624bd94d451d122b84a7805",
+          "recorded_state": "failed",
+          "record_path": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-agent-lkxmbddc/normal/source/.git/git-intent/task.json"
+        },
+        "worktree": {
+          "head_commit_oid": "110c34caad8a9d458133ef51f1ca4217fe07725d",
+          "clean": true,
+          "changed_paths": [],
+          "unmerged_paths": []
+        },
+        "candidate": {
+          "round_id": "7e9cac82972646687ec80c2c",
+          "review_base_ref": "refs/remotes/origin/main",
+          "review_base_commit_oid": "20d2fb0cf8ebc8895ad24c81da579a95349f38e9",
+          "review_base_tree_oid": "2815910a6b5fd1b97665c9de8cf9ddf6e7dea954",
+          "candidate_commit_oid": "110c34caad8a9d458133ef51f1ca4217fe07725d",
+          "candidate_tree_oid": "d9398376a8309ed544ecd92263c3f59fc2a0e9a7",
+          "paths": [
+            "message.txt"
+          ],
+          "content_current": true,
+          "validation_passed": false,
+          "validation": {
+            "time": "2026-11-26T09:14:40.874871Z",
+            "cwd": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-agent-lkxmbddc/normal/task 中文 space",
+            "argv": [
+              "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+              "-c",
+              "raise SystemExit(7)"
+            ],
+            "exit_code": 7,
+            "stdout": "",
+            "stderr": ""
+          },
+          "review_state": "not_reviewed",
+          "crit_session": ""
+        },
+        "feedback": "",
+        "next_actions": [
+          "inspect_error"
+        ],
+        "verified": false,
+        "error": {
+          "kind": "operation_failed",
+          "message": "[\"/Applications/Xcode.app/Contents/Developer/usr/bin/python3\" \"-c\" \"raise SystemExit(7)\"] exit 7: "
+        }
+      },
+      "stderr": ""
+    },
+    {
+      "time": "2026-11-26T09:14:41.784104+00:00",
+      "argv": [
+        "/Users/liuhui/Documents/code/git-intent-spike/bin/git-intent",
+        "agent",
+        "-C",
+        "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-agent-lkxmbddc/normal/source",
+        "status"
+      ],
+      "cwd": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-agent-lkxmbddc/normal/source",
+      "exit_code": 0,
+      "stdout": {
+        "protocol_version": 1,
+        "action": "status",
+        "command_ok": true,
+        "exit_code": 0,
+        "state": "review_stale",
+        "reason": "current Git content or review refs differ from the frozen candidate",
+        "task": {
+          "task_id": "f237f0d6bf481f56c851d81f",
+          "worktree": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-agent-lkxmbddc/normal/task 中文 space",
+          "branch": "intent/f237f0d6bf481f56c851d81f",
+          "start_head_oid": "517be8df81801f216624bd94d451d122b84a7805",
+          "recorded_state": "failed",
+          "record_path": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-agent-lkxmbddc/normal/source/.git/git-intent/task.json"
+        },
+        "worktree": {
+          "head_commit_oid": "110c34caad8a9d458133ef51f1ca4217fe07725d",
+          "clean": false,
+          "changed_paths": [
+            "message.txt"
+          ],
+          "unmerged_paths": []
+        },
+        "candidate": {
+          "round_id": "7e9cac82972646687ec80c2c",
+          "review_base_ref": "refs/remotes/origin/main",
+          "review_base_commit_oid": "20d2fb0cf8ebc8895ad24c81da579a95349f38e9",
+          "review_base_tree_oid": "2815910a6b5fd1b97665c9de8cf9ddf6e7dea954",
+          "candidate_commit_oid": "110c34caad8a9d458133ef51f1ca4217fe07725d",
+          "candidate_tree_oid": "d9398376a8309ed544ecd92263c3f59fc2a0e9a7",
+          "paths": [
+            "message.txt"
+          ],
+          "content_current": false,
+          "validation_passed": false,
+          "validation": {
+            "time": "2026-11-26T09:14:40.874871Z",
+            "cwd": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-agent-lkxmbddc/normal/task 中文 space",
+            "argv": [
+              "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+              "-c",
+              "raise SystemExit(7)"
+            ],
+            "exit_code": 7,
+            "stdout": "",
+            "stderr": ""
+          },
+          "review_state": "not_reviewed",
+          "crit_session": ""
+        },
+        "feedback": "",
+        "next_actions": [
+          "candidate"
+        ],
+        "verified": false,
+        "error": null
+      },
+      "stderr": ""
+    },
+    {
+      "time": "2026-11-26T09:14:42.670946+00:00",
+      "argv": [
+        "/Users/liuhui/Documents/code/git-intent-spike/bin/git-intent",
+        "agent",
+        "-C",
+        "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-agent-lkxmbddc/conflict/source",
+        "status"
+      ],
+      "cwd": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-agent-lkxmbddc/conflict/source",
+      "exit_code": 0,
+      "stdout": {
+        "protocol_version": 1,
+        "action": "status",
+        "command_ok": true,
+        "exit_code": 0,
+        "state": "idle",
+        "reason": "no task exists; begin only in an authorized disposable local-remote fixture",
+        "task": null,
+        "worktree": {
+          "head_commit_oid": "3d99cdbdc5def05a9ac071bbee40265a6472bc6e",
+          "clean": true,
+          "changed_paths": [],
+          "unmerged_paths": []
+        },
+        "candidate": null,
+        "feedback": "",
+        "next_actions": [
+          "begin"
+        ],
+        "verified": false,
+        "error": null
+      },
+      "stderr": ""
+    },
+    {
+      "time": "2026-11-26T09:14:43.219102+00:00",
+      "argv": [
+        "/Users/liuhui/Documents/code/git-intent-spike/bin/git-intent",
+        "agent",
+        "-C",
+        "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-agent-lkxmbddc/conflict/source",
+        "begin",
+        "conflict",
+        "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-agent-lkxmbddc/conflict/task 中文 space",
+        "main"
+      ],
+      "cwd": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-agent-lkxmbddc/conflict/source",
+      "exit_code": 0,
+      "stdout": {
+        "protocol_version": 1,
+        "action": "begin",
+        "command_ok": true,
+        "exit_code": 0,
+        "state": "ready",
+        "reason": "task worktree created; sync before freezing a candidate",
+        "task": {
+          "task_id": "d1309226e90716d7757481dd",
+          "worktree": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-agent-lkxmbddc/conflict/task 中文 space",
+          "branch": "intent/d1309226e90716d7757481dd",
+          "start_head_oid": "3d99cdbdc5def05a9ac071bbee40265a6472bc6e",
+          "recorded_state": "ready",
+          "record_path": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-agent-lkxmbddc/conflict/source/.git/git-intent/task.json"
+        },
+        "worktree": {
+          "head_commit_oid": "3d99cdbdc5def05a9ac071bbee40265a6472bc6e",
+          "clean": true,
+          "changed_paths": [],
+          "unmerged_paths": []
+        },
+        "candidate": null,
+        "feedback": "",
+        "next_actions": [
+          "sync"
+        ],
+        "verified": false,
+        "error": null
+      },
+      "stderr": ""
+    },
+    {
+      "time": "2026-11-26T09:14:45.681100+00:00",
+      "argv": [
+        "/Users/liuhui/Documents/code/git-intent-spike/bin/git-intent",
+        "agent",
+        "-C",
+        "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-agent-lkxmbddc/conflict/source",
+        "sync"
+      ],
+      "cwd": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-agent-lkxmbddc/conflict/source",
+      "exit_code": 1,
+      "stdout": {
+        "protocol_version": 1,
+        "action": "sync",
+        "command_ok": false,
+        "exit_code": 1,
+        "state": "awaiting_conflict",
+        "reason": "Git Town exit 1; unmerged index entries: \"100644 4bb183624fc7ae605a8c45a675a52f08847311d9 1\\tmessage.txt\\x00100644 b9cf0e5d86e395682dad371e5e0db1dc93708964 2\\tmessage.txt\\x00100644 2edd422587f4df82ae443d6c70c2dab4d152a4c4 3\\tmessage.txt\\x00\"",
+        "task": {
+          "task_id": "d1309226e90716d7757481dd",
+          "worktree": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-agent-lkxmbddc/conflict/task 中文 space",
+          "branch": "intent/d1309226e90716d7757481dd",
+          "start_head_oid": "3d99cdbdc5def05a9ac071bbee40265a6472bc6e",
+          "recorded_state": "awaiting_conflict",
+          "record_path": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-agent-lkxmbddc/conflict/source/.git/git-intent/task.json"
+        },
+        "worktree": {
+          "head_commit_oid": "3d99cdbdc5def05a9ac071bbee40265a6472bc6e",
+          "clean": false,
+          "changed_paths": [
+            "message.txt"
+          ],
+          "unmerged_paths": [
+            "message.txt"
+          ]
+        },
+        "candidate": null,
+        "feedback": "",
+        "next_actions": [
+          "resolve_and_stage_conflicts",
+          "continue"
+        ],
+        "verified": false,
+        "error": {
+          "kind": "operation_failed",
+          "message": "sync paused: resolve and stage conflicts, then run continue"
+        }
+      },
+      "stderr": ""
+    },
+    {
+      "time": "2026-11-26T09:14:46.224025+00:00",
+      "argv": [
+        "/Users/liuhui/Documents/code/git-intent-spike/bin/git-intent",
+        "agent",
+        "-C",
+        "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-agent-lkxmbddc/conflict/source",
+        "continue"
+      ],
+      "cwd": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-agent-lkxmbddc/conflict/source",
+      "exit_code": 1,
+      "stdout": {
+        "protocol_version": 1,
+        "action": "continue",
+        "command_ok": false,
+        "exit_code": 1,
+        "state": "awaiting_conflict",
+        "reason": "Git Town exit 1; unmerged index entries: \"100644 4bb183624fc7ae605a8c45a675a52f08847311d9 1\\tmessage.txt\\x00100644 b9cf0e5d86e395682dad371e5e0db1dc93708964 2\\tmessage.txt\\x00100644 2edd422587f4df82ae443d6c70c2dab4d152a4c4 3\\tmessage.txt\\x00\"",
+        "task": {
+          "task_id": "d1309226e90716d7757481dd",
+          "worktree": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-agent-lkxmbddc/conflict/task 中文 space",
+          "branch": "intent/d1309226e90716d7757481dd",
+          "start_head_oid": "3d99cdbdc5def05a9ac071bbee40265a6472bc6e",
+          "recorded_state": "awaiting_conflict",
+          "record_path": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-agent-lkxmbddc/conflict/source/.git/git-intent/task.json"
+        },
+        "worktree": {
+          "head_commit_oid": "3d99cdbdc5def05a9ac071bbee40265a6472bc6e",
+          "clean": false,
+          "changed_paths": [
+            "message.txt"
+          ],
+          "unmerged_paths": [
+            "message.txt"
+          ]
+        },
+        "candidate": null,
+        "feedback": "",
+        "next_actions": [
+          "resolve_and_stage_conflicts",
+          "continue"
+        ],
+        "verified": false,
+        "error": {
+          "kind": "operation_failed",
+          "message": "resolve and stage unmerged paths first: \"100644 4bb183624fc7ae605a8c45a675a52f08847311d9 1\\tmessage.txt\\x00100644 b9cf0e5d86e395682dad371e5e0db1dc93708964 2\\tmessage.txt\\x00100644 2edd422587f4df82ae443d6c70c2dab4d152a4c4 3\\tmessage.txt\\x00\""
+        }
+      },
+      "stderr": ""
+    },
+    {
+      "time": "2026-11-26T09:14:47.911650+00:00",
+      "argv": [
+        "/Users/liuhui/Documents/code/git-intent-spike/bin/git-intent",
+        "agent",
+        "-C",
+        "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-agent-lkxmbddc/conflict/source",
+        "continue"
+      ],
+      "cwd": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-agent-lkxmbddc/conflict/source",
+      "exit_code": 0,
+      "stdout": {
+        "protocol_version": 1,
+        "action": "continue",
+        "command_ok": true,
+        "exit_code": 0,
+        "state": "awaiting_candidate",
+        "reason": "sync completed; clean worktrees, parent ancestry and unchanged local remote refs checked",
+        "task": {
+          "task_id": "d1309226e90716d7757481dd",
+          "worktree": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-agent-lkxmbddc/conflict/task 中文 space",
+          "branch": "intent/d1309226e90716d7757481dd",
+          "start_head_oid": "3d99cdbdc5def05a9ac071bbee40265a6472bc6e",
+          "recorded_state": "awaiting_candidate",
+          "record_path": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-agent-lkxmbddc/conflict/source/.git/git-intent/task.json"
+        },
+        "worktree": {
+          "head_commit_oid": "23f0b2139b7e308102bb977905f946ec904b1b2e",
+          "clean": true,
+          "changed_paths": [],
+          "unmerged_paths": []
+        },
+        "candidate": null,
+        "feedback": "",
+        "next_actions": [
+          "candidate"
+        ],
+        "verified": false,
+        "error": null
+      },
+      "stderr": ""
+    },
+    {
+      "time": "2026-11-26T09:14:49.323966+00:00",
+      "argv": [
+        "/Users/liuhui/Documents/code/git-intent-spike/bin/git-intent",
+        "agent",
+        "-C",
+        "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-agent-lkxmbddc/conflict/source",
+        "candidate",
+        "refs/remotes/origin/main",
+        "--",
+        "message.txt"
+      ],
+      "cwd": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-agent-lkxmbddc/conflict/source",
+      "exit_code": 0,
+      "stdout": {
+        "protocol_version": 1,
+        "action": "candidate",
+        "command_ok": true,
+        "exit_code": 0,
+        "state": "awaiting_review",
+        "reason": "candidate frozen; review and validation must target this round",
+        "task": {
+          "task_id": "d1309226e90716d7757481dd",
+          "worktree": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-agent-lkxmbddc/conflict/task 中文 space",
+          "branch": "intent/d1309226e90716d7757481dd",
+          "start_head_oid": "3d99cdbdc5def05a9ac071bbee40265a6472bc6e",
+          "recorded_state": "awaiting_review",
+          "record_path": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-agent-lkxmbddc/conflict/source/.git/git-intent/task.json"
+        },
+        "worktree": {
+          "head_commit_oid": "23f0b2139b7e308102bb977905f946ec904b1b2e",
+          "clean": true,
+          "changed_paths": [],
+          "unmerged_paths": []
+        },
+        "candidate": {
+          "round_id": "b9341bf2f4b7d511a073fd13",
+          "review_base_ref": "refs/remotes/origin/main",
+          "review_base_commit_oid": "c966bc292080db9a91de905ccf2bb4a4f925f0c5",
+          "review_base_tree_oid": "b170613c15696fc8dcfc453070deee58691d3b3d",
+          "candidate_commit_oid": "23f0b2139b7e308102bb977905f946ec904b1b2e",
+          "candidate_tree_oid": "539e535107388a271a7e73e5c25c722ff5448858",
+          "paths": [
+            "message.txt"
+          ],
+          "content_current": true,
+          "validation_passed": false,
+          "validation": null,
+          "review_state": "not_reviewed",
+          "crit_session": ""
+        },
+        "feedback": "",
+        "next_actions": [
+          "validate",
+          "review"
+        ],
+        "verified": false,
+        "error": null
+      },
+      "stderr": ""
+    },
+    {
+      "time": "2026-11-26T09:14:50.574873+00:00",
+      "argv": [
+        "/Users/liuhui/Documents/code/git-intent-spike/bin/git-intent",
+        "agent",
+        "-C",
+        "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-agent-lkxmbddc/conflict/source",
+        "validate",
+        "--",
+        "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+        "-c",
+        "from pathlib import Path; import sys; assert Path(\"message.txt\").read_text() == sys.argv[2]; print(sys.argv[1], end=\"\")",
+        "literal 中文 space `not shell` $(not shell) \"quote\"",
+        "hello feature and upstream\n"
+      ],
+      "cwd": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-agent-lkxmbddc/conflict/source",
+      "exit_code": 0,
+      "stdout": {
+        "protocol_version": 1,
+        "action": "validate",
+        "command_ok": true,
+        "exit_code": 0,
+        "state": "awaiting_review",
+        "reason": "validation passed for this candidate; Crit approval binding still required",
+        "task": {
+          "task_id": "d1309226e90716d7757481dd",
+          "worktree": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-agent-lkxmbddc/conflict/task 中文 space",
+          "branch": "intent/d1309226e90716d7757481dd",
+          "start_head_oid": "3d99cdbdc5def05a9ac071bbee40265a6472bc6e",
+          "recorded_state": "awaiting_review",
+          "record_path": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-agent-lkxmbddc/conflict/source/.git/git-intent/task.json"
+        },
+        "worktree": {
+          "head_commit_oid": "23f0b2139b7e308102bb977905f946ec904b1b2e",
+          "clean": true,
+          "changed_paths": [],
+          "unmerged_paths": []
+        },
+        "candidate": {
+          "round_id": "b9341bf2f4b7d511a073fd13",
+          "review_base_ref": "refs/remotes/origin/main",
+          "review_base_commit_oid": "c966bc292080db9a91de905ccf2bb4a4f925f0c5",
+          "review_base_tree_oid": "b170613c15696fc8dcfc453070deee58691d3b3d",
+          "candidate_commit_oid": "23f0b2139b7e308102bb977905f946ec904b1b2e",
+          "candidate_tree_oid": "539e535107388a271a7e73e5c25c722ff5448858",
+          "paths": [
+            "message.txt"
+          ],
+          "content_current": true,
+          "validation_passed": true,
+          "validation": {
+            "time": "2026-11-26T09:14:49.645683Z",
+            "cwd": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-agent-lkxmbddc/conflict/task 中文 space",
+            "argv": [
+              "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+              "-c",
+              "from pathlib import Path; import sys; assert Path(\"message.txt\").read_text() == sys.argv[2]; print(sys.argv[1], end=\"\")",
+              "literal 中文 space `not shell` $(not shell) \"quote\"",
+              "hello feature and upstream\n"
+            ],
+            "exit_code": 0,
+            "stdout": "literal 中文 space `not shell` $(not shell) \"quote\"",
+            "stderr": ""
+          },
+          "review_state": "not_reviewed",
+          "crit_session": ""
+        },
+        "feedback": "",
+        "next_actions": [
+          "review"
+        ],
+        "verified": false,
+        "error": null
+      },
+      "stderr": ""
+    },
+    {
+      "time": "2026-11-26T09:14:51.596170+00:00",
+      "argv": [
+        "/Users/liuhui/Documents/code/git-intent-spike/bin/git-intent",
+        "agent",
+        "-C",
+        "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-agent-lkxmbddc/conflict/source",
+        "validate",
+        "--",
+        "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+        "-c",
+        "raise SystemExit(7)"
+      ],
+      "cwd": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-agent-lkxmbddc/conflict/source",
+      "exit_code": 1,
+      "stdout": {
+        "protocol_version": 1,
+        "action": "validate",
+        "command_ok": false,
+        "exit_code": 1,
+        "state": "failed",
+        "reason": "[\"/Applications/Xcode.app/Contents/Developer/usr/bin/python3\" \"-c\" \"raise SystemExit(7)\"] exit 7: ",
+        "task": {
+          "task_id": "d1309226e90716d7757481dd",
+          "worktree": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-agent-lkxmbddc/conflict/task 中文 space",
+          "branch": "intent/d1309226e90716d7757481dd",
+          "start_head_oid": "3d99cdbdc5def05a9ac071bbee40265a6472bc6e",
+          "recorded_state": "failed",
+          "record_path": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-agent-lkxmbddc/conflict/source/.git/git-intent/task.json"
+        },
+        "worktree": {
+          "head_commit_oid": "23f0b2139b7e308102bb977905f946ec904b1b2e",
+          "clean": true,
+          "changed_paths": [],
+          "unmerged_paths": []
+        },
+        "candidate": {
+          "round_id": "b9341bf2f4b7d511a073fd13",
+          "review_base_ref": "refs/remotes/origin/main",
+          "review_base_commit_oid": "c966bc292080db9a91de905ccf2bb4a4f925f0c5",
+          "review_base_tree_oid": "b170613c15696fc8dcfc453070deee58691d3b3d",
+          "candidate_commit_oid": "23f0b2139b7e308102bb977905f946ec904b1b2e",
+          "candidate_tree_oid": "539e535107388a271a7e73e5c25c722ff5448858",
+          "paths": [
+            "message.txt"
+          ],
+          "content_current": true,
+          "validation_passed": false,
+          "validation": {
+            "time": "2026-11-26T09:14:50.885239Z",
+            "cwd": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-agent-lkxmbddc/conflict/task 中文 space",
+            "argv": [
+              "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+              "-c",
+              "raise SystemExit(7)"
+            ],
+            "exit_code": 7,
+            "stdout": "",
+            "stderr": ""
+          },
+          "review_state": "not_reviewed",
+          "crit_session": ""
+        },
+        "feedback": "",
+        "next_actions": [
+          "inspect_error"
+        ],
+        "verified": false,
+        "error": {
+          "kind": "operation_failed",
+          "message": "[\"/Applications/Xcode.app/Contents/Developer/usr/bin/python3\" \"-c\" \"raise SystemExit(7)\"] exit 7: "
+        }
+      },
+      "stderr": ""
+    },
+    {
+      "time": "2026-11-26T09:14:51.805344+00:00",
+      "argv": [
+        "/Users/liuhui/Documents/code/git-intent-spike/bin/git-intent",
+        "agent",
+        "-C",
+        "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-agent-lkxmbddc/conflict/source",
+        "status"
+      ],
+      "cwd": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-agent-lkxmbddc/conflict/source",
+      "exit_code": 0,
+      "stdout": {
+        "protocol_version": 1,
+        "action": "status",
+        "command_ok": true,
+        "exit_code": 0,
+        "state": "review_stale",
+        "reason": "current Git content or review refs differ from the frozen candidate",
+        "task": {
+          "task_id": "d1309226e90716d7757481dd",
+          "worktree": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-agent-lkxmbddc/conflict/task 中文 space",
+          "branch": "intent/d1309226e90716d7757481dd",
+          "start_head_oid": "3d99cdbdc5def05a9ac071bbee40265a6472bc6e",
+          "recorded_state": "failed",
+          "record_path": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-agent-lkxmbddc/conflict/source/.git/git-intent/task.json"
+        },
+        "worktree": {
+          "head_commit_oid": "23f0b2139b7e308102bb977905f946ec904b1b2e",
+          "clean": false,
+          "changed_paths": [
+            "message.txt"
+          ],
+          "unmerged_paths": []
+        },
+        "candidate": {
+          "round_id": "b9341bf2f4b7d511a073fd13",
+          "review_base_ref": "refs/remotes/origin/main",
+          "review_base_commit_oid": "c966bc292080db9a91de905ccf2bb4a4f925f0c5",
+          "review_base_tree_oid": "b170613c15696fc8dcfc453070deee58691d3b3d",
+          "candidate_commit_oid": "23f0b2139b7e308102bb977905f946ec904b1b2e",
+          "candidate_tree_oid": "539e535107388a271a7e73e5c25c722ff5448858",
+          "paths": [
+            "message.txt"
+          ],
+          "content_current": false,
+          "validation_passed": false,
+          "validation": {
+            "time": "2026-11-26T09:14:50.885239Z",
+            "cwd": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-agent-lkxmbddc/conflict/task 中文 space",
+            "argv": [
+              "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+              "-c",
+              "raise SystemExit(7)"
+            ],
+            "exit_code": 7,
+            "stdout": "",
+            "stderr": ""
+          },
+          "review_state": "not_reviewed",
+          "crit_session": ""
+        },
+        "feedback": "",
+        "next_actions": [
+          "candidate"
+        ],
+        "verified": false,
+        "error": null
+      },
+      "stderr": ""
+    },
+    {
+      "time": "2026-11-26T09:14:51.817477+00:00",
+      "argv": [
+        "/Users/liuhui/Documents/code/git-intent-spike/bin/git-intent",
+        "agent",
+        "-C",
+        "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-agent-lkxmbddc/conflict/source",
+        "not-an-action"
+      ],
+      "cwd": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-agent-lkxmbddc/conflict/source",
+      "exit_code": 2,
+      "stdout": {
+        "protocol_version": 1,
+        "action": "not-an-action",
+        "command_ok": false,
+        "exit_code": 2,
+        "state": "unknown",
+        "reason": "",
+        "task": null,
+        "worktree": null,
+        "candidate": null,
+        "feedback": "",
+        "next_actions": [],
+        "verified": false,
+        "error": {
+          "kind": "invalid_request",
+          "message": "unsupported action \"not-an-action\""
+        }
+      },
+      "stderr": ""
+    }
+  ],
+  "limits": "No model invocation, human Crit review or native Windows run."
+}

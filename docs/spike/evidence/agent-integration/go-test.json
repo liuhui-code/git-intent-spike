@@ -1,0 +1,14 @@
+{
+  "time": "2026-11-26T09:13:57.405847+00:00",
+  "argv": [
+    "/private/tmp/git-intent-tools/go/bin/go",
+    "test",
+    "-p",
+    "1",
+    "-v",
+    "./..."
+  ],
+  "exit_code": 0,
+  "stdout": "see go-test.txt",
+  "stderr": ""
+}

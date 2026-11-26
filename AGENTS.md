@@ -33,3 +33,7 @@
 ## 公开仓库边界
 
 只提交项目自身内容与可公开的演示证据。真实业务仓库、凭据、私人对话及第三方代码均不默认复制进来。引用或复用上游代码时保留其许可证和具体来源。
+
+## 自定义 Agent 调用入口
+
+外部 Agent 使用 `git-intent agent -C <fixture仓库> <动作> [参数...]`，接线和状态处理规则见 [docs/AGENT_INTEGRATION.md](docs/AGENT_INTEGRATION.md)。读取非零退出时的 JSON stdout；`command_ok` 不代表审查批准，当前 `verified` 恒为 false。Agent 延续已有授权，在 unknown/锁定状态先停止写入并核查。

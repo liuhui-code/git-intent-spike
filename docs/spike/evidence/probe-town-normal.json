@@ -1,0 +1,74 @@
+[
+  {
+    "time": "2026-11-26T08:03:55.398458+00:00",
+    "cwd": "/private/tmp/git-intent-probe 正常/task",
+    "argv": [
+      "git",
+      "rev-parse",
+      "--git-common-dir"
+    ],
+    "exit_code": 0,
+    "stdout": "/private/tmp/git-intent-probe 正常/source/.git\n",
+    "stderr": ""
+  },
+  {
+    "time": "2026-11-26T08:03:55.412364+00:00",
+    "cwd": "/private/tmp/git-intent-probe 正常/task",
+    "argv": [
+      "git",
+      "rev-parse",
+      "--git-dir"
+    ],
+    "exit_code": 0,
+    "stdout": "/private/tmp/git-intent-probe 正常/source/.git/worktrees/task\n",
+    "stderr": ""
+  },
+  {
+    "time": "2026-11-26T08:03:55.445403+00:00",
+    "cwd": "/private/tmp/git-intent-probe 正常/source",
+    "argv": [
+      "git",
+      "ls-remote",
+      "origin"
+    ],
+    "exit_code": 0,
+    "stdout": "53973bbfdfb231b77ecd3d3eb41f531a684c4b12\tHEAD\n53973bbfdfb231b77ecd3d3eb41f531a684c4b12\trefs/heads/main\n",
+    "stderr": ""
+  },
+  {
+    "time": "2026-11-26T08:03:55.754642+00:00",
+    "cwd": "/private/tmp/git-intent-probe 正常/task",
+    "argv": [
+      "/private/tmp/git-intent-tools/git-town",
+      "sync",
+      "--no-push",
+      "--non-interactive"
+    ],
+    "exit_code": 1,
+    "stdout": "\n\u001b[1m[intent-probe] git fetch --prune --tags\u001b[0m\n\u001b[31;1m\nError: cannot determine parent branch for \"intent-probe\": interactivity disabled via CLI\n\nTo configure:\ngit checkout intent-probe && git-town set-parent <parent-branch>\n\u001b[0m\n",
+    "stderr": "From /private/tmp/git-intent-probe 正常/remote\n   bba9add..53973bb  main       -> origin/main\n"
+  },
+  {
+    "time": "2026-11-26T08:03:55.789207+00:00",
+    "cwd": "/private/tmp/git-intent-probe 正常/source",
+    "argv": [
+      "git",
+      "ls-remote",
+      "origin"
+    ],
+    "exit_code": 0,
+    "stdout": "53973bbfdfb231b77ecd3d3eb41f531a684c4b12\tHEAD\n53973bbfdfb231b77ecd3d3eb41f531a684c4b12\trefs/heads/main\n",
+    "stderr": ""
+  },
+  {
+    "time": "2026-11-26T08:03:55.874687+00:00",
+    "cwd": "/private/tmp/git-intent-probe 正常/task",
+    "argv": [
+      "/private/tmp/git-intent-tools/git-town",
+      "runlog"
+    ],
+    "exit_code": 1,
+    "stdout": "Displaying runlog at /Users/liuhui/Library/Application Support/git-town/private-tmp-git-intent-probe-task/runlog.json\n\n\u001b[31;1m\nError: cannot read runlog file \"/Users/liuhui/Library/Application Support/git-town/private-tmp-git-intent-probe-task/runlog.json\": open /Users/liuhui/Library/Application Support/git-town/private-tmp-git-intent-probe-task/runlog.json: no such file or directory\n\u001b[0m\n",
+    "stderr": ""
+  }
+]

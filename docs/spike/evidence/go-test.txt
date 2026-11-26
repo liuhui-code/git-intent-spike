@@ -1,0 +1,48 @@
+=== RUN   TestDirtyBeginPreservesState
+=== RUN   TestDirtyBeginPreservesState/staged
+=== RUN   TestDirtyBeginPreservesState/unstaged
+=== RUN   TestDirtyBeginPreservesState/untracked
+--- PASS: TestDirtyBeginPreservesState (2.14s)
+    --- PASS: TestDirtyBeginPreservesState/staged (0.69s)
+    --- PASS: TestDirtyBeginPreservesState/unstaged (0.77s)
+    --- PASS: TestDirtyBeginPreservesState/untracked (0.68s)
+=== RUN   TestActiveTaskAndLock
+--- PASS: TestActiveTaskAndLock (0.59s)
+=== RUN   TestStaleCandidate
+=== RUN   TestStaleCandidate/base_ref
+=== RUN   TestStaleCandidate/hidden_index_flag
+=== RUN   TestStaleCandidate/worktree
+=== RUN   TestStaleCandidate/index_only
+=== RUN   TestStaleCandidate/untracked
+=== RUN   TestStaleCandidate/candidate_ref
+--- PASS: TestStaleCandidate (12.00s)
+    --- PASS: TestStaleCandidate/base_ref (1.74s)
+    --- PASS: TestStaleCandidate/hidden_index_flag (1.62s)
+    --- PASS: TestStaleCandidate/worktree (2.10s)
+    --- PASS: TestStaleCandidate/index_only (1.77s)
+    --- PASS: TestStaleCandidate/untracked (1.61s)
+    --- PASS: TestStaleCandidate/candidate_ref (3.15s)
+=== RUN   TestScopeAndIgnoredFiles
+--- PASS: TestScopeAndIgnoredFiles (2.34s)
+=== RUN   TestOutsideIndexCannotLeakIntoCandidate
+--- PASS: TestOutsideIndexCannotLeakIntoCandidate (0.81s)
+=== RUN   TestValidationFailureMutationAndArgv
+=== RUN   TestValidationFailureMutationAndArgv/pass
+=== RUN   TestValidationFailureMutationAndArgv/fail
+=== RUN   TestValidationFailureMutationAndArgv/mutate
+--- PASS: TestValidationFailureMutationAndArgv (5.92s)
+    --- PASS: TestValidationFailureMutationAndArgv/pass (2.35s)
+    --- PASS: TestValidationFailureMutationAndArgv/fail (2.17s)
+    --- PASS: TestValidationFailureMutationAndArgv/mutate (1.40s)
+=== RUN   TestProcessHelper
+--- PASS: TestProcessHelper (0.00s)
+=== RUN   TestMissingProcessAndCorruptRecord
+--- PASS: TestMissingProcessAndCorruptRecord (0.51s)
+=== RUN   TestProcessTimeout
+--- PASS: TestProcessTimeout (0.00s)
+=== RUN   TestMissingDependencyPersistsFailure
+--- PASS: TestMissingDependencyPersistsFailure (0.58s)
+=== RUN   TestInterruptedValidationRemainsUnknown
+--- PASS: TestInterruptedValidationRemainsUnknown (2.72s)
+PASS
+ok  	github.com/liuhui-code/git-intent-spike/cmd/git-intent	29.133s

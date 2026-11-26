@@ -1,0 +1,15 @@
+{
+  "time": "2026-11-26T09:13:58.199581+00:00",
+  "argv": [
+    "/private/tmp/git-intent-tools/go/bin/go",
+    "build",
+    "-p",
+    "1",
+    "-o",
+    "bin/git-intent",
+    "./cmd/git-intent"
+  ],
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": ""
+}

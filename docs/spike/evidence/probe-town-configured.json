@@ -1,0 +1,88 @@
+[
+  {
+    "time": "2026-11-26T08:06:51.906823+00:00",
+    "cwd": "/private/tmp/git-intent-probe 正常/task",
+    "argv": [
+      "/private/tmp/git-intent-tools/git-town",
+      "set-parent",
+      "main",
+      "--non-interactive"
+    ],
+    "exit_code": 0,
+    "stdout": "\n\n\u001b[36mbranch intent-probe is now a child of main\u001b[0m\n",
+    "stderr": ""
+  },
+  {
+    "time": "2026-11-26T08:06:51.920142+00:00",
+    "cwd": "/private/tmp/git-intent-probe 正常/task",
+    "argv": [
+      "git",
+      "config",
+      "--local",
+      "--list"
+    ],
+    "exit_code": 0,
+    "stdout": "core.repositoryformatversion=0\ncore.filemode=true\ncore.bare=false\ncore.logallrefupdates=true\ncore.ignorecase=true\ncore.precomposeunicode=true\nremote.origin.url=/private/tmp/git-intent-probe 正常/remote.git\nremote.origin.fetch=+refs/heads/*:refs/remotes/origin/*\nbranch.main.remote=origin\nbranch.main.merge=refs/heads/main\nuser.name=Spike Fixture\nuser.email=spike@example.invalid\ngit-town.main-branch=main\ngit-town.sync-feature-strategy=merge\ngit-town.sync-upstream=false\ngit-town.push-branches=false\ngit-town.perennial-branches=\ngit-town.parent.feature=main\ngit-town.parent.intent-probe=main\ngit-town-branch.intent-probe.parent=main\n",
+    "stderr": ""
+  },
+  {
+    "time": "2026-11-26T08:06:51.955379+00:00",
+    "cwd": "/private/tmp/git-intent-probe 正常/task",
+    "argv": [
+      "git",
+      "ls-remote",
+      "origin"
+    ],
+    "exit_code": 0,
+    "stdout": "53973bbfdfb231b77ecd3d3eb41f531a684c4b12\tHEAD\n53973bbfdfb231b77ecd3d3eb41f531a684c4b12\trefs/heads/main\n",
+    "stderr": ""
+  },
+  {
+    "time": "2026-11-26T08:06:52.439040+00:00",
+    "cwd": "/private/tmp/git-intent-probe 正常/task",
+    "argv": [
+      "/private/tmp/git-intent-tools/git-town",
+      "sync",
+      "--no-push",
+      "--non-interactive"
+    ],
+    "exit_code": 0,
+    "stdout": "\n\u001b[1m[intent-probe] git fetch --prune --tags\u001b[0m\n\n\u001b[1m[intent-probe] git checkout main\u001b[0m\nYour branch is behind 'origin/main' by 1 commit, and can be fast-forwarded.\n  (use \"git pull\" to update your local branch)\n\n\u001b[1m[main] git -c rebase.updateRefs=false rebase origin/main\u001b[0m\n\n\u001b[1m[main] git checkout intent-probe\u001b[0m\n\n\u001b[1m[intent-probe] git merge --no-edit --ff main\u001b[0m\nMerge made by the 'ort' strategy.\n upstream.txt | 1 +\n 1 file changed, 1 insertion(+)\n create mode 100644 upstream.txt\n\n",
+    "stderr": "Switched to branch 'main'\n\n\u001b[KSuccessfully rebased and updated refs/heads/main.\nSwitched to branch 'intent-probe'\n"
+  },
+  {
+    "time": "2026-11-26T08:06:52.473516+00:00",
+    "cwd": "/private/tmp/git-intent-probe 正常/task",
+    "argv": [
+      "git",
+      "ls-remote",
+      "origin"
+    ],
+    "exit_code": 0,
+    "stdout": "53973bbfdfb231b77ecd3d3eb41f531a684c4b12\tHEAD\n53973bbfdfb231b77ecd3d3eb41f531a684c4b12\trefs/heads/main\n",
+    "stderr": ""
+  },
+  {
+    "time": "2026-11-26T08:06:52.558622+00:00",
+    "cwd": "/private/tmp/git-intent-probe 正常/task",
+    "argv": [
+      "/private/tmp/git-intent-tools/git-town",
+      "status",
+      "show"
+    ],
+    "exit_code": 0,
+    "stdout": "Displaying runstate at /Users/liuhui/Library/Application Support/git-town/private-tmp-git-intent-probe-task/runstate.json\n\nRunState:\n  Command: sync\n\n  AbortProgram: (empty program)\n\n  RunProgram: (empty program)\n\n  Touched branches: main, intent-probe, intent-probe\n\n  Before snapshot: \n    Branch: feature (active in another worktree)\n      Local: 747ee29d2fee50a6bbd9a39f319dae51ccb54a38\n      Remote: (none)\n    Branch: intent-probe (local only)\n      Local: 747ee29d2fee50a6bbd9a39f319dae51ccb54a38\n      Remote: (none)\n    Branch: main (behind)\n      Local: bba9add4734eab2c8d15c0e2b11523ebcf11e12f\n      Remote: 53973bbfdfb231b77ecd3d3eb41f531a684c4b12\n\n  After snapshot: \n    Branch: feature (active in another worktree)\n      Local: 747ee29d2fee50a6bbd9a39f319dae51ccb54a38\n      Remote: (none)\n    Branch: intent-probe (local only)\n      Local: cb967d55d494f9a3a30823694c7a881e509cbd43\n      Remote: (none)\n    Branch: main (up to date)\n      Local: 53973bbfdfb231b77ecd3d3eb41f531a684c4b12\n      Remote: 53973bbfdfb231b77ecd3d3eb41f531a684c4b12\n\n\n",
+    "stderr": ""
+  },
+  {
+    "time": "2026-11-26T08:06:52.641883+00:00",
+    "cwd": "/private/tmp/git-intent-probe 正常/task",
+    "argv": [
+      "/private/tmp/git-intent-tools/git-town",
+      "runlog"
+    ],
+    "exit_code": 0,
+    "stdout": "Displaying runlog at /Users/liuhui/Library/Application Support/git-town/private-tmp-git-intent-probe-task/runlog.json\n\n{\n  \"Branches\": {\n    \"feature\": \"747ee29d2fee50a6bbd9a39f319dae51ccb54a38\",\n    \"intent-probe\": \"747ee29d2fee50a6bbd9a39f319dae51ccb54a38\",\n    \"main\": \"bba9add4734eab2c8d15c0e2b11523ebcf11e12f\",\n    \"origin/main\": \"53973bbfdfb231b77ecd3d3eb41f531a684c4b12\"\n  },\n  \"Command\": \"/private/tmp/git-intent-tools/git-town set-parent main --non-interactive\",\n  \"Event\": \"start\",\n  \"PendingCommand\": null,\n  \"Time\": \"2026-11-26T16:06:51.839547+08:00\"\n}\n\n{\n  \"Branches\": {\n    \"feature\": \"747ee29d2fee50a6bbd9a39f319dae51ccb54a38\",\n    \"intent-probe\": \"747ee29d2fee50a6bbd9a39f319dae51ccb54a38\",\n    \"main\": \"bba9add4734eab2c8d15c0e2b11523ebcf11e12f\",\n    \"origin/main\": \"53973bbfdfb231b77ecd3d3eb41f531a684c4b12\"\n  },\n  \"Command\": \"/private/tmp/git-intent-tools/git-town set-parent main --non-interactive\",\n  \"Event\": \"end\",\n  \"PendingCommand\": \"set-parent\",\n  \"Time\": \"2026-11-26T16:06:51.868458+08:00\"\n}\n\n{\n  \"Branches\": {\n    \"feature\": \"747ee29d2fee50a6bbd9a39f319dae51ccb54a38\",\n    \"intent-probe\": \"747ee29d2fee50a6bbd9a39f319dae51ccb54a38\",\n    \"main\": \"bba9add4734eab2c8d15c0e2b11523ebcf11e12f\",\n    \"origin/main\": \"53973bbfdfb231b77ecd3d3eb41f531a684c4b12\"\n  },\n  \"Command\": \"/private/tmp/git-intent-tools/git-town sync --no-push --non-interactive\",\n  \"Event\": \"start\",\n  \"PendingCommand\": null,\n  \"Time\": \"2026-11-26T16:06:52.239562+08:00\"\n}\n\n{\n  \"Branches\": {\n    \"feature\": \"747ee29d2fee50a6bbd9a39f319dae51ccb54a38\",\n    \"intent-probe\": \"cb967d55d494f9a3a30823694c7a881e509cbd43\",\n    \"main\": \"53973bbfdfb231b77ecd3d3eb41f531a684c4b12\",\n    \"origin/main\": \"53973bbfdfb231b77ecd3d3eb41f531a684c4b12\"\n  },\n  \"Command\": \"/private/tmp/git-intent-tools/git-town sync --no-push --non-interactive\",\n  \"Event\": \"end\",\n  \"PendingCommand\": \"sync\",\n  \"Time\": \"2026-11-26T16:06:52.401126+08:00\"\n}\n\nDisplaying runlog at /Users/liuhui/Library/Application Support/git-town/private-tmp-git-intent-probe-task/runlog.json\n\n",
+    "stderr": ""
+  }
+]

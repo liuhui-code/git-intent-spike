@@ -1,0 +1,1410 @@
+{
+  "time": "2026-11-26T08:47:26.131780+00:00",
+  "platform": "macOS-26.6.2-x86_64-i386-64bit",
+  "python": "3.9.6 (default, Apr 17 2026, 18:15:52) \n[Clang 21.0.0 (clang-2100.1.1.101)]",
+  "fixture_root": "/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl",
+  "project_commit": "a8ffa4c5a4239ac59ad4542a86c156e14c1b5175",
+  "code_state": "uncommitted implementation; source digest in manifest.json",
+  "scenarios": [
+    {
+      "scenario": "normal-two-candidates",
+      "result": "pass",
+      "task_evidence": "normal-two-candidates-task.json"
+    },
+    {
+      "scenario": "conflict-continue-no-push",
+      "result": "pass",
+      "task_evidence": "conflict-continue-no-push-task.json"
+    },
+    {
+      "scenario": "undo-immediate",
+      "result": "pass",
+      "task_evidence": "undo-immediate-task.json"
+    },
+    {
+      "scenario": "undo-dirty",
+      "result": "pass",
+      "task_evidence": "undo-dirty-task.json"
+    },
+    {
+      "scenario": "undo-later-candidate",
+      "result": "pass",
+      "task_evidence": "undo-later-candidate-task.json"
+    },
+    {
+      "scenario": "undo-operation-mismatch",
+      "result": "pass",
+      "task_evidence": "undo-operation-mismatch-task.json"
+    },
+    {
+      "scenario": "fetch-failure-no-success",
+      "result": "pass",
+      "task_evidence": "fetch-failure-no-success-task.json"
+    }
+  ],
+  "events": [
+    {
+      "time": "2026-11-26T08:46:53.977814+00:00",
+      "cwd": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/normal/source",
+      "argv": [
+        "/Users/liuhui/Documents/code/git-intent-spike/bin/git-intent",
+        "-C",
+        "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/normal/source",
+        "begin",
+        "normal",
+        "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/normal/task 中文 space",
+        "main"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "observed_state": "ready",
+        "observed_reason": "task worktree created; sync before freezing a candidate",
+        "task_id": "3f692f8fd20a0c187a430c3b",
+        "start_head_oid": "810d5bc98be38712db2abc5ddd22eb73c310dfc3",
+        "rounds": null,
+        "operation": null
+      },
+      "stderr": "",
+      "raw_stdout_sha256": "252672915bbd2d699ed8300c18bce5e4f7d546a5c78b6d5b8cfd6299d38cae11"
+    },
+    {
+      "time": "2026-11-26T08:46:54.016384+00:00",
+      "cwd": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/normal/source",
+      "argv": [
+        "git",
+        "ls-remote",
+        "origin"
+      ],
+      "exit_code": 0,
+      "stdout": "350eb9d3b69723d4036e5bba7f110a10bb98ec22\tHEAD\n350eb9d3b69723d4036e5bba7f110a10bb98ec22\trefs/heads/main\n",
+      "stderr": "",
+      "raw_stdout_sha256": "2ef820e15dee3c4db9f5edda333a177ea7bd99490fb6864952b48fb729fcc433"
+    },
+    {
+      "time": "2026-11-26T08:46:54.081455+00:00",
+      "cwd": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/normal/source",
+      "argv": [
+        "/Users/liuhui/Documents/code/git-intent-spike/bin/git-intent",
+        "-C",
+        "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/normal/source",
+        "begin",
+        "second",
+        "/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/second",
+        "main"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "task 3f692f8fd20a0c187a430c3b already exists; use a fresh fixture\n",
+      "raw_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "time": "2026-11-26T08:46:56.669178+00:00",
+      "cwd": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/normal/source",
+      "argv": [
+        "/Users/liuhui/Documents/code/git-intent-spike/bin/git-intent",
+        "-C",
+        "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/normal/source",
+        "sync"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "observed_state": "awaiting_candidate",
+        "observed_reason": "sync completed; clean worktrees, parent ancestry and unchanged local remote refs checked",
+        "task_id": "3f692f8fd20a0c187a430c3b",
+        "start_head_oid": "810d5bc98be38712db2abc5ddd22eb73c310dfc3",
+        "rounds": null,
+        "operation": {
+          "operation_record_id": "fab0c0cf2a0d148b1bcfe00e",
+          "git_town_identity": "e7242a87fbc048e8f4f6a96cbb2901640b9f2c88cfe91b7856efd308727359e9",
+          "before": {
+            "local_heads": "refs/heads/feature 810d5bc98be38712db2abc5ddd22eb73c310dfc3\nrefs/heads/intent/3f692f8fd20a0c187a430c3b 810d5bc98be38712db2abc5ddd22eb73c310dfc3\nrefs/heads/main 9673ec183e89ab285fb0451b3c133dfdb3a6196b",
+            "worktrees": "worktree /private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/normal/source\u0000HEAD 810d5bc98be38712db2abc5ddd22eb73c310dfc3\u0000branch refs/heads/feature\u0000\u0000worktree /private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/normal/task 中文 space\u0000HEAD 810d5bc98be38712db2abc5ddd22eb73c310dfc3\u0000branch refs/heads/intent/3f692f8fd20a0c187a430c3b\u0000\u0000",
+            "remote_refs": "350eb9d3b69723d4036e5bba7f110a10bb98ec22\tHEAD\n350eb9d3b69723d4036e5bba7f110a10bb98ec22\trefs/heads/main",
+            "local_config": "core.repositoryformatversion\n0\u0000core.filemode\ntrue\u0000core.bare\nfalse\u0000core.logallrefupdates\ntrue\u0000core.ignorecase\ntrue\u0000core.precomposeunicode\ntrue\u0000remote.origin.url\n/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/normal/remote.git\u0000remote.origin.fetch\n+refs/heads/*:refs/remotes/origin/*\u0000branch.main.remote\norigin\u0000branch.main.merge\nrefs/heads/main\u0000user.name\nSpike Fixture\u0000user.email\nspike@example.invalid\u0000git-town.main-branch\nmain\u0000git-town.sync-feature-strategy\nmerge\u0000git-town.sync-upstream\nfalse\u0000git-town.push-branches\nfalse\u0000git-town.perennial-branches\n\u0000git-town-branch.intent/3f692f8fd20a0c187a430c3b.parent\nmain\u0000"
+          },
+          "after": {
+            "local_heads": "refs/heads/feature 810d5bc98be38712db2abc5ddd22eb73c310dfc3\nrefs/heads/intent/3f692f8fd20a0c187a430c3b cfdda407c76918c14b398834e3c768e9ffc012cc\nrefs/heads/main 350eb9d3b69723d4036e5bba7f110a10bb98ec22",
+            "worktrees": "worktree /private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/normal/source\u0000HEAD 810d5bc98be38712db2abc5ddd22eb73c310dfc3\u0000branch refs/heads/feature\u0000\u0000worktree /private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/normal/task 中文 space\u0000HEAD cfdda407c76918c14b398834e3c768e9ffc012cc\u0000branch refs/heads/intent/3f692f8fd20a0c187a430c3b\u0000\u0000",
+            "remote_refs": "350eb9d3b69723d4036e5bba7f110a10bb98ec22\tHEAD\n350eb9d3b69723d4036e5bba7f110a10bb98ec22\trefs/heads/main",
+            "local_config": "core.repositoryformatversion\n0\u0000core.filemode\ntrue\u0000core.bare\nfalse\u0000core.logallrefupdates\ntrue\u0000core.ignorecase\ntrue\u0000core.precomposeunicode\ntrue\u0000remote.origin.url\n/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/normal/remote.git\u0000remote.origin.fetch\n+refs/heads/*:refs/remotes/origin/*\u0000branch.main.remote\norigin\u0000branch.main.merge\nrefs/heads/main\u0000user.name\nSpike Fixture\u0000user.email\nspike@example.invalid\u0000git-town.main-branch\nmain\u0000git-town.sync-feature-strategy\nmerge\u0000git-town.sync-upstream\nfalse\u0000git-town.push-branches\nfalse\u0000git-town.perennial-branches\n\u0000git-town-branch.intent/3f692f8fd20a0c187a430c3b.parent\nmain\u0000"
+          },
+          "complete": true,
+          "undone": false
+        }
+      },
+      "stderr": "",
+      "raw_stdout_sha256": "094c4ad1acf47277e06d37ef15ce7655a58589646a31d356a97626e4bc72befb"
+    },
+    {
+      "time": "2026-11-26T08:46:56.823804+00:00",
+      "cwd": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/normal/source",
+      "argv": [
+        "/Users/liuhui/Documents/code/git-intent-spike/bin/git-intent",
+        "-C",
+        "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/normal/source",
+        "sync"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "sync already attempted; inspect task instead of repeating it\n",
+      "raw_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "time": "2026-11-26T08:46:56.854648+00:00",
+      "cwd": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/normal/source",
+      "argv": [
+        "git",
+        "ls-remote",
+        "origin"
+      ],
+      "exit_code": 0,
+      "stdout": "350eb9d3b69723d4036e5bba7f110a10bb98ec22\tHEAD\n350eb9d3b69723d4036e5bba7f110a10bb98ec22\trefs/heads/main\n",
+      "stderr": "",
+      "raw_stdout_sha256": "2ef820e15dee3c4db9f5edda333a177ea7bd99490fb6864952b48fb729fcc433"
+    },
+    {
+      "time": "2026-11-26T08:46:57.600150+00:00",
+      "cwd": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/normal/source",
+      "argv": [
+        "/Users/liuhui/Documents/code/git-intent-spike/bin/git-intent",
+        "-C",
+        "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/normal/source",
+        "candidate",
+        "refs/remotes/origin/main",
+        "--",
+        "message.txt"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "observed_state": "awaiting_review",
+        "observed_reason": "candidate frozen; review and validation must target this round",
+        "task_id": "3f692f8fd20a0c187a430c3b",
+        "start_head_oid": "810d5bc98be38712db2abc5ddd22eb73c310dfc3",
+        "rounds": [
+          {
+            "round_id": "6f9fc67d93a17b1120c8d8d6",
+            "review_base_ref": "refs/remotes/origin/main",
+            "review_base_commit_oid": "350eb9d3b69723d4036e5bba7f110a10bb98ec22",
+            "review_base_tree_oid": "2815910a6b5fd1b97665c9de8cf9ddf6e7dea954",
+            "candidate_commit_oid": "cfdda407c76918c14b398834e3c768e9ffc012cc",
+            "candidate_tree_oid": "d9398376a8309ed544ecd92263c3f59fc2a0e9a7",
+            "candidate_ref": "refs/git-intent/3f692f8fd20a0c187a430c3b/6f9fc67d93a17b1120c8d8d6",
+            "paths": [
+              "message.txt"
+            ],
+            "validation_valid": false,
+            "review_state": "not_reviewed"
+          }
+        ],
+        "operation": {
+          "operation_record_id": "fab0c0cf2a0d148b1bcfe00e",
+          "git_town_identity": "e7242a87fbc048e8f4f6a96cbb2901640b9f2c88cfe91b7856efd308727359e9",
+          "before": {
+            "local_heads": "refs/heads/feature 810d5bc98be38712db2abc5ddd22eb73c310dfc3\nrefs/heads/intent/3f692f8fd20a0c187a430c3b 810d5bc98be38712db2abc5ddd22eb73c310dfc3\nrefs/heads/main 9673ec183e89ab285fb0451b3c133dfdb3a6196b",
+            "worktrees": "worktree /private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/normal/source\u0000HEAD 810d5bc98be38712db2abc5ddd22eb73c310dfc3\u0000branch refs/heads/feature\u0000\u0000worktree /private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/normal/task 中文 space\u0000HEAD 810d5bc98be38712db2abc5ddd22eb73c310dfc3\u0000branch refs/heads/intent/3f692f8fd20a0c187a430c3b\u0000\u0000",
+            "remote_refs": "350eb9d3b69723d4036e5bba7f110a10bb98ec22\tHEAD\n350eb9d3b69723d4036e5bba7f110a10bb98ec22\trefs/heads/main",
+            "local_config": "core.repositoryformatversion\n0\u0000core.filemode\ntrue\u0000core.bare\nfalse\u0000core.logallrefupdates\ntrue\u0000core.ignorecase\ntrue\u0000core.precomposeunicode\ntrue\u0000remote.origin.url\n/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/normal/remote.git\u0000remote.origin.fetch\n+refs/heads/*:refs/remotes/origin/*\u0000branch.main.remote\norigin\u0000branch.main.merge\nrefs/heads/main\u0000user.name\nSpike Fixture\u0000user.email\nspike@example.invalid\u0000git-town.main-branch\nmain\u0000git-town.sync-feature-strategy\nmerge\u0000git-town.sync-upstream\nfalse\u0000git-town.push-branches\nfalse\u0000git-town.perennial-branches\n\u0000git-town-branch.intent/3f692f8fd20a0c187a430c3b.parent\nmain\u0000"
+          },
+          "after": {
+            "local_heads": "refs/heads/feature 810d5bc98be38712db2abc5ddd22eb73c310dfc3\nrefs/heads/intent/3f692f8fd20a0c187a430c3b cfdda407c76918c14b398834e3c768e9ffc012cc\nrefs/heads/main 350eb9d3b69723d4036e5bba7f110a10bb98ec22",
+            "worktrees": "worktree /private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/normal/source\u0000HEAD 810d5bc98be38712db2abc5ddd22eb73c310dfc3\u0000branch refs/heads/feature\u0000\u0000worktree /private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/normal/task 中文 space\u0000HEAD cfdda407c76918c14b398834e3c768e9ffc012cc\u0000branch refs/heads/intent/3f692f8fd20a0c187a430c3b\u0000\u0000",
+            "remote_refs": "350eb9d3b69723d4036e5bba7f110a10bb98ec22\tHEAD\n350eb9d3b69723d4036e5bba7f110a10bb98ec22\trefs/heads/main",
+            "local_config": "core.repositoryformatversion\n0\u0000core.filemode\ntrue\u0000core.bare\nfalse\u0000core.logallrefupdates\ntrue\u0000core.ignorecase\ntrue\u0000core.precomposeunicode\ntrue\u0000remote.origin.url\n/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/normal/remote.git\u0000remote.origin.fetch\n+refs/heads/*:refs/remotes/origin/*\u0000branch.main.remote\norigin\u0000branch.main.merge\nrefs/heads/main\u0000user.name\nSpike Fixture\u0000user.email\nspike@example.invalid\u0000git-town.main-branch\nmain\u0000git-town.sync-feature-strategy\nmerge\u0000git-town.sync-upstream\nfalse\u0000git-town.push-branches\nfalse\u0000git-town.perennial-branches\n\u0000git-town-branch.intent/3f692f8fd20a0c187a430c3b.parent\nmain\u0000"
+          },
+          "complete": true,
+          "undone": false
+        }
+      },
+      "stderr": "",
+      "raw_stdout_sha256": "39a15cadd71484d38f43f02ad4499551a61b840927bcbe3fc75b5d1c5b476591"
+    },
+    {
+      "time": "2026-11-26T08:46:58.270506+00:00",
+      "cwd": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/normal/source",
+      "argv": [
+        "/Users/liuhui/Documents/code/git-intent-spike/bin/git-intent",
+        "-C",
+        "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/normal/source",
+        "validate",
+        "--",
+        "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+        "-c",
+        "from pathlib import Path; assert Path('message.txt').read_text() == 'hello feature\\n'"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "observed_state": "awaiting_review",
+        "observed_reason": "validation passed for this candidate; Crit approval binding still required",
+        "task_id": "3f692f8fd20a0c187a430c3b",
+        "start_head_oid": "810d5bc98be38712db2abc5ddd22eb73c310dfc3",
+        "rounds": [
+          {
+            "round_id": "6f9fc67d93a17b1120c8d8d6",
+            "review_base_ref": "refs/remotes/origin/main",
+            "review_base_commit_oid": "350eb9d3b69723d4036e5bba7f110a10bb98ec22",
+            "review_base_tree_oid": "2815910a6b5fd1b97665c9de8cf9ddf6e7dea954",
+            "candidate_commit_oid": "cfdda407c76918c14b398834e3c768e9ffc012cc",
+            "candidate_tree_oid": "d9398376a8309ed544ecd92263c3f59fc2a0e9a7",
+            "candidate_ref": "refs/git-intent/3f692f8fd20a0c187a430c3b/6f9fc67d93a17b1120c8d8d6",
+            "paths": [
+              "message.txt"
+            ],
+            "validation": {
+              "time": "2026-11-26T08:46:57.843052Z",
+              "cwd": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/normal/task 中文 space",
+              "argv": [
+                "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+                "-c",
+                "from pathlib import Path; assert Path('message.txt').read_text() == 'hello feature\\n'"
+              ],
+              "exit_code": 0,
+              "stdout": "",
+              "stderr": ""
+            },
+            "validation_valid": true,
+            "review_state": "not_reviewed"
+          }
+        ],
+        "operation": {
+          "operation_record_id": "fab0c0cf2a0d148b1bcfe00e",
+          "git_town_identity": "e7242a87fbc048e8f4f6a96cbb2901640b9f2c88cfe91b7856efd308727359e9",
+          "before": {
+            "local_heads": "refs/heads/feature 810d5bc98be38712db2abc5ddd22eb73c310dfc3\nrefs/heads/intent/3f692f8fd20a0c187a430c3b 810d5bc98be38712db2abc5ddd22eb73c310dfc3\nrefs/heads/main 9673ec183e89ab285fb0451b3c133dfdb3a6196b",
+            "worktrees": "worktree /private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/normal/source\u0000HEAD 810d5bc98be38712db2abc5ddd22eb73c310dfc3\u0000branch refs/heads/feature\u0000\u0000worktree /private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/normal/task 中文 space\u0000HEAD 810d5bc98be38712db2abc5ddd22eb73c310dfc3\u0000branch refs/heads/intent/3f692f8fd20a0c187a430c3b\u0000\u0000",
+            "remote_refs": "350eb9d3b69723d4036e5bba7f110a10bb98ec22\tHEAD\n350eb9d3b69723d4036e5bba7f110a10bb98ec22\trefs/heads/main",
+            "local_config": "core.repositoryformatversion\n0\u0000core.filemode\ntrue\u0000core.bare\nfalse\u0000core.logallrefupdates\ntrue\u0000core.ignorecase\ntrue\u0000core.precomposeunicode\ntrue\u0000remote.origin.url\n/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/normal/remote.git\u0000remote.origin.fetch\n+refs/heads/*:refs/remotes/origin/*\u0000branch.main.remote\norigin\u0000branch.main.merge\nrefs/heads/main\u0000user.name\nSpike Fixture\u0000user.email\nspike@example.invalid\u0000git-town.main-branch\nmain\u0000git-town.sync-feature-strategy\nmerge\u0000git-town.sync-upstream\nfalse\u0000git-town.push-branches\nfalse\u0000git-town.perennial-branches\n\u0000git-town-branch.intent/3f692f8fd20a0c187a430c3b.parent\nmain\u0000"
+          },
+          "after": {
+            "local_heads": "refs/heads/feature 810d5bc98be38712db2abc5ddd22eb73c310dfc3\nrefs/heads/intent/3f692f8fd20a0c187a430c3b cfdda407c76918c14b398834e3c768e9ffc012cc\nrefs/heads/main 350eb9d3b69723d4036e5bba7f110a10bb98ec22",
+            "worktrees": "worktree /private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/normal/source\u0000HEAD 810d5bc98be38712db2abc5ddd22eb73c310dfc3\u0000branch refs/heads/feature\u0000\u0000worktree /private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/normal/task 中文 space\u0000HEAD cfdda407c76918c14b398834e3c768e9ffc012cc\u0000branch refs/heads/intent/3f692f8fd20a0c187a430c3b\u0000\u0000",
+            "remote_refs": "350eb9d3b69723d4036e5bba7f110a10bb98ec22\tHEAD\n350eb9d3b69723d4036e5bba7f110a10bb98ec22\trefs/heads/main",
+            "local_config": "core.repositoryformatversion\n0\u0000core.filemode\ntrue\u0000core.bare\nfalse\u0000core.logallrefupdates\ntrue\u0000core.ignorecase\ntrue\u0000core.precomposeunicode\ntrue\u0000remote.origin.url\n/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/normal/remote.git\u0000remote.origin.fetch\n+refs/heads/*:refs/remotes/origin/*\u0000branch.main.remote\norigin\u0000branch.main.merge\nrefs/heads/main\u0000user.name\nSpike Fixture\u0000user.email\nspike@example.invalid\u0000git-town.main-branch\nmain\u0000git-town.sync-feature-strategy\nmerge\u0000git-town.sync-upstream\nfalse\u0000git-town.push-branches\nfalse\u0000git-town.perennial-branches\n\u0000git-town-branch.intent/3f692f8fd20a0c187a430c3b.parent\nmain\u0000"
+          },
+          "complete": true,
+          "undone": false
+        }
+      },
+      "stderr": "",
+      "raw_stdout_sha256": "84087099a504aa450b4da8c8175629d5c24c24396b095713c4784c5af2dd4b33"
+    },
+    {
+      "time": "2026-11-26T08:46:58.337997+00:00",
+      "cwd": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/normal/source",
+      "argv": [
+        "/Users/liuhui/Documents/code/git-intent-spike/bin/git-intent",
+        "-C",
+        "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/normal/source",
+        "status"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "observed_state": "review_stale",
+        "observed_reason": "workspace has changes (NUL records shown as lines):\n1 .M N... 100644 100644 100644 b9cf0e5d86e395682dad371e5e0db1dc93708964 b9cf0e5d86e395682dad371e5e0db1dc93708964 message.txt\n",
+        "task_id": "3f692f8fd20a0c187a430c3b",
+        "start_head_oid": "810d5bc98be38712db2abc5ddd22eb73c310dfc3",
+        "rounds": [
+          {
+            "round_id": "6f9fc67d93a17b1120c8d8d6",
+            "review_base_ref": "refs/remotes/origin/main",
+            "review_base_commit_oid": "350eb9d3b69723d4036e5bba7f110a10bb98ec22",
+            "review_base_tree_oid": "2815910a6b5fd1b97665c9de8cf9ddf6e7dea954",
+            "candidate_commit_oid": "cfdda407c76918c14b398834e3c768e9ffc012cc",
+            "candidate_tree_oid": "d9398376a8309ed544ecd92263c3f59fc2a0e9a7",
+            "candidate_ref": "refs/git-intent/3f692f8fd20a0c187a430c3b/6f9fc67d93a17b1120c8d8d6",
+            "paths": [
+              "message.txt"
+            ],
+            "validation": {
+              "time": "2026-11-26T08:46:57.843052Z",
+              "cwd": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/normal/task 中文 space",
+              "argv": [
+                "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+                "-c",
+                "from pathlib import Path; assert Path('message.txt').read_text() == 'hello feature\\n'"
+              ],
+              "exit_code": 0,
+              "stdout": "",
+              "stderr": ""
+            },
+            "validation_valid": true,
+            "review_state": "not_reviewed"
+          }
+        ],
+        "operation": {
+          "operation_record_id": "fab0c0cf2a0d148b1bcfe00e",
+          "git_town_identity": "e7242a87fbc048e8f4f6a96cbb2901640b9f2c88cfe91b7856efd308727359e9",
+          "before": {
+            "local_heads": "refs/heads/feature 810d5bc98be38712db2abc5ddd22eb73c310dfc3\nrefs/heads/intent/3f692f8fd20a0c187a430c3b 810d5bc98be38712db2abc5ddd22eb73c310dfc3\nrefs/heads/main 9673ec183e89ab285fb0451b3c133dfdb3a6196b",
+            "worktrees": "worktree /private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/normal/source\u0000HEAD 810d5bc98be38712db2abc5ddd22eb73c310dfc3\u0000branch refs/heads/feature\u0000\u0000worktree /private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/normal/task 中文 space\u0000HEAD 810d5bc98be38712db2abc5ddd22eb73c310dfc3\u0000branch refs/heads/intent/3f692f8fd20a0c187a430c3b\u0000\u0000",
+            "remote_refs": "350eb9d3b69723d4036e5bba7f110a10bb98ec22\tHEAD\n350eb9d3b69723d4036e5bba7f110a10bb98ec22\trefs/heads/main",
+            "local_config": "core.repositoryformatversion\n0\u0000core.filemode\ntrue\u0000core.bare\nfalse\u0000core.logallrefupdates\ntrue\u0000core.ignorecase\ntrue\u0000core.precomposeunicode\ntrue\u0000remote.origin.url\n/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/normal/remote.git\u0000remote.origin.fetch\n+refs/heads/*:refs/remotes/origin/*\u0000branch.main.remote\norigin\u0000branch.main.merge\nrefs/heads/main\u0000user.name\nSpike Fixture\u0000user.email\nspike@example.invalid\u0000git-town.main-branch\nmain\u0000git-town.sync-feature-strategy\nmerge\u0000git-town.sync-upstream\nfalse\u0000git-town.push-branches\nfalse\u0000git-town.perennial-branches\n\u0000git-town-branch.intent/3f692f8fd20a0c187a430c3b.parent\nmain\u0000"
+          },
+          "after": {
+            "local_heads": "refs/heads/feature 810d5bc98be38712db2abc5ddd22eb73c310dfc3\nrefs/heads/intent/3f692f8fd20a0c187a430c3b cfdda407c76918c14b398834e3c768e9ffc012cc\nrefs/heads/main 350eb9d3b69723d4036e5bba7f110a10bb98ec22",
+            "worktrees": "worktree /private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/normal/source\u0000HEAD 810d5bc98be38712db2abc5ddd22eb73c310dfc3\u0000branch refs/heads/feature\u0000\u0000worktree /private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/normal/task 中文 space\u0000HEAD cfdda407c76918c14b398834e3c768e9ffc012cc\u0000branch refs/heads/intent/3f692f8fd20a0c187a430c3b\u0000\u0000",
+            "remote_refs": "350eb9d3b69723d4036e5bba7f110a10bb98ec22\tHEAD\n350eb9d3b69723d4036e5bba7f110a10bb98ec22\trefs/heads/main",
+            "local_config": "core.repositoryformatversion\n0\u0000core.filemode\ntrue\u0000core.bare\nfalse\u0000core.logallrefupdates\ntrue\u0000core.ignorecase\ntrue\u0000core.precomposeunicode\ntrue\u0000remote.origin.url\n/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/normal/remote.git\u0000remote.origin.fetch\n+refs/heads/*:refs/remotes/origin/*\u0000branch.main.remote\norigin\u0000branch.main.merge\nrefs/heads/main\u0000user.name\nSpike Fixture\u0000user.email\nspike@example.invalid\u0000git-town.main-branch\nmain\u0000git-town.sync-feature-strategy\nmerge\u0000git-town.sync-upstream\nfalse\u0000git-town.push-branches\nfalse\u0000git-town.perennial-branches\n\u0000git-town-branch.intent/3f692f8fd20a0c187a430c3b.parent\nmain\u0000"
+          },
+          "complete": true,
+          "undone": false
+        }
+      },
+      "stderr": "",
+      "raw_stdout_sha256": "c6f145e48288c345ced2cbb2bd274cc593648c2999faf4068975a1e7c950cb53"
+    },
+    {
+      "time": "2026-11-26T08:46:59.158801+00:00",
+      "cwd": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/normal/source",
+      "argv": [
+        "/Users/liuhui/Documents/code/git-intent-spike/bin/git-intent",
+        "-C",
+        "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/normal/source",
+        "candidate",
+        "refs/remotes/origin/main",
+        "--",
+        "message.txt"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "observed_state": "awaiting_review",
+        "observed_reason": "candidate frozen; review and validation must target this round",
+        "task_id": "3f692f8fd20a0c187a430c3b",
+        "start_head_oid": "810d5bc98be38712db2abc5ddd22eb73c310dfc3",
+        "rounds": [
+          {
+            "round_id": "6f9fc67d93a17b1120c8d8d6",
+            "review_base_ref": "refs/remotes/origin/main",
+            "review_base_commit_oid": "350eb9d3b69723d4036e5bba7f110a10bb98ec22",
+            "review_base_tree_oid": "2815910a6b5fd1b97665c9de8cf9ddf6e7dea954",
+            "candidate_commit_oid": "cfdda407c76918c14b398834e3c768e9ffc012cc",
+            "candidate_tree_oid": "d9398376a8309ed544ecd92263c3f59fc2a0e9a7",
+            "candidate_ref": "refs/git-intent/3f692f8fd20a0c187a430c3b/6f9fc67d93a17b1120c8d8d6",
+            "paths": [
+              "message.txt"
+            ],
+            "validation": {
+              "time": "2026-11-26T08:46:57.843052Z",
+              "cwd": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/normal/task 中文 space",
+              "argv": [
+                "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+                "-c",
+                "from pathlib import Path; assert Path('message.txt').read_text() == 'hello feature\\n'"
+              ],
+              "exit_code": 0,
+              "stdout": "",
+              "stderr": ""
+            },
+            "validation_valid": true,
+            "review_state": "not_reviewed"
+          },
+          {
+            "round_id": "ecaea3ed79ae127f35192e56",
+            "review_base_ref": "refs/remotes/origin/main",
+            "review_base_commit_oid": "350eb9d3b69723d4036e5bba7f110a10bb98ec22",
+            "review_base_tree_oid": "2815910a6b5fd1b97665c9de8cf9ddf6e7dea954",
+            "candidate_commit_oid": "d1c79a7c662e9f1030aa245395e3a199df34762c",
+            "candidate_tree_oid": "9f613cb1556204bff76d297be4ad702156a06275",
+            "candidate_ref": "refs/git-intent/3f692f8fd20a0c187a430c3b/ecaea3ed79ae127f35192e56",
+            "paths": [
+              "message.txt"
+            ],
+            "validation_valid": false,
+            "review_state": "not_reviewed"
+          }
+        ],
+        "operation": {
+          "operation_record_id": "fab0c0cf2a0d148b1bcfe00e",
+          "git_town_identity": "e7242a87fbc048e8f4f6a96cbb2901640b9f2c88cfe91b7856efd308727359e9",
+          "before": {
+            "local_heads": "refs/heads/feature 810d5bc98be38712db2abc5ddd22eb73c310dfc3\nrefs/heads/intent/3f692f8fd20a0c187a430c3b 810d5bc98be38712db2abc5ddd22eb73c310dfc3\nrefs/heads/main 9673ec183e89ab285fb0451b3c133dfdb3a6196b",
+            "worktrees": "worktree /private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/normal/source\u0000HEAD 810d5bc98be38712db2abc5ddd22eb73c310dfc3\u0000branch refs/heads/feature\u0000\u0000worktree /private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/normal/task 中文 space\u0000HEAD 810d5bc98be38712db2abc5ddd22eb73c310dfc3\u0000branch refs/heads/intent/3f692f8fd20a0c187a430c3b\u0000\u0000",
+            "remote_refs": "350eb9d3b69723d4036e5bba7f110a10bb98ec22\tHEAD\n350eb9d3b69723d4036e5bba7f110a10bb98ec22\trefs/heads/main",
+            "local_config": "core.repositoryformatversion\n0\u0000core.filemode\ntrue\u0000core.bare\nfalse\u0000core.logallrefupdates\ntrue\u0000core.ignorecase\ntrue\u0000core.precomposeunicode\ntrue\u0000remote.origin.url\n/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/normal/remote.git\u0000remote.origin.fetch\n+refs/heads/*:refs/remotes/origin/*\u0000branch.main.remote\norigin\u0000branch.main.merge\nrefs/heads/main\u0000user.name\nSpike Fixture\u0000user.email\nspike@example.invalid\u0000git-town.main-branch\nmain\u0000git-town.sync-feature-strategy\nmerge\u0000git-town.sync-upstream\nfalse\u0000git-town.push-branches\nfalse\u0000git-town.perennial-branches\n\u0000git-town-branch.intent/3f692f8fd20a0c187a430c3b.parent\nmain\u0000"
+          },
+          "after": {
+            "local_heads": "refs/heads/feature 810d5bc98be38712db2abc5ddd22eb73c310dfc3\nrefs/heads/intent/3f692f8fd20a0c187a430c3b cfdda407c76918c14b398834e3c768e9ffc012cc\nrefs/heads/main 350eb9d3b69723d4036e5bba7f110a10bb98ec22",
+            "worktrees": "worktree /private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/normal/source\u0000HEAD 810d5bc98be38712db2abc5ddd22eb73c310dfc3\u0000branch refs/heads/feature\u0000\u0000worktree /private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/normal/task 中文 space\u0000HEAD cfdda407c76918c14b398834e3c768e9ffc012cc\u0000branch refs/heads/intent/3f692f8fd20a0c187a430c3b\u0000\u0000",
+            "remote_refs": "350eb9d3b69723d4036e5bba7f110a10bb98ec22\tHEAD\n350eb9d3b69723d4036e5bba7f110a10bb98ec22\trefs/heads/main",
+            "local_config": "core.repositoryformatversion\n0\u0000core.filemode\ntrue\u0000core.bare\nfalse\u0000core.logallrefupdates\ntrue\u0000core.ignorecase\ntrue\u0000core.precomposeunicode\ntrue\u0000remote.origin.url\n/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/normal/remote.git\u0000remote.origin.fetch\n+refs/heads/*:refs/remotes/origin/*\u0000branch.main.remote\norigin\u0000branch.main.merge\nrefs/heads/main\u0000user.name\nSpike Fixture\u0000user.email\nspike@example.invalid\u0000git-town.main-branch\nmain\u0000git-town.sync-feature-strategy\nmerge\u0000git-town.sync-upstream\nfalse\u0000git-town.push-branches\nfalse\u0000git-town.perennial-branches\n\u0000git-town-branch.intent/3f692f8fd20a0c187a430c3b.parent\nmain\u0000"
+          },
+          "complete": true,
+          "undone": false
+        }
+      },
+      "stderr": "",
+      "raw_stdout_sha256": "25849772c7f5a04079978308ccd6542d7f2150233fa195fae6fe2341f7c40139"
+    },
+    {
+      "time": "2026-11-26T08:46:59.364361+00:00",
+      "cwd": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/normal/source",
+      "argv": [
+        "/Users/liuhui/Documents/code/git-intent-spike/bin/git-intent",
+        "-C",
+        "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/normal/source",
+        "status"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "observed_state": "awaiting_review",
+        "observed_reason": "candidate frozen; review and validation must target this round",
+        "task_id": "3f692f8fd20a0c187a430c3b",
+        "start_head_oid": "810d5bc98be38712db2abc5ddd22eb73c310dfc3",
+        "rounds": [
+          {
+            "round_id": "6f9fc67d93a17b1120c8d8d6",
+            "review_base_ref": "refs/remotes/origin/main",
+            "review_base_commit_oid": "350eb9d3b69723d4036e5bba7f110a10bb98ec22",
+            "review_base_tree_oid": "2815910a6b5fd1b97665c9de8cf9ddf6e7dea954",
+            "candidate_commit_oid": "cfdda407c76918c14b398834e3c768e9ffc012cc",
+            "candidate_tree_oid": "d9398376a8309ed544ecd92263c3f59fc2a0e9a7",
+            "candidate_ref": "refs/git-intent/3f692f8fd20a0c187a430c3b/6f9fc67d93a17b1120c8d8d6",
+            "paths": [
+              "message.txt"
+            ],
+            "validation": {
+              "time": "2026-11-26T08:46:57.843052Z",
+              "cwd": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/normal/task 中文 space",
+              "argv": [
+                "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+                "-c",
+                "from pathlib import Path; assert Path('message.txt').read_text() == 'hello feature\\n'"
+              ],
+              "exit_code": 0,
+              "stdout": "",
+              "stderr": ""
+            },
+            "validation_valid": true,
+            "review_state": "not_reviewed"
+          },
+          {
+            "round_id": "ecaea3ed79ae127f35192e56",
+            "review_base_ref": "refs/remotes/origin/main",
+            "review_base_commit_oid": "350eb9d3b69723d4036e5bba7f110a10bb98ec22",
+            "review_base_tree_oid": "2815910a6b5fd1b97665c9de8cf9ddf6e7dea954",
+            "candidate_commit_oid": "d1c79a7c662e9f1030aa245395e3a199df34762c",
+            "candidate_tree_oid": "9f613cb1556204bff76d297be4ad702156a06275",
+            "candidate_ref": "refs/git-intent/3f692f8fd20a0c187a430c3b/ecaea3ed79ae127f35192e56",
+            "paths": [
+              "message.txt"
+            ],
+            "validation_valid": false,
+            "review_state": "not_reviewed"
+          }
+        ],
+        "operation": {
+          "operation_record_id": "fab0c0cf2a0d148b1bcfe00e",
+          "git_town_identity": "e7242a87fbc048e8f4f6a96cbb2901640b9f2c88cfe91b7856efd308727359e9",
+          "before": {
+            "local_heads": "refs/heads/feature 810d5bc98be38712db2abc5ddd22eb73c310dfc3\nrefs/heads/intent/3f692f8fd20a0c187a430c3b 810d5bc98be38712db2abc5ddd22eb73c310dfc3\nrefs/heads/main 9673ec183e89ab285fb0451b3c133dfdb3a6196b",
+            "worktrees": "worktree /private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/normal/source\u0000HEAD 810d5bc98be38712db2abc5ddd22eb73c310dfc3\u0000branch refs/heads/feature\u0000\u0000worktree /private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/normal/task 中文 space\u0000HEAD 810d5bc98be38712db2abc5ddd22eb73c310dfc3\u0000branch refs/heads/intent/3f692f8fd20a0c187a430c3b\u0000\u0000",
+            "remote_refs": "350eb9d3b69723d4036e5bba7f110a10bb98ec22\tHEAD\n350eb9d3b69723d4036e5bba7f110a10bb98ec22\trefs/heads/main",
+            "local_config": "core.repositoryformatversion\n0\u0000core.filemode\ntrue\u0000core.bare\nfalse\u0000core.logallrefupdates\ntrue\u0000core.ignorecase\ntrue\u0000core.precomposeunicode\ntrue\u0000remote.origin.url\n/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/normal/remote.git\u0000remote.origin.fetch\n+refs/heads/*:refs/remotes/origin/*\u0000branch.main.remote\norigin\u0000branch.main.merge\nrefs/heads/main\u0000user.name\nSpike Fixture\u0000user.email\nspike@example.invalid\u0000git-town.main-branch\nmain\u0000git-town.sync-feature-strategy\nmerge\u0000git-town.sync-upstream\nfalse\u0000git-town.push-branches\nfalse\u0000git-town.perennial-branches\n\u0000git-town-branch.intent/3f692f8fd20a0c187a430c3b.parent\nmain\u0000"
+          },
+          "after": {
+            "local_heads": "refs/heads/feature 810d5bc98be38712db2abc5ddd22eb73c310dfc3\nrefs/heads/intent/3f692f8fd20a0c187a430c3b cfdda407c76918c14b398834e3c768e9ffc012cc\nrefs/heads/main 350eb9d3b69723d4036e5bba7f110a10bb98ec22",
+            "worktrees": "worktree /private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/normal/source\u0000HEAD 810d5bc98be38712db2abc5ddd22eb73c310dfc3\u0000branch refs/heads/feature\u0000\u0000worktree /private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/normal/task 中文 space\u0000HEAD cfdda407c76918c14b398834e3c768e9ffc012cc\u0000branch refs/heads/intent/3f692f8fd20a0c187a430c3b\u0000\u0000",
+            "remote_refs": "350eb9d3b69723d4036e5bba7f110a10bb98ec22\tHEAD\n350eb9d3b69723d4036e5bba7f110a10bb98ec22\trefs/heads/main",
+            "local_config": "core.repositoryformatversion\n0\u0000core.filemode\ntrue\u0000core.bare\nfalse\u0000core.logallrefupdates\ntrue\u0000core.ignorecase\ntrue\u0000core.precomposeunicode\ntrue\u0000remote.origin.url\n/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/normal/remote.git\u0000remote.origin.fetch\n+refs/heads/*:refs/remotes/origin/*\u0000branch.main.remote\norigin\u0000branch.main.merge\nrefs/heads/main\u0000user.name\nSpike Fixture\u0000user.email\nspike@example.invalid\u0000git-town.main-branch\nmain\u0000git-town.sync-feature-strategy\nmerge\u0000git-town.sync-upstream\nfalse\u0000git-town.push-branches\nfalse\u0000git-town.perennial-branches\n\u0000git-town-branch.intent/3f692f8fd20a0c187a430c3b.parent\nmain\u0000"
+          },
+          "complete": true,
+          "undone": false
+        }
+      },
+      "stderr": "",
+      "raw_stdout_sha256": "25849772c7f5a04079978308ccd6542d7f2150233fa195fae6fe2341f7c40139"
+    },
+    {
+      "time": "2026-11-26T08:47:00.272904+00:00",
+      "cwd": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/conflict/source",
+      "argv": [
+        "/Users/liuhui/Documents/code/git-intent-spike/bin/git-intent",
+        "-C",
+        "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/conflict/source",
+        "begin",
+        "conflict",
+        "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/conflict/task 中文 space",
+        "main"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "observed_state": "ready",
+        "observed_reason": "task worktree created; sync before freezing a candidate",
+        "task_id": "05897cc23c0fc7bd41ac8839",
+        "start_head_oid": "9493f32d98d9c3636d860f3a65ee9959d7f19701",
+        "rounds": null,
+        "operation": null
+      },
+      "stderr": "",
+      "raw_stdout_sha256": "845c7717a5395f357126c86ea5a446d4ec418e396501987e9d9ea24068cad085"
+    },
+    {
+      "time": "2026-11-26T08:47:00.302248+00:00",
+      "cwd": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/conflict/source",
+      "argv": [
+        "git",
+        "ls-remote",
+        "origin"
+      ],
+      "exit_code": 0,
+      "stdout": "80f28841b2076d18ae0cf1c230dfcdab98b1fe54\tHEAD\n80f28841b2076d18ae0cf1c230dfcdab98b1fe54\trefs/heads/main\n",
+      "stderr": "",
+      "raw_stdout_sha256": "c03455b6146b4a5cea5f145118cce82b7a52e2cb195c6d85a06dbafc61d837a7"
+    },
+    {
+      "time": "2026-11-26T08:47:02.127945+00:00",
+      "cwd": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/conflict/source",
+      "argv": [
+        "/Users/liuhui/Documents/code/git-intent-spike/bin/git-intent",
+        "-C",
+        "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/conflict/source",
+        "sync"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "sync paused: resolve and stage conflicts, then run continue\n",
+      "raw_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "time": "2026-11-26T08:47:02.139583+00:00",
+      "cwd": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/conflict/task 中文 space",
+      "argv": [
+        "git",
+        "ls-files",
+        "--unmerged",
+        "-z"
+      ],
+      "exit_code": 0,
+      "stdout": "100644 4bb183624fc7ae605a8c45a675a52f08847311d9 1\tmessage.txt\u0000100644 b9cf0e5d86e395682dad371e5e0db1dc93708964 2\tmessage.txt\u0000100644 2edd422587f4df82ae443d6c70c2dab4d152a4c4 3\tmessage.txt\u0000",
+      "stderr": "",
+      "raw_stdout_sha256": "74db6af29c088e892ea3eff11c7a343cf67f4f895c927b70f05d01b9a7a60d24"
+    },
+    {
+      "time": "2026-11-26T08:47:02.460913+00:00",
+      "cwd": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/conflict/source",
+      "argv": [
+        "/Users/liuhui/Documents/code/git-intent-spike/bin/git-intent",
+        "-C",
+        "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/conflict/source",
+        "continue"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "resolve and stage unmerged paths first: \"100644 4bb183624fc7ae605a8c45a675a52f08847311d9 1\\tmessage.txt\\x00100644 b9cf0e5d86e395682dad371e5e0db1dc93708964 2\\tmessage.txt\\x00100644 2edd422587f4df82ae443d6c70c2dab4d152a4c4 3\\tmessage.txt\\x00\"\n",
+      "raw_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "time": "2026-11-26T08:47:02.478051+00:00",
+      "cwd": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/conflict/task 中文 space",
+      "argv": [
+        "git",
+        "add",
+        "--",
+        "message.txt"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "raw_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "time": "2026-11-26T08:47:03.688632+00:00",
+      "cwd": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/conflict/source",
+      "argv": [
+        "/Users/liuhui/Documents/code/git-intent-spike/bin/git-intent",
+        "-C",
+        "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/conflict/source",
+        "continue"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "observed_state": "awaiting_candidate",
+        "observed_reason": "sync completed; clean worktrees, parent ancestry and unchanged local remote refs checked",
+        "task_id": "05897cc23c0fc7bd41ac8839",
+        "start_head_oid": "9493f32d98d9c3636d860f3a65ee9959d7f19701",
+        "rounds": null,
+        "operation": {
+          "operation_record_id": "6ece45a0509f1157531a21a9",
+          "git_town_identity": "015fafadb4bce286bc8ae5b52e4395ceb1a606d6671b96bbb42029b0ef4d2d84",
+          "before": {
+            "local_heads": "refs/heads/feature 9493f32d98d9c3636d860f3a65ee9959d7f19701\nrefs/heads/intent/05897cc23c0fc7bd41ac8839 9493f32d98d9c3636d860f3a65ee9959d7f19701\nrefs/heads/main 9bce94a2bf661810ce35ef24fac7d432415d0080",
+            "worktrees": "worktree /private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/conflict/source\u0000HEAD 9493f32d98d9c3636d860f3a65ee9959d7f19701\u0000branch refs/heads/feature\u0000\u0000worktree /private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/conflict/task 中文 space\u0000HEAD 9493f32d98d9c3636d860f3a65ee9959d7f19701\u0000branch refs/heads/intent/05897cc23c0fc7bd41ac8839\u0000\u0000",
+            "remote_refs": "80f28841b2076d18ae0cf1c230dfcdab98b1fe54\tHEAD\n80f28841b2076d18ae0cf1c230dfcdab98b1fe54\trefs/heads/main",
+            "local_config": "core.repositoryformatversion\n0\u0000core.filemode\ntrue\u0000core.bare\nfalse\u0000core.logallrefupdates\ntrue\u0000core.ignorecase\ntrue\u0000core.precomposeunicode\ntrue\u0000remote.origin.url\n/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/conflict/remote.git\u0000remote.origin.fetch\n+refs/heads/*:refs/remotes/origin/*\u0000branch.main.remote\norigin\u0000branch.main.merge\nrefs/heads/main\u0000user.name\nSpike Fixture\u0000user.email\nspike@example.invalid\u0000git-town.main-branch\nmain\u0000git-town.sync-feature-strategy\nmerge\u0000git-town.sync-upstream\nfalse\u0000git-town.push-branches\nfalse\u0000git-town.perennial-branches\n\u0000git-town-branch.intent/05897cc23c0fc7bd41ac8839.parent\nmain\u0000"
+          },
+          "after": {
+            "local_heads": "refs/heads/feature 9493f32d98d9c3636d860f3a65ee9959d7f19701\nrefs/heads/intent/05897cc23c0fc7bd41ac8839 6291066a5e6ed3c44df6afe097ef949b8874077a\nrefs/heads/main 80f28841b2076d18ae0cf1c230dfcdab98b1fe54",
+            "worktrees": "worktree /private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/conflict/source\u0000HEAD 9493f32d98d9c3636d860f3a65ee9959d7f19701\u0000branch refs/heads/feature\u0000\u0000worktree /private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/conflict/task 中文 space\u0000HEAD 6291066a5e6ed3c44df6afe097ef949b8874077a\u0000branch refs/heads/intent/05897cc23c0fc7bd41ac8839\u0000\u0000",
+            "remote_refs": "80f28841b2076d18ae0cf1c230dfcdab98b1fe54\tHEAD\n80f28841b2076d18ae0cf1c230dfcdab98b1fe54\trefs/heads/main",
+            "local_config": "core.repositoryformatversion\n0\u0000core.filemode\ntrue\u0000core.bare\nfalse\u0000core.logallrefupdates\ntrue\u0000core.ignorecase\ntrue\u0000core.precomposeunicode\ntrue\u0000remote.origin.url\n/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/conflict/remote.git\u0000remote.origin.fetch\n+refs/heads/*:refs/remotes/origin/*\u0000branch.main.remote\norigin\u0000branch.main.merge\nrefs/heads/main\u0000user.name\nSpike Fixture\u0000user.email\nspike@example.invalid\u0000git-town.main-branch\nmain\u0000git-town.sync-feature-strategy\nmerge\u0000git-town.sync-upstream\nfalse\u0000git-town.push-branches\nfalse\u0000git-town.perennial-branches\n\u0000git-town-branch.intent/05897cc23c0fc7bd41ac8839.parent\nmain\u0000"
+          },
+          "complete": true,
+          "undone": false
+        }
+      },
+      "stderr": "",
+      "raw_stdout_sha256": "32b8a9f54855e7c618350018a4be276020a551c12ade88ca522d187d40c436d1"
+    },
+    {
+      "time": "2026-11-26T08:47:03.700521+00:00",
+      "cwd": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/conflict/task 中文 space",
+      "argv": [
+        "git",
+        "ls-files",
+        "--unmerged",
+        "-z"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "raw_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "time": "2026-11-26T08:47:03.729755+00:00",
+      "cwd": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/conflict/source",
+      "argv": [
+        "git",
+        "ls-remote",
+        "origin"
+      ],
+      "exit_code": 0,
+      "stdout": "80f28841b2076d18ae0cf1c230dfcdab98b1fe54\tHEAD\n80f28841b2076d18ae0cf1c230dfcdab98b1fe54\trefs/heads/main\n",
+      "stderr": "",
+      "raw_stdout_sha256": "c03455b6146b4a5cea5f145118cce82b7a52e2cb195c6d85a06dbafc61d837a7"
+    },
+    {
+      "time": "2026-11-26T08:47:04.540604+00:00",
+      "cwd": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/conflict/source",
+      "argv": [
+        "/Users/liuhui/Documents/code/git-intent-spike/bin/git-intent",
+        "-C",
+        "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/conflict/source",
+        "candidate",
+        "refs/remotes/origin/main",
+        "--",
+        "message.txt"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "observed_state": "awaiting_review",
+        "observed_reason": "candidate frozen; review and validation must target this round",
+        "task_id": "05897cc23c0fc7bd41ac8839",
+        "start_head_oid": "9493f32d98d9c3636d860f3a65ee9959d7f19701",
+        "rounds": [
+          {
+            "round_id": "42461091c0b0550d93e20fc4",
+            "review_base_ref": "refs/remotes/origin/main",
+            "review_base_commit_oid": "80f28841b2076d18ae0cf1c230dfcdab98b1fe54",
+            "review_base_tree_oid": "b170613c15696fc8dcfc453070deee58691d3b3d",
+            "candidate_commit_oid": "6291066a5e6ed3c44df6afe097ef949b8874077a",
+            "candidate_tree_oid": "539e535107388a271a7e73e5c25c722ff5448858",
+            "candidate_ref": "refs/git-intent/05897cc23c0fc7bd41ac8839/42461091c0b0550d93e20fc4",
+            "paths": [
+              "message.txt"
+            ],
+            "validation_valid": false,
+            "review_state": "not_reviewed"
+          }
+        ],
+        "operation": {
+          "operation_record_id": "6ece45a0509f1157531a21a9",
+          "git_town_identity": "015fafadb4bce286bc8ae5b52e4395ceb1a606d6671b96bbb42029b0ef4d2d84",
+          "before": {
+            "local_heads": "refs/heads/feature 9493f32d98d9c3636d860f3a65ee9959d7f19701\nrefs/heads/intent/05897cc23c0fc7bd41ac8839 9493f32d98d9c3636d860f3a65ee9959d7f19701\nrefs/heads/main 9bce94a2bf661810ce35ef24fac7d432415d0080",
+            "worktrees": "worktree /private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/conflict/source\u0000HEAD 9493f32d98d9c3636d860f3a65ee9959d7f19701\u0000branch refs/heads/feature\u0000\u0000worktree /private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/conflict/task 中文 space\u0000HEAD 9493f32d98d9c3636d860f3a65ee9959d7f19701\u0000branch refs/heads/intent/05897cc23c0fc7bd41ac8839\u0000\u0000",
+            "remote_refs": "80f28841b2076d18ae0cf1c230dfcdab98b1fe54\tHEAD\n80f28841b2076d18ae0cf1c230dfcdab98b1fe54\trefs/heads/main",
+            "local_config": "core.repositoryformatversion\n0\u0000core.filemode\ntrue\u0000core.bare\nfalse\u0000core.logallrefupdates\ntrue\u0000core.ignorecase\ntrue\u0000core.precomposeunicode\ntrue\u0000remote.origin.url\n/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/conflict/remote.git\u0000remote.origin.fetch\n+refs/heads/*:refs/remotes/origin/*\u0000branch.main.remote\norigin\u0000branch.main.merge\nrefs/heads/main\u0000user.name\nSpike Fixture\u0000user.email\nspike@example.invalid\u0000git-town.main-branch\nmain\u0000git-town.sync-feature-strategy\nmerge\u0000git-town.sync-upstream\nfalse\u0000git-town.push-branches\nfalse\u0000git-town.perennial-branches\n\u0000git-town-branch.intent/05897cc23c0fc7bd41ac8839.parent\nmain\u0000"
+          },
+          "after": {
+            "local_heads": "refs/heads/feature 9493f32d98d9c3636d860f3a65ee9959d7f19701\nrefs/heads/intent/05897cc23c0fc7bd41ac8839 6291066a5e6ed3c44df6afe097ef949b8874077a\nrefs/heads/main 80f28841b2076d18ae0cf1c230dfcdab98b1fe54",
+            "worktrees": "worktree /private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/conflict/source\u0000HEAD 9493f32d98d9c3636d860f3a65ee9959d7f19701\u0000branch refs/heads/feature\u0000\u0000worktree /private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/conflict/task 中文 space\u0000HEAD 6291066a5e6ed3c44df6afe097ef949b8874077a\u0000branch refs/heads/intent/05897cc23c0fc7bd41ac8839\u0000\u0000",
+            "remote_refs": "80f28841b2076d18ae0cf1c230dfcdab98b1fe54\tHEAD\n80f28841b2076d18ae0cf1c230dfcdab98b1fe54\trefs/heads/main",
+            "local_config": "core.repositoryformatversion\n0\u0000core.filemode\ntrue\u0000core.bare\nfalse\u0000core.logallrefupdates\ntrue\u0000core.ignorecase\ntrue\u0000core.precomposeunicode\ntrue\u0000remote.origin.url\n/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/conflict/remote.git\u0000remote.origin.fetch\n+refs/heads/*:refs/remotes/origin/*\u0000branch.main.remote\norigin\u0000branch.main.merge\nrefs/heads/main\u0000user.name\nSpike Fixture\u0000user.email\nspike@example.invalid\u0000git-town.main-branch\nmain\u0000git-town.sync-feature-strategy\nmerge\u0000git-town.sync-upstream\nfalse\u0000git-town.push-branches\nfalse\u0000git-town.perennial-branches\n\u0000git-town-branch.intent/05897cc23c0fc7bd41ac8839.parent\nmain\u0000"
+          },
+          "complete": true,
+          "undone": false
+        }
+      },
+      "stderr": "",
+      "raw_stdout_sha256": "25644fef4340bbded6b97735d4e2d133ba595a5477d80d749b41b0f6fada87e7"
+    },
+    {
+      "time": "2026-11-26T08:47:05.236865+00:00",
+      "cwd": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/conflict/source",
+      "argv": [
+        "/Users/liuhui/Documents/code/git-intent-spike/bin/git-intent",
+        "-C",
+        "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/conflict/source",
+        "validate",
+        "--",
+        "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+        "-c",
+        "from pathlib import Path; assert Path('message.txt').read_text() == 'hello feature and upstream\\n'"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "observed_state": "awaiting_review",
+        "observed_reason": "validation passed for this candidate; Crit approval binding still required",
+        "task_id": "05897cc23c0fc7bd41ac8839",
+        "start_head_oid": "9493f32d98d9c3636d860f3a65ee9959d7f19701",
+        "rounds": [
+          {
+            "round_id": "42461091c0b0550d93e20fc4",
+            "review_base_ref": "refs/remotes/origin/main",
+            "review_base_commit_oid": "80f28841b2076d18ae0cf1c230dfcdab98b1fe54",
+            "review_base_tree_oid": "b170613c15696fc8dcfc453070deee58691d3b3d",
+            "candidate_commit_oid": "6291066a5e6ed3c44df6afe097ef949b8874077a",
+            "candidate_tree_oid": "539e535107388a271a7e73e5c25c722ff5448858",
+            "candidate_ref": "refs/git-intent/05897cc23c0fc7bd41ac8839/42461091c0b0550d93e20fc4",
+            "paths": [
+              "message.txt"
+            ],
+            "validation": {
+              "time": "2026-11-26T08:47:04.794395Z",
+              "cwd": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/conflict/task 中文 space",
+              "argv": [
+                "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+                "-c",
+                "from pathlib import Path; assert Path('message.txt').read_text() == 'hello feature and upstream\\n'"
+              ],
+              "exit_code": 0,
+              "stdout": "",
+              "stderr": ""
+            },
+            "validation_valid": true,
+            "review_state": "not_reviewed"
+          }
+        ],
+        "operation": {
+          "operation_record_id": "6ece45a0509f1157531a21a9",
+          "git_town_identity": "015fafadb4bce286bc8ae5b52e4395ceb1a606d6671b96bbb42029b0ef4d2d84",
+          "before": {
+            "local_heads": "refs/heads/feature 9493f32d98d9c3636d860f3a65ee9959d7f19701\nrefs/heads/intent/05897cc23c0fc7bd41ac8839 9493f32d98d9c3636d860f3a65ee9959d7f19701\nrefs/heads/main 9bce94a2bf661810ce35ef24fac7d432415d0080",
+            "worktrees": "worktree /private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/conflict/source\u0000HEAD 9493f32d98d9c3636d860f3a65ee9959d7f19701\u0000branch refs/heads/feature\u0000\u0000worktree /private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/conflict/task 中文 space\u0000HEAD 9493f32d98d9c3636d860f3a65ee9959d7f19701\u0000branch refs/heads/intent/05897cc23c0fc7bd41ac8839\u0000\u0000",
+            "remote_refs": "80f28841b2076d18ae0cf1c230dfcdab98b1fe54\tHEAD\n80f28841b2076d18ae0cf1c230dfcdab98b1fe54\trefs/heads/main",
+            "local_config": "core.repositoryformatversion\n0\u0000core.filemode\ntrue\u0000core.bare\nfalse\u0000core.logallrefupdates\ntrue\u0000core.ignorecase\ntrue\u0000core.precomposeunicode\ntrue\u0000remote.origin.url\n/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/conflict/remote.git\u0000remote.origin.fetch\n+refs/heads/*:refs/remotes/origin/*\u0000branch.main.remote\norigin\u0000branch.main.merge\nrefs/heads/main\u0000user.name\nSpike Fixture\u0000user.email\nspike@example.invalid\u0000git-town.main-branch\nmain\u0000git-town.sync-feature-strategy\nmerge\u0000git-town.sync-upstream\nfalse\u0000git-town.push-branches\nfalse\u0000git-town.perennial-branches\n\u0000git-town-branch.intent/05897cc23c0fc7bd41ac8839.parent\nmain\u0000"
+          },
+          "after": {
+            "local_heads": "refs/heads/feature 9493f32d98d9c3636d860f3a65ee9959d7f19701\nrefs/heads/intent/05897cc23c0fc7bd41ac8839 6291066a5e6ed3c44df6afe097ef949b8874077a\nrefs/heads/main 80f28841b2076d18ae0cf1c230dfcdab98b1fe54",
+            "worktrees": "worktree /private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/conflict/source\u0000HEAD 9493f32d98d9c3636d860f3a65ee9959d7f19701\u0000branch refs/heads/feature\u0000\u0000worktree /private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/conflict/task 中文 space\u0000HEAD 6291066a5e6ed3c44df6afe097ef949b8874077a\u0000branch refs/heads/intent/05897cc23c0fc7bd41ac8839\u0000\u0000",
+            "remote_refs": "80f28841b2076d18ae0cf1c230dfcdab98b1fe54\tHEAD\n80f28841b2076d18ae0cf1c230dfcdab98b1fe54\trefs/heads/main",
+            "local_config": "core.repositoryformatversion\n0\u0000core.filemode\ntrue\u0000core.bare\nfalse\u0000core.logallrefupdates\ntrue\u0000core.ignorecase\ntrue\u0000core.precomposeunicode\ntrue\u0000remote.origin.url\n/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/conflict/remote.git\u0000remote.origin.fetch\n+refs/heads/*:refs/remotes/origin/*\u0000branch.main.remote\norigin\u0000branch.main.merge\nrefs/heads/main\u0000user.name\nSpike Fixture\u0000user.email\nspike@example.invalid\u0000git-town.main-branch\nmain\u0000git-town.sync-feature-strategy\nmerge\u0000git-town.sync-upstream\nfalse\u0000git-town.push-branches\nfalse\u0000git-town.perennial-branches\n\u0000git-town-branch.intent/05897cc23c0fc7bd41ac8839.parent\nmain\u0000"
+          },
+          "complete": true,
+          "undone": false
+        }
+      },
+      "stderr": "",
+      "raw_stdout_sha256": "78b9371ed61599b286f26fbfe762f2d2cb5d54d73ee623f3fb9f17edff071857"
+    },
+    {
+      "time": "2026-11-26T08:47:06.206103+00:00",
+      "cwd": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo/source",
+      "argv": [
+        "/Users/liuhui/Documents/code/git-intent-spike/bin/git-intent",
+        "-C",
+        "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo/source",
+        "begin",
+        "undo",
+        "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo/task 中文 space",
+        "main"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "observed_state": "ready",
+        "observed_reason": "task worktree created; sync before freezing a candidate",
+        "task_id": "a903bbcf6b237f9300179863",
+        "start_head_oid": "a9a6c14958c9042e908804345946b27ee407290e",
+        "rounds": null,
+        "operation": null
+      },
+      "stderr": "",
+      "raw_stdout_sha256": "9d72b219dc6d4f5b546377250e06105127142adc202a7abe3754797e9fd1ba00"
+    },
+    {
+      "time": "2026-11-26T08:47:06.220816+00:00",
+      "cwd": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo/task 中文 space",
+      "argv": [
+        "git",
+        "for-each-ref",
+        "--format=%(refname) %(objectname)",
+        "refs/heads/"
+      ],
+      "exit_code": 0,
+      "stdout": "refs/heads/feature a9a6c14958c9042e908804345946b27ee407290e\nrefs/heads/intent/a903bbcf6b237f9300179863 a9a6c14958c9042e908804345946b27ee407290e\nrefs/heads/main ad81e7773f2049ff384e300007693521fe5ca4a0\n",
+      "stderr": "",
+      "raw_stdout_sha256": "1ebdb571362c27447fe8ba672b62b2aaf75b19909254a25e31ecef9a7650e3e0"
+    },
+    {
+      "time": "2026-11-26T08:47:08.468395+00:00",
+      "cwd": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo/source",
+      "argv": [
+        "/Users/liuhui/Documents/code/git-intent-spike/bin/git-intent",
+        "-C",
+        "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo/source",
+        "sync"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "observed_state": "awaiting_candidate",
+        "observed_reason": "sync completed; clean worktrees, parent ancestry and unchanged local remote refs checked",
+        "task_id": "a903bbcf6b237f9300179863",
+        "start_head_oid": "a9a6c14958c9042e908804345946b27ee407290e",
+        "rounds": null,
+        "operation": {
+          "operation_record_id": "dbae8dfb100bb39bdb02d8f3",
+          "git_town_identity": "42bd04b05053a58f641d7c47f90fef34ca5ed790c7da8a8e6a012c8e67f0b2b3",
+          "before": {
+            "local_heads": "refs/heads/feature a9a6c14958c9042e908804345946b27ee407290e\nrefs/heads/intent/a903bbcf6b237f9300179863 a9a6c14958c9042e908804345946b27ee407290e\nrefs/heads/main ad81e7773f2049ff384e300007693521fe5ca4a0",
+            "worktrees": "worktree /private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo/source\u0000HEAD a9a6c14958c9042e908804345946b27ee407290e\u0000branch refs/heads/feature\u0000\u0000worktree /private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo/task 中文 space\u0000HEAD a9a6c14958c9042e908804345946b27ee407290e\u0000branch refs/heads/intent/a903bbcf6b237f9300179863\u0000\u0000",
+            "remote_refs": "9c09f02fa5a2300798bcccfa246ce24c23f985bb\tHEAD\n9c09f02fa5a2300798bcccfa246ce24c23f985bb\trefs/heads/main",
+            "local_config": "core.repositoryformatversion\n0\u0000core.filemode\ntrue\u0000core.bare\nfalse\u0000core.logallrefupdates\ntrue\u0000core.ignorecase\ntrue\u0000core.precomposeunicode\ntrue\u0000remote.origin.url\n/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo/remote.git\u0000remote.origin.fetch\n+refs/heads/*:refs/remotes/origin/*\u0000branch.main.remote\norigin\u0000branch.main.merge\nrefs/heads/main\u0000user.name\nSpike Fixture\u0000user.email\nspike@example.invalid\u0000git-town.main-branch\nmain\u0000git-town.sync-feature-strategy\nmerge\u0000git-town.sync-upstream\nfalse\u0000git-town.push-branches\nfalse\u0000git-town.perennial-branches\n\u0000git-town-branch.intent/a903bbcf6b237f9300179863.parent\nmain\u0000"
+          },
+          "after": {
+            "local_heads": "refs/heads/feature a9a6c14958c9042e908804345946b27ee407290e\nrefs/heads/intent/a903bbcf6b237f9300179863 c7c420034e8332e39808fff7d8ea0a021a1c56fe\nrefs/heads/main 9c09f02fa5a2300798bcccfa246ce24c23f985bb",
+            "worktrees": "worktree /private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo/source\u0000HEAD a9a6c14958c9042e908804345946b27ee407290e\u0000branch refs/heads/feature\u0000\u0000worktree /private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo/task 中文 space\u0000HEAD c7c420034e8332e39808fff7d8ea0a021a1c56fe\u0000branch refs/heads/intent/a903bbcf6b237f9300179863\u0000\u0000",
+            "remote_refs": "9c09f02fa5a2300798bcccfa246ce24c23f985bb\tHEAD\n9c09f02fa5a2300798bcccfa246ce24c23f985bb\trefs/heads/main",
+            "local_config": "core.repositoryformatversion\n0\u0000core.filemode\ntrue\u0000core.bare\nfalse\u0000core.logallrefupdates\ntrue\u0000core.ignorecase\ntrue\u0000core.precomposeunicode\ntrue\u0000remote.origin.url\n/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo/remote.git\u0000remote.origin.fetch\n+refs/heads/*:refs/remotes/origin/*\u0000branch.main.remote\norigin\u0000branch.main.merge\nrefs/heads/main\u0000user.name\nSpike Fixture\u0000user.email\nspike@example.invalid\u0000git-town.main-branch\nmain\u0000git-town.sync-feature-strategy\nmerge\u0000git-town.sync-upstream\nfalse\u0000git-town.push-branches\nfalse\u0000git-town.perennial-branches\n\u0000git-town-branch.intent/a903bbcf6b237f9300179863.parent\nmain\u0000"
+          },
+          "complete": true,
+          "undone": false
+        }
+      },
+      "stderr": "",
+      "raw_stdout_sha256": "4e1a887f7a899ab94bc307d5f14c8389c8123f1be4fef0eb7912dd40eab92385"
+    },
+    {
+      "time": "2026-11-26T08:47:09.951551+00:00",
+      "cwd": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo/source",
+      "argv": [
+        "/Users/liuhui/Documents/code/git-intent-spike/bin/git-intent",
+        "-C",
+        "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo/source",
+        "undo-operation"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "observed_state": "operation_undone",
+        "observed_reason": "only the recorded Git Town operation restored; fetched tracking refs and ignored files are outside this claim",
+        "task_id": "a903bbcf6b237f9300179863",
+        "start_head_oid": "a9a6c14958c9042e908804345946b27ee407290e",
+        "rounds": null,
+        "operation": {
+          "operation_record_id": "dbae8dfb100bb39bdb02d8f3",
+          "git_town_identity": "8f7042c34e6e318efb74ec15d88702232e5917b21d609b377a329c31b90c00cc",
+          "before": {
+            "local_heads": "refs/heads/feature a9a6c14958c9042e908804345946b27ee407290e\nrefs/heads/intent/a903bbcf6b237f9300179863 a9a6c14958c9042e908804345946b27ee407290e\nrefs/heads/main ad81e7773f2049ff384e300007693521fe5ca4a0",
+            "worktrees": "worktree /private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo/source\u0000HEAD a9a6c14958c9042e908804345946b27ee407290e\u0000branch refs/heads/feature\u0000\u0000worktree /private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo/task 中文 space\u0000HEAD a9a6c14958c9042e908804345946b27ee407290e\u0000branch refs/heads/intent/a903bbcf6b237f9300179863\u0000\u0000",
+            "remote_refs": "9c09f02fa5a2300798bcccfa246ce24c23f985bb\tHEAD\n9c09f02fa5a2300798bcccfa246ce24c23f985bb\trefs/heads/main",
+            "local_config": "core.repositoryformatversion\n0\u0000core.filemode\ntrue\u0000core.bare\nfalse\u0000core.logallrefupdates\ntrue\u0000core.ignorecase\ntrue\u0000core.precomposeunicode\ntrue\u0000remote.origin.url\n/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo/remote.git\u0000remote.origin.fetch\n+refs/heads/*:refs/remotes/origin/*\u0000branch.main.remote\norigin\u0000branch.main.merge\nrefs/heads/main\u0000user.name\nSpike Fixture\u0000user.email\nspike@example.invalid\u0000git-town.main-branch\nmain\u0000git-town.sync-feature-strategy\nmerge\u0000git-town.sync-upstream\nfalse\u0000git-town.push-branches\nfalse\u0000git-town.perennial-branches\n\u0000git-town-branch.intent/a903bbcf6b237f9300179863.parent\nmain\u0000"
+          },
+          "after": {
+            "local_heads": "refs/heads/feature a9a6c14958c9042e908804345946b27ee407290e\nrefs/heads/intent/a903bbcf6b237f9300179863 c7c420034e8332e39808fff7d8ea0a021a1c56fe\nrefs/heads/main 9c09f02fa5a2300798bcccfa246ce24c23f985bb",
+            "worktrees": "worktree /private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo/source\u0000HEAD a9a6c14958c9042e908804345946b27ee407290e\u0000branch refs/heads/feature\u0000\u0000worktree /private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo/task 中文 space\u0000HEAD c7c420034e8332e39808fff7d8ea0a021a1c56fe\u0000branch refs/heads/intent/a903bbcf6b237f9300179863\u0000\u0000",
+            "remote_refs": "9c09f02fa5a2300798bcccfa246ce24c23f985bb\tHEAD\n9c09f02fa5a2300798bcccfa246ce24c23f985bb\trefs/heads/main",
+            "local_config": "core.repositoryformatversion\n0\u0000core.filemode\ntrue\u0000core.bare\nfalse\u0000core.logallrefupdates\ntrue\u0000core.ignorecase\ntrue\u0000core.precomposeunicode\ntrue\u0000remote.origin.url\n/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo/remote.git\u0000remote.origin.fetch\n+refs/heads/*:refs/remotes/origin/*\u0000branch.main.remote\norigin\u0000branch.main.merge\nrefs/heads/main\u0000user.name\nSpike Fixture\u0000user.email\nspike@example.invalid\u0000git-town.main-branch\nmain\u0000git-town.sync-feature-strategy\nmerge\u0000git-town.sync-upstream\nfalse\u0000git-town.push-branches\nfalse\u0000git-town.perennial-branches\n\u0000git-town-branch.intent/a903bbcf6b237f9300179863.parent\nmain\u0000"
+          },
+          "complete": true,
+          "undone": true
+        }
+      },
+      "stderr": "",
+      "raw_stdout_sha256": "0f0c1b43c335aaf465c1e93558c321f39ecf7fa6c2d64b10b3e8293203da7fde"
+    },
+    {
+      "time": "2026-11-26T08:47:09.966690+00:00",
+      "cwd": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo/task 中文 space",
+      "argv": [
+        "git",
+        "for-each-ref",
+        "--format=%(refname) %(objectname)",
+        "refs/heads/"
+      ],
+      "exit_code": 0,
+      "stdout": "refs/heads/feature a9a6c14958c9042e908804345946b27ee407290e\nrefs/heads/intent/a903bbcf6b237f9300179863 a9a6c14958c9042e908804345946b27ee407290e\nrefs/heads/main ad81e7773f2049ff384e300007693521fe5ca4a0\n",
+      "stderr": "",
+      "raw_stdout_sha256": "1ebdb571362c27447fe8ba672b62b2aaf75b19909254a25e31ecef9a7650e3e0"
+    },
+    {
+      "time": "2026-11-26T08:47:10.964495+00:00",
+      "cwd": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo-dirty/source",
+      "argv": [
+        "/Users/liuhui/Documents/code/git-intent-spike/bin/git-intent",
+        "-C",
+        "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo-dirty/source",
+        "begin",
+        "undo-dirty",
+        "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo-dirty/task 中文 space",
+        "main"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "observed_state": "ready",
+        "observed_reason": "task worktree created; sync before freezing a candidate",
+        "task_id": "3bade090ef501c320411d694",
+        "start_head_oid": "9d1f82b42cf359f9c5657732f837c1fc49a90537",
+        "rounds": null,
+        "operation": null
+      },
+      "stderr": "",
+      "raw_stdout_sha256": "270729bbd82137b9e11f3cf04db93ce7d59b313b775641ca5a9f57896a625c29"
+    },
+    {
+      "time": "2026-11-26T08:47:13.291546+00:00",
+      "cwd": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo-dirty/source",
+      "argv": [
+        "/Users/liuhui/Documents/code/git-intent-spike/bin/git-intent",
+        "-C",
+        "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo-dirty/source",
+        "sync"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "observed_state": "awaiting_candidate",
+        "observed_reason": "sync completed; clean worktrees, parent ancestry and unchanged local remote refs checked",
+        "task_id": "3bade090ef501c320411d694",
+        "start_head_oid": "9d1f82b42cf359f9c5657732f837c1fc49a90537",
+        "rounds": null,
+        "operation": {
+          "operation_record_id": "543ff40bb11eb729e1186723",
+          "git_town_identity": "8b530490ba6f17566e5fe634fc01672ed370b9872f9dd441856e9cbf81dbbcc8",
+          "before": {
+            "local_heads": "refs/heads/feature 9d1f82b42cf359f9c5657732f837c1fc49a90537\nrefs/heads/intent/3bade090ef501c320411d694 9d1f82b42cf359f9c5657732f837c1fc49a90537\nrefs/heads/main 14db7858df0e068600671f2085acabd42730e1c9",
+            "worktrees": "worktree /private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo-dirty/source\u0000HEAD 9d1f82b42cf359f9c5657732f837c1fc49a90537\u0000branch refs/heads/feature\u0000\u0000worktree /private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo-dirty/task 中文 space\u0000HEAD 9d1f82b42cf359f9c5657732f837c1fc49a90537\u0000branch refs/heads/intent/3bade090ef501c320411d694\u0000\u0000",
+            "remote_refs": "afd7f33ccbb51f11a51cc134d1bdc6f3fe08c4cd\tHEAD\nafd7f33ccbb51f11a51cc134d1bdc6f3fe08c4cd\trefs/heads/main",
+            "local_config": "core.repositoryformatversion\n0\u0000core.filemode\ntrue\u0000core.bare\nfalse\u0000core.logallrefupdates\ntrue\u0000core.ignorecase\ntrue\u0000core.precomposeunicode\ntrue\u0000remote.origin.url\n/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo-dirty/remote.git\u0000remote.origin.fetch\n+refs/heads/*:refs/remotes/origin/*\u0000branch.main.remote\norigin\u0000branch.main.merge\nrefs/heads/main\u0000user.name\nSpike Fixture\u0000user.email\nspike@example.invalid\u0000git-town.main-branch\nmain\u0000git-town.sync-feature-strategy\nmerge\u0000git-town.sync-upstream\nfalse\u0000git-town.push-branches\nfalse\u0000git-town.perennial-branches\n\u0000git-town-branch.intent/3bade090ef501c320411d694.parent\nmain\u0000"
+          },
+          "after": {
+            "local_heads": "refs/heads/feature 9d1f82b42cf359f9c5657732f837c1fc49a90537\nrefs/heads/intent/3bade090ef501c320411d694 7e31e246867771694b7c3f59aba6a3d539812b77\nrefs/heads/main afd7f33ccbb51f11a51cc134d1bdc6f3fe08c4cd",
+            "worktrees": "worktree /private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo-dirty/source\u0000HEAD 9d1f82b42cf359f9c5657732f837c1fc49a90537\u0000branch refs/heads/feature\u0000\u0000worktree /private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo-dirty/task 中文 space\u0000HEAD 7e31e246867771694b7c3f59aba6a3d539812b77\u0000branch refs/heads/intent/3bade090ef501c320411d694\u0000\u0000",
+            "remote_refs": "afd7f33ccbb51f11a51cc134d1bdc6f3fe08c4cd\tHEAD\nafd7f33ccbb51f11a51cc134d1bdc6f3fe08c4cd\trefs/heads/main",
+            "local_config": "core.repositoryformatversion\n0\u0000core.filemode\ntrue\u0000core.bare\nfalse\u0000core.logallrefupdates\ntrue\u0000core.ignorecase\ntrue\u0000core.precomposeunicode\ntrue\u0000remote.origin.url\n/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo-dirty/remote.git\u0000remote.origin.fetch\n+refs/heads/*:refs/remotes/origin/*\u0000branch.main.remote\norigin\u0000branch.main.merge\nrefs/heads/main\u0000user.name\nSpike Fixture\u0000user.email\nspike@example.invalid\u0000git-town.main-branch\nmain\u0000git-town.sync-feature-strategy\nmerge\u0000git-town.sync-upstream\nfalse\u0000git-town.push-branches\nfalse\u0000git-town.perennial-branches\n\u0000git-town-branch.intent/3bade090ef501c320411d694.parent\nmain\u0000"
+          },
+          "complete": true,
+          "undone": false
+        }
+      },
+      "stderr": "",
+      "raw_stdout_sha256": "6e458ff5e118942dbd33bcceffdb36868805448beaadc60469cd28c168deb803"
+    },
+    {
+      "time": "2026-11-26T08:47:13.305789+00:00",
+      "cwd": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo-dirty/task 中文 space",
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout": "7e31e246867771694b7c3f59aba6a3d539812b77\n",
+      "stderr": "",
+      "raw_stdout_sha256": "404ce83d688f8acc48fe539d45aa3cc3894d4f031b49352a4e0afdb7f4df15d4"
+    },
+    {
+      "time": "2026-11-26T08:47:13.666284+00:00",
+      "cwd": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo-dirty/source",
+      "argv": [
+        "/Users/liuhui/Documents/code/git-intent-spike/bin/git-intent",
+        "-C",
+        "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo-dirty/source",
+        "undo-operation"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "workspace has changes (NUL records shown as lines):\n1 .M N... 100644 100644 100644 b9cf0e5d86e395682dad371e5e0db1dc93708964 b9cf0e5d86e395682dad371e5e0db1dc93708964 message.txt\n\n",
+      "raw_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "time": "2026-11-26T08:47:13.679014+00:00",
+      "cwd": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo-dirty/task 中文 space",
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout": "7e31e246867771694b7c3f59aba6a3d539812b77\n",
+      "stderr": "",
+      "raw_stdout_sha256": "404ce83d688f8acc48fe539d45aa3cc3894d4f031b49352a4e0afdb7f4df15d4"
+    },
+    {
+      "time": "2026-11-26T08:47:14.694862+00:00",
+      "cwd": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo-later-candidate/source",
+      "argv": [
+        "/Users/liuhui/Documents/code/git-intent-spike/bin/git-intent",
+        "-C",
+        "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo-later-candidate/source",
+        "begin",
+        "undo-later-candidate",
+        "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo-later-candidate/task 中文 space",
+        "main"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "observed_state": "ready",
+        "observed_reason": "task worktree created; sync before freezing a candidate",
+        "task_id": "1110077229ec520166b3060f",
+        "start_head_oid": "aa95be9544a8a64f86557f45daed86b648d46327",
+        "rounds": null,
+        "operation": null
+      },
+      "stderr": "",
+      "raw_stdout_sha256": "3b739febd14934e5195429824ce9474f7351aa01869e1c255cecfa3e89b9146b"
+    },
+    {
+      "time": "2026-11-26T08:47:17.206012+00:00",
+      "cwd": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo-later-candidate/source",
+      "argv": [
+        "/Users/liuhui/Documents/code/git-intent-spike/bin/git-intent",
+        "-C",
+        "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo-later-candidate/source",
+        "sync"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "observed_state": "awaiting_candidate",
+        "observed_reason": "sync completed; clean worktrees, parent ancestry and unchanged local remote refs checked",
+        "task_id": "1110077229ec520166b3060f",
+        "start_head_oid": "aa95be9544a8a64f86557f45daed86b648d46327",
+        "rounds": null,
+        "operation": {
+          "operation_record_id": "658fe1e97e2c3bae6df16009",
+          "git_town_identity": "84a3fdc7868dbc229ee2af670d7981efda14c090e89ee27734883c80a5e43f1f",
+          "before": {
+            "local_heads": "refs/heads/feature aa95be9544a8a64f86557f45daed86b648d46327\nrefs/heads/intent/1110077229ec520166b3060f aa95be9544a8a64f86557f45daed86b648d46327\nrefs/heads/main 7a7dd9243462692ecd733912760ab0fd463dd3ab",
+            "worktrees": "worktree /private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo-later-candidate/source\u0000HEAD aa95be9544a8a64f86557f45daed86b648d46327\u0000branch refs/heads/feature\u0000\u0000worktree /private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo-later-candidate/task 中文 space\u0000HEAD aa95be9544a8a64f86557f45daed86b648d46327\u0000branch refs/heads/intent/1110077229ec520166b3060f\u0000\u0000",
+            "remote_refs": "12b451ff3052831c26f6a51d73c40e866003abd8\tHEAD\n12b451ff3052831c26f6a51d73c40e866003abd8\trefs/heads/main",
+            "local_config": "core.repositoryformatversion\n0\u0000core.filemode\ntrue\u0000core.bare\nfalse\u0000core.logallrefupdates\ntrue\u0000core.ignorecase\ntrue\u0000core.precomposeunicode\ntrue\u0000remote.origin.url\n/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo-later-candidate/remote.git\u0000remote.origin.fetch\n+refs/heads/*:refs/remotes/origin/*\u0000branch.main.remote\norigin\u0000branch.main.merge\nrefs/heads/main\u0000user.name\nSpike Fixture\u0000user.email\nspike@example.invalid\u0000git-town.main-branch\nmain\u0000git-town.sync-feature-strategy\nmerge\u0000git-town.sync-upstream\nfalse\u0000git-town.push-branches\nfalse\u0000git-town.perennial-branches\n\u0000git-town-branch.intent/1110077229ec520166b3060f.parent\nmain\u0000"
+          },
+          "after": {
+            "local_heads": "refs/heads/feature aa95be9544a8a64f86557f45daed86b648d46327\nrefs/heads/intent/1110077229ec520166b3060f d75c0db5a388b3435a08b35a3545ac49ff2c9c14\nrefs/heads/main 12b451ff3052831c26f6a51d73c40e866003abd8",
+            "worktrees": "worktree /private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo-later-candidate/source\u0000HEAD aa95be9544a8a64f86557f45daed86b648d46327\u0000branch refs/heads/feature\u0000\u0000worktree /private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo-later-candidate/task 中文 space\u0000HEAD d75c0db5a388b3435a08b35a3545ac49ff2c9c14\u0000branch refs/heads/intent/1110077229ec520166b3060f\u0000\u0000",
+            "remote_refs": "12b451ff3052831c26f6a51d73c40e866003abd8\tHEAD\n12b451ff3052831c26f6a51d73c40e866003abd8\trefs/heads/main",
+            "local_config": "core.repositoryformatversion\n0\u0000core.filemode\ntrue\u0000core.bare\nfalse\u0000core.logallrefupdates\ntrue\u0000core.ignorecase\ntrue\u0000core.precomposeunicode\ntrue\u0000remote.origin.url\n/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo-later-candidate/remote.git\u0000remote.origin.fetch\n+refs/heads/*:refs/remotes/origin/*\u0000branch.main.remote\norigin\u0000branch.main.merge\nrefs/heads/main\u0000user.name\nSpike Fixture\u0000user.email\nspike@example.invalid\u0000git-town.main-branch\nmain\u0000git-town.sync-feature-strategy\nmerge\u0000git-town.sync-upstream\nfalse\u0000git-town.push-branches\nfalse\u0000git-town.perennial-branches\n\u0000git-town-branch.intent/1110077229ec520166b3060f.parent\nmain\u0000"
+          },
+          "complete": true,
+          "undone": false
+        }
+      },
+      "stderr": "",
+      "raw_stdout_sha256": "e300187330147fbba851f23338750d47ca026afd443eb96a449db24deff88938"
+    },
+    {
+      "time": "2026-11-26T08:47:18.125731+00:00",
+      "cwd": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo-later-candidate/source",
+      "argv": [
+        "/Users/liuhui/Documents/code/git-intent-spike/bin/git-intent",
+        "-C",
+        "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo-later-candidate/source",
+        "candidate",
+        "refs/remotes/origin/main",
+        "--",
+        "message.txt"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "observed_state": "awaiting_review",
+        "observed_reason": "candidate frozen; review and validation must target this round",
+        "task_id": "1110077229ec520166b3060f",
+        "start_head_oid": "aa95be9544a8a64f86557f45daed86b648d46327",
+        "rounds": [
+          {
+            "round_id": "b3d09b676f42b6c0dbc20bb4",
+            "review_base_ref": "refs/remotes/origin/main",
+            "review_base_commit_oid": "12b451ff3052831c26f6a51d73c40e866003abd8",
+            "review_base_tree_oid": "2815910a6b5fd1b97665c9de8cf9ddf6e7dea954",
+            "candidate_commit_oid": "3a6b9381bbc4bda5d5e79f26b75d1d474e6a6786",
+            "candidate_tree_oid": "a286c2e84930835b91899602809b48b70822ae41",
+            "candidate_ref": "refs/git-intent/1110077229ec520166b3060f/b3d09b676f42b6c0dbc20bb4",
+            "paths": [
+              "message.txt"
+            ],
+            "validation_valid": false,
+            "review_state": "not_reviewed"
+          }
+        ],
+        "operation": {
+          "operation_record_id": "658fe1e97e2c3bae6df16009",
+          "git_town_identity": "84a3fdc7868dbc229ee2af670d7981efda14c090e89ee27734883c80a5e43f1f",
+          "before": {
+            "local_heads": "refs/heads/feature aa95be9544a8a64f86557f45daed86b648d46327\nrefs/heads/intent/1110077229ec520166b3060f aa95be9544a8a64f86557f45daed86b648d46327\nrefs/heads/main 7a7dd9243462692ecd733912760ab0fd463dd3ab",
+            "worktrees": "worktree /private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo-later-candidate/source\u0000HEAD aa95be9544a8a64f86557f45daed86b648d46327\u0000branch refs/heads/feature\u0000\u0000worktree /private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo-later-candidate/task 中文 space\u0000HEAD aa95be9544a8a64f86557f45daed86b648d46327\u0000branch refs/heads/intent/1110077229ec520166b3060f\u0000\u0000",
+            "remote_refs": "12b451ff3052831c26f6a51d73c40e866003abd8\tHEAD\n12b451ff3052831c26f6a51d73c40e866003abd8\trefs/heads/main",
+            "local_config": "core.repositoryformatversion\n0\u0000core.filemode\ntrue\u0000core.bare\nfalse\u0000core.logallrefupdates\ntrue\u0000core.ignorecase\ntrue\u0000core.precomposeunicode\ntrue\u0000remote.origin.url\n/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo-later-candidate/remote.git\u0000remote.origin.fetch\n+refs/heads/*:refs/remotes/origin/*\u0000branch.main.remote\norigin\u0000branch.main.merge\nrefs/heads/main\u0000user.name\nSpike Fixture\u0000user.email\nspike@example.invalid\u0000git-town.main-branch\nmain\u0000git-town.sync-feature-strategy\nmerge\u0000git-town.sync-upstream\nfalse\u0000git-town.push-branches\nfalse\u0000git-town.perennial-branches\n\u0000git-town-branch.intent/1110077229ec520166b3060f.parent\nmain\u0000"
+          },
+          "after": {
+            "local_heads": "refs/heads/feature aa95be9544a8a64f86557f45daed86b648d46327\nrefs/heads/intent/1110077229ec520166b3060f d75c0db5a388b3435a08b35a3545ac49ff2c9c14\nrefs/heads/main 12b451ff3052831c26f6a51d73c40e866003abd8",
+            "worktrees": "worktree /private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo-later-candidate/source\u0000HEAD aa95be9544a8a64f86557f45daed86b648d46327\u0000branch refs/heads/feature\u0000\u0000worktree /private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo-later-candidate/task 中文 space\u0000HEAD d75c0db5a388b3435a08b35a3545ac49ff2c9c14\u0000branch refs/heads/intent/1110077229ec520166b3060f\u0000\u0000",
+            "remote_refs": "12b451ff3052831c26f6a51d73c40e866003abd8\tHEAD\n12b451ff3052831c26f6a51d73c40e866003abd8\trefs/heads/main",
+            "local_config": "core.repositoryformatversion\n0\u0000core.filemode\ntrue\u0000core.bare\nfalse\u0000core.logallrefupdates\ntrue\u0000core.ignorecase\ntrue\u0000core.precomposeunicode\ntrue\u0000remote.origin.url\n/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo-later-candidate/remote.git\u0000remote.origin.fetch\n+refs/heads/*:refs/remotes/origin/*\u0000branch.main.remote\norigin\u0000branch.main.merge\nrefs/heads/main\u0000user.name\nSpike Fixture\u0000user.email\nspike@example.invalid\u0000git-town.main-branch\nmain\u0000git-town.sync-feature-strategy\nmerge\u0000git-town.sync-upstream\nfalse\u0000git-town.push-branches\nfalse\u0000git-town.perennial-branches\n\u0000git-town-branch.intent/1110077229ec520166b3060f.parent\nmain\u0000"
+          },
+          "complete": true,
+          "undone": false
+        }
+      },
+      "stderr": "",
+      "raw_stdout_sha256": "cafb19b3f29f72b3d9d2754aa081a10d542fe5ce0b09955afd2421dfce5a0c0c"
+    },
+    {
+      "time": "2026-11-26T08:47:18.138851+00:00",
+      "cwd": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo-later-candidate/task 中文 space",
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout": "3a6b9381bbc4bda5d5e79f26b75d1d474e6a6786\n",
+      "stderr": "",
+      "raw_stdout_sha256": "f33041959f853407b1597b8319a6c3527d3e9d1839abce4ce66ebf6cbff27c6c"
+    },
+    {
+      "time": "2026-11-26T08:47:18.618190+00:00",
+      "cwd": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo-later-candidate/source",
+      "argv": [
+        "/Users/liuhui/Documents/code/git-intent-spike/bin/git-intent",
+        "-C",
+        "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo-later-candidate/source",
+        "undo-operation"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "state differs from operation end; undo refused, preserving later changes\n",
+      "raw_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "time": "2026-11-26T08:47:18.631484+00:00",
+      "cwd": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo-later-candidate/task 中文 space",
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout": "3a6b9381bbc4bda5d5e79f26b75d1d474e6a6786\n",
+      "stderr": "",
+      "raw_stdout_sha256": "f33041959f853407b1597b8319a6c3527d3e9d1839abce4ce66ebf6cbff27c6c"
+    },
+    {
+      "time": "2026-11-26T08:47:19.745100+00:00",
+      "cwd": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo-operation-mismatch/source",
+      "argv": [
+        "/Users/liuhui/Documents/code/git-intent-spike/bin/git-intent",
+        "-C",
+        "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo-operation-mismatch/source",
+        "begin",
+        "undo-operation-mismatch",
+        "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo-operation-mismatch/task 中文 space",
+        "main"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "observed_state": "ready",
+        "observed_reason": "task worktree created; sync before freezing a candidate",
+        "task_id": "6bdd95525a5b44f72ba83647",
+        "start_head_oid": "43b03857cd9a3e0faa5ee47d2467a29fc67d941c",
+        "rounds": null,
+        "operation": null
+      },
+      "stderr": "",
+      "raw_stdout_sha256": "1c5ae86db6b25b7a973972b3259953b239d03dffc7a56e395a1c022e019a4653"
+    },
+    {
+      "time": "2026-11-26T08:47:22.332782+00:00",
+      "cwd": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo-operation-mismatch/source",
+      "argv": [
+        "/Users/liuhui/Documents/code/git-intent-spike/bin/git-intent",
+        "-C",
+        "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo-operation-mismatch/source",
+        "sync"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "observed_state": "awaiting_candidate",
+        "observed_reason": "sync completed; clean worktrees, parent ancestry and unchanged local remote refs checked",
+        "task_id": "6bdd95525a5b44f72ba83647",
+        "start_head_oid": "43b03857cd9a3e0faa5ee47d2467a29fc67d941c",
+        "rounds": null,
+        "operation": {
+          "operation_record_id": "443c8b112a1419359b4939bc",
+          "git_town_identity": "ab39c12594aafc4ca26a53a6e63a16356ce4f00e2eaa12a6fb72206dbc26980c",
+          "before": {
+            "local_heads": "refs/heads/feature 43b03857cd9a3e0faa5ee47d2467a29fc67d941c\nrefs/heads/intent/6bdd95525a5b44f72ba83647 43b03857cd9a3e0faa5ee47d2467a29fc67d941c\nrefs/heads/main 98c7e85fe4d46a402c2334b1fccbd21def1223cb",
+            "worktrees": "worktree /private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo-operation-mismatch/source\u0000HEAD 43b03857cd9a3e0faa5ee47d2467a29fc67d941c\u0000branch refs/heads/feature\u0000\u0000worktree /private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo-operation-mismatch/task 中文 space\u0000HEAD 43b03857cd9a3e0faa5ee47d2467a29fc67d941c\u0000branch refs/heads/intent/6bdd95525a5b44f72ba83647\u0000\u0000",
+            "remote_refs": "eddfd0831718b600dda8a4d40606cbe77fa6606a\tHEAD\neddfd0831718b600dda8a4d40606cbe77fa6606a\trefs/heads/main",
+            "local_config": "core.repositoryformatversion\n0\u0000core.filemode\ntrue\u0000core.bare\nfalse\u0000core.logallrefupdates\ntrue\u0000core.ignorecase\ntrue\u0000core.precomposeunicode\ntrue\u0000remote.origin.url\n/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo-operation-mismatch/remote.git\u0000remote.origin.fetch\n+refs/heads/*:refs/remotes/origin/*\u0000branch.main.remote\norigin\u0000branch.main.merge\nrefs/heads/main\u0000user.name\nSpike Fixture\u0000user.email\nspike@example.invalid\u0000git-town.main-branch\nmain\u0000git-town.sync-feature-strategy\nmerge\u0000git-town.sync-upstream\nfalse\u0000git-town.push-branches\nfalse\u0000git-town.perennial-branches\n\u0000git-town-branch.intent/6bdd95525a5b44f72ba83647.parent\nmain\u0000"
+          },
+          "after": {
+            "local_heads": "refs/heads/feature 43b03857cd9a3e0faa5ee47d2467a29fc67d941c\nrefs/heads/intent/6bdd95525a5b44f72ba83647 4e569fcdbd9fa569345054e37a6cf6fdd45c9a9f\nrefs/heads/main eddfd0831718b600dda8a4d40606cbe77fa6606a",
+            "worktrees": "worktree /private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo-operation-mismatch/source\u0000HEAD 43b03857cd9a3e0faa5ee47d2467a29fc67d941c\u0000branch refs/heads/feature\u0000\u0000worktree /private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo-operation-mismatch/task 中文 space\u0000HEAD 4e569fcdbd9fa569345054e37a6cf6fdd45c9a9f\u0000branch refs/heads/intent/6bdd95525a5b44f72ba83647\u0000\u0000",
+            "remote_refs": "eddfd0831718b600dda8a4d40606cbe77fa6606a\tHEAD\neddfd0831718b600dda8a4d40606cbe77fa6606a\trefs/heads/main",
+            "local_config": "core.repositoryformatversion\n0\u0000core.filemode\ntrue\u0000core.bare\nfalse\u0000core.logallrefupdates\ntrue\u0000core.ignorecase\ntrue\u0000core.precomposeunicode\ntrue\u0000remote.origin.url\n/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo-operation-mismatch/remote.git\u0000remote.origin.fetch\n+refs/heads/*:refs/remotes/origin/*\u0000branch.main.remote\norigin\u0000branch.main.merge\nrefs/heads/main\u0000user.name\nSpike Fixture\u0000user.email\nspike@example.invalid\u0000git-town.main-branch\nmain\u0000git-town.sync-feature-strategy\nmerge\u0000git-town.sync-upstream\nfalse\u0000git-town.push-branches\nfalse\u0000git-town.perennial-branches\n\u0000git-town-branch.intent/6bdd95525a5b44f72ba83647.parent\nmain\u0000"
+          },
+          "complete": true,
+          "undone": false
+        }
+      },
+      "stderr": "",
+      "raw_stdout_sha256": "f9d09c0183fcd86454791d27eba0668188e91b961d89539fe10b3c4b9da38346"
+    },
+    {
+      "time": "2026-11-26T08:47:22.601471+00:00",
+      "cwd": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo-operation-mismatch/task 中文 space",
+      "argv": [
+        "/private/tmp/git-intent-tools/git-town",
+        "set-parent",
+        "main",
+        "--non-interactive"
+      ],
+      "exit_code": 0,
+      "stdout": "\n\n\u001b[36mbranch intent/6bdd95525a5b44f72ba83647 is now a child of main\u001b[0m\n",
+      "stderr": "",
+      "raw_stdout_sha256": "8f3b44f1f5ee95eacdb64af3fc8bb42af599e058e3bf905128bb8bd7e5f344f8"
+    },
+    {
+      "time": "2026-11-26T08:47:22.615993+00:00",
+      "cwd": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo-operation-mismatch/task 中文 space",
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout": "4e569fcdbd9fa569345054e37a6cf6fdd45c9a9f\n",
+      "stderr": "",
+      "raw_stdout_sha256": "cd8fc187ce7f314173e1509a2bc2fc9e3124f0338d500cf99984a6a2842c0489"
+    },
+    {
+      "time": "2026-11-26T08:47:23.334544+00:00",
+      "cwd": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo-operation-mismatch/source",
+      "argv": [
+        "/Users/liuhui/Documents/code/git-intent-spike/bin/git-intent",
+        "-C",
+        "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo-operation-mismatch/source",
+        "undo-operation"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Git Town operation identity changed; undo refused\n",
+      "raw_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "time": "2026-11-26T08:47:23.347221+00:00",
+      "cwd": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo-operation-mismatch/task 中文 space",
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout": "4e569fcdbd9fa569345054e37a6cf6fdd45c9a9f\n",
+      "stderr": "",
+      "raw_stdout_sha256": "cd8fc187ce7f314173e1509a2bc2fc9e3124f0338d500cf99984a6a2842c0489"
+    },
+    {
+      "time": "2026-11-26T08:47:24.325276+00:00",
+      "cwd": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/fetch-failure/source",
+      "argv": [
+        "/Users/liuhui/Documents/code/git-intent-spike/bin/git-intent",
+        "-C",
+        "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/fetch-failure/source",
+        "begin",
+        "fetch-failure",
+        "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/fetch-failure/task 中文 space",
+        "main"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "observed_state": "ready",
+        "observed_reason": "task worktree created; sync before freezing a candidate",
+        "task_id": "9148dca371e83007c9cf731a",
+        "start_head_oid": "d7ba3b8ee450b0c26cf0ab1d1d3f4249392ca638",
+        "rounds": null,
+        "operation": null
+      },
+      "stderr": "",
+      "raw_stdout_sha256": "176fb90adce8e421f2cec33b374a94ba66cb75153e526f91fa8df64d8a85b43d"
+    },
+    {
+      "time": "2026-11-26T08:47:24.338148+00:00",
+      "cwd": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/fetch-failure/source",
+      "argv": [
+        "git",
+        "config",
+        "--replace-all",
+        "remote.origin.fetch",
+        "refs/heads/does-not-exist:refs/remotes/origin/missing"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "raw_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "time": "2026-11-26T08:47:25.904480+00:00",
+      "cwd": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/fetch-failure/source",
+      "argv": [
+        "/Users/liuhui/Documents/code/git-intent-spike/bin/git-intent",
+        "-C",
+        "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/fetch-failure/source",
+        "sync"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "[\"/private/tmp/git-intent-tools/git-town\" \"sync\" \"--no-push\" \"--non-interactive\"] exit 1: \n\u001b[1m[intent/9148dca371e83007c9cf731a] git fetch --prune --tags\u001b[0m\n\u001b[31;1m\nError: exit status 128\n\u001b[0m\nfatal: couldn't find remote ref refs/heads/does-not-exist\n\n",
+      "raw_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "time": "2026-11-26T08:47:25.941641+00:00",
+      "cwd": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/fetch-failure/source",
+      "argv": [
+        "/Users/liuhui/Documents/code/git-intent-spike/bin/git-intent",
+        "-C",
+        "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/fetch-failure/source",
+        "status"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "observed_state": "failed",
+        "observed_reason": "[\"/private/tmp/git-intent-tools/git-town\" \"sync\" \"--no-push\" \"--non-interactive\"] exit 1: \n\u001b[1m[intent/9148dca371e83007c9cf731a] git fetch --prune --tags\u001b[0m\n\u001b[31;1m\nError: exit status 128\n\u001b[0m\nfatal: couldn't find remote ref refs/heads/does-not-exist\n",
+        "task_id": "9148dca371e83007c9cf731a",
+        "start_head_oid": "d7ba3b8ee450b0c26cf0ab1d1d3f4249392ca638",
+        "rounds": null,
+        "operation": {
+          "operation_record_id": "f98e69c5f0ee8f442b720c84",
+          "git_town_identity": "7ba31584e6ea08924cc9efc28ae4e047785d02fcab88c9f9da29a61addbda6d4",
+          "before": {
+            "local_heads": "refs/heads/feature d7ba3b8ee450b0c26cf0ab1d1d3f4249392ca638\nrefs/heads/intent/9148dca371e83007c9cf731a d7ba3b8ee450b0c26cf0ab1d1d3f4249392ca638\nrefs/heads/main 7aeb0934068b72cc71b2370298575bce1a7f0595",
+            "worktrees": "worktree /private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/fetch-failure/source\u0000HEAD d7ba3b8ee450b0c26cf0ab1d1d3f4249392ca638\u0000branch refs/heads/feature\u0000\u0000worktree /private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/fetch-failure/task 中文 space\u0000HEAD d7ba3b8ee450b0c26cf0ab1d1d3f4249392ca638\u0000branch refs/heads/intent/9148dca371e83007c9cf731a\u0000\u0000",
+            "remote_refs": "85c4d8175934eccb57a8168521bae9838024758a\tHEAD\n85c4d8175934eccb57a8168521bae9838024758a\trefs/heads/main",
+            "local_config": "core.repositoryformatversion\n0\u0000core.filemode\ntrue\u0000core.bare\nfalse\u0000core.logallrefupdates\ntrue\u0000core.ignorecase\ntrue\u0000core.precomposeunicode\ntrue\u0000remote.origin.url\n/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/fetch-failure/remote.git\u0000remote.origin.fetch\nrefs/heads/does-not-exist:refs/remotes/origin/missing\u0000branch.main.remote\norigin\u0000branch.main.merge\nrefs/heads/main\u0000user.name\nSpike Fixture\u0000user.email\nspike@example.invalid\u0000git-town.main-branch\nmain\u0000git-town.sync-feature-strategy\nmerge\u0000git-town.sync-upstream\nfalse\u0000git-town.push-branches\nfalse\u0000git-town.perennial-branches\n\u0000git-town-branch.intent/9148dca371e83007c9cf731a.parent\nmain\u0000"
+          },
+          "after": {
+            "local_heads": "",
+            "worktrees": "",
+            "remote_refs": "",
+            "local_config": ""
+          },
+          "complete": false,
+          "undone": false
+        }
+      },
+      "stderr": "",
+      "raw_stdout_sha256": "594b008c44ca8a833db79dd1b12963aefba392131a13907961b5806cc37e519c"
+    },
+    {
+      "time": "2026-11-26T08:47:26.130834+00:00",
+      "cwd": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/fetch-failure/source",
+      "argv": [
+        "/Users/liuhui/Documents/code/git-intent-spike/bin/git-intent",
+        "-C",
+        "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/fetch-failure/source",
+        "sync"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "sync already attempted; inspect task instead of repeating it\n",
+      "raw_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "limits": "No human Crit review, no Windows execution, no resource measurements."
+}

@@ -2,7 +2,7 @@
 
 让现有 AI 助手操作 Git，让人方便地审查变更，让程序从真实 Git 状态核验结果。
 
-**当前阶段：立项与 Spike 任务已定义；CLI 尚未实现，Windows 运行与资源占用尚未测量。**
+**当前阶段：已有可运行 Go spike；macOS 上的同步、冲突继续、候选核验与有限撤销已取得证据。Crit 固定范围初始化与批准绑定仍受阻；Windows 和资源测量未验证。结论：Adjust。**
 
 实施任务：[SPIKE-001 / GitHub Issue #1](https://github.com/liuhui-code/git-intent-spike/issues/1)。
 
@@ -25,7 +25,29 @@
 5. 程序重新检查候选版本、评论、验证记录和 Git 状态，输出短报告：改了什么、审查了哪个版本、验证了什么、哪些仍待处理。
 6. 在单独场景演示 Git Town 操作级撤销，说明它能恢复的状态；遇到后续用户修改时停止覆盖。
 
-以上是**拟实现流程**。仓库当前不提供可运行命令或下载包。
+以上完整人工审查闭环仍未通过。已实现命令及可重建 fixture 见 [演示说明](demo/README.md)，本轮结果见 [RESULTS-001](docs/spike/RESULTS-001.md)。当前 CLI 不会把任务标记为 `verified`，也不提供正式下载包。
+
+## 运行 Spike
+
+需要 Go >=1.23、Git、Git Town 24.2.0；打开审查另需 Crit 0.24.0，演示脚本需 Python 3.9+。仅在本地 bare remote 的可丢弃 fixture 使用。
+
+```sh
+go build -o bin/git-intent ./cmd/git-intent
+go test ./...
+python3 demo/run.py --cli bin/git-intent --evidence /tmp/git-intent-evidence
+```
+
+`begin`、`sync`、`continue`、`candidate`、`review`、`validate`、`status`、`undo-operation` 的参数与恢复边界见 [demo/README.md](demo/README.md)。
+
+## 接入自己的 Agent
+
+给 Agent 提供 [接入说明](docs/AGENT_INTEGRATION.md)，并将 `git-intent agent -C <fixture仓库> <动作> [参数...]` 注册为它的命令工具。成功、冲突和失败均返回统一 JSON；Agent 根据状态自行编辑任务 worktree 和继续，用户只提供任务与审查决定。
+
+```sh
+bin/git-intent agent -C /absolute/path/fixture/source status
+```
+
+接入层复用现有保护；当前仍只支持本地 fixture，Crit/Windows 的阻塞保持不变。
 
 ## 组件分工
 

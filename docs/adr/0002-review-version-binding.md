@@ -82,3 +82,11 @@ Crit 的评论与审查轮次是交互基础，但本项目仍需确定“这条
 - [git-status](https://git-scm.com/docs/git-status)
 - [git-write-tree](https://git-scm.com/docs/git-write-tree)
 - [git-update-ref](https://git-scm.com/docs/git-update-ref)
+
+## 2026-11-26 探针与收缩决策
+
+本地候选冻结、scope、commit/tree 关联和过期检查已实现。Crit v0.24.0 的 `review --range <完整 base OID>..<完整 candidate OID>` 已启动 daemon，但本轮探针在约 90 秒轮询内始终返回 HTTP 503 `Initializing...`。不能据此证明固定内容审查，FL-004 保持 blocked。
+
+固定源码 `internal/server/server.go` 的 `/api/finish` 和 `/api/review-cycle` 输出批准、评论和继续命令，没有完成时的 base/head 内容身份；`/api/focus` 可切换审查范围。基于源码可判断：仅保存启动参数再采信 finish/CLI 的批准行，证据不足。当前 `review` 即使完成也只记录反馈并报告 `review_binding_blocked`，不进入 `verified`。这不是对 Crit 全部接口能力的否定；下一轮需要实际验证可关联完成事件的范围快照，或证明固定范围不可被切换。不会安装一个号称强制门禁的 hook 来绕过缺口。
+
+来源：[固定版本服务接口](https://github.com/tomasz-tomczyk/crit/blob/f28f95bea6aa3a37e1a05ca0293a35a474ce93a3/internal/server/server.go)、[运行探针](../spike/evidence/probe-crit.json)。这是对 ADR 原验收约束的落实，完整批准机制暂不实现。

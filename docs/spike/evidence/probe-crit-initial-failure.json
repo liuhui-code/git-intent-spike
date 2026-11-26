@@ -1,0 +1,31 @@
+{
+  "time": "2026-11-26T08:18:37.448694+00:00",
+  "fixture_root": "/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-crit-njhgu2ns",
+  "synthetic_only": true,
+  "human_review_result": "blocked: not performed",
+  "events": [
+    {
+      "time": "2026-11-26T08:18:22.186176+00:00",
+      "cwd": "/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-crit-njhgu2ns/task 中文 space",
+      "argv": [
+        "/private/tmp/git-intent-tools/crit-darwin-amd64",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "crit v0.24.0 (2026-11-20, f28f95b)\nInline code review for AI agent workflows\n",
+      "stderr": ""
+    },
+    {
+      "started_argv": [
+        "/private/tmp/git-intent-tools/crit-darwin-amd64",
+        "review",
+        "--range",
+        "cd1e3651573ab7646f44c8d99356ef9ddbc5a097..dac41125e0150df714c031ddd2f39c3ac2846164",
+        "--no-open",
+        "--output",
+        "/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-crit-njhgu2ns/data-1"
+      ],
+      "cwd": "/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-crit-njhgu2ns/task 中文 space"
+    }
+  ]
+}

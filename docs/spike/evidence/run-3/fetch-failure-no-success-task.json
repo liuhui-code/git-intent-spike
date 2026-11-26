@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "task_id": "9148dca371e83007c9cf731a",
+  "name": "fetch-failure",
+  "source": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/fetch-failure/source",
+  "worktree": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/fetch-failure/task 中文 space",
+  "branch": "intent/9148dca371e83007c9cf731a",
+  "parent": "main",
+  "start_head_oid": "d7ba3b8ee450b0c26cf0ab1d1d3f4249392ca638",
+  "state": "failed",
+  "reason": "[\"/private/tmp/git-intent-tools/git-town\" \"sync\" \"--no-push\" \"--non-interactive\"] exit 1: \n\u001b[1m[intent/9148dca371e83007c9cf731a] git fetch --prune --tags\u001b[0m\n\u001b[31;1m\nError: exit status 128\n\u001b[0m\nfatal: couldn't find remote ref refs/heads/does-not-exist\n",
+  "created": "2026-11-26T08:47:24.237875Z",
+  "platform": "darwin/amd64",
+  "commands": [
+    {
+      "time": "2026-11-26T08:47:24.244776Z",
+      "cwd": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/fetch-failure/source",
+      "argv": [
+        "git",
+        "worktree",
+        "add",
+        "-b",
+        "intent/9148dca371e83007c9cf731a",
+        "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/fetch-failure/task 中文 space",
+        "d7ba3b8ee450b0c26cf0ab1d1d3f4249392ca638"
+      ],
+      "exit_code": 0,
+      "stdout": "HEAD is now at d7ba3b8 feature greeting\n",
+      "stderr": "Preparing worktree (new branch 'intent/9148dca371e83007c9cf731a')\n"
+    },
+    {
+      "time": "2026-11-26T08:47:24.882303Z",
+      "cwd": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/fetch-failure/task 中文 space",
+      "argv": [
+        "/private/tmp/git-intent-tools/git-town",
+        "set-parent",
+        "main",
+        "--non-interactive"
+      ],
+      "exit_code": 0,
+      "stdout": "\n\n\u001b[36mbranch intent/9148dca371e83007c9cf731a is now a child of main\u001b[0m\n",
+      "stderr": ""
+    },
+    {
+      "time": "2026-11-26T08:47:25.455324Z",
+      "cwd": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/fetch-failure/task 中文 space",
+      "argv": [
+        "/private/tmp/git-intent-tools/git-town",
+        "sync",
+        "--no-push",
+        "--non-interactive"
+      ],
+      "exit_code": 1,
+      "stdout": "\n\u001b[1m[intent/9148dca371e83007c9cf731a] git fetch --prune --tags\u001b[0m\n\u001b[31;1m\nError: exit status 128\n\u001b[0m\n",
+      "stderr": "fatal: couldn't find remote ref refs/heads/does-not-exist\n"
+    }
+  ],
+  "rounds": null,
+  "operation": {
+    "operation_record_id": "f98e69c5f0ee8f442b720c84",
+    "git_town_identity": "7ba31584e6ea08924cc9efc28ae4e047785d02fcab88c9f9da29a61addbda6d4",
+    "before": {
+      "local_heads": "refs/heads/feature d7ba3b8ee450b0c26cf0ab1d1d3f4249392ca638\nrefs/heads/intent/9148dca371e83007c9cf731a d7ba3b8ee450b0c26cf0ab1d1d3f4249392ca638\nrefs/heads/main 7aeb0934068b72cc71b2370298575bce1a7f0595",
+      "worktrees": "worktree /private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/fetch-failure/source\u0000HEAD d7ba3b8ee450b0c26cf0ab1d1d3f4249392ca638\u0000branch refs/heads/feature\u0000\u0000worktree /private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/fetch-failure/task 中文 space\u0000HEAD d7ba3b8ee450b0c26cf0ab1d1d3f4249392ca638\u0000branch refs/heads/intent/9148dca371e83007c9cf731a\u0000\u0000",
+      "remote_refs": "85c4d8175934eccb57a8168521bae9838024758a\tHEAD\n85c4d8175934eccb57a8168521bae9838024758a\trefs/heads/main",
+      "local_config": "core.repositoryformatversion\n0\u0000core.filemode\ntrue\u0000core.bare\nfalse\u0000core.logallrefupdates\ntrue\u0000core.ignorecase\ntrue\u0000core.precomposeunicode\ntrue\u0000remote.origin.url\n/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/fetch-failure/remote.git\u0000remote.origin.fetch\nrefs/heads/does-not-exist:refs/remotes/origin/missing\u0000branch.main.remote\norigin\u0000branch.main.merge\nrefs/heads/main\u0000user.name\nSpike Fixture\u0000user.email\nspike@example.invalid\u0000git-town.main-branch\nmain\u0000git-town.sync-feature-strategy\nmerge\u0000git-town.sync-upstream\nfalse\u0000git-town.push-branches\nfalse\u0000git-town.perennial-branches\n\u0000git-town-branch.intent/9148dca371e83007c9cf731a.parent\nmain\u0000"
+    },
+    "after": {
+      "local_heads": "",
+      "worktrees": "",
+      "remote_refs": "",
+      "local_config": ""
+    },
+    "complete": false,
+    "undone": false
+  },
+  "last_error": "sync already attempted; inspect task instead of repeating it",
+  "last_error_time": "2026-11-26T08:47:26.10916Z"
+}

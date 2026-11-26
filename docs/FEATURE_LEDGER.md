@@ -4,7 +4,7 @@
 
 实施跟踪：[SPIKE-001 / Issue #1](https://github.com/liuhui-code/git-intent-spike/issues/1)。
 
-**当前处于规划阶段。以下功能均未实现、未验收；文档完成不代表功能完成。** 首轮仅验证 [SPIKE-001](spike/SPIKE-001.md) 的闭环，不据此承诺生产可用性。
+**2026-11-26：Go spike 已实现并取得部分 macOS 证据；完整 Crit 人工审查和原生 Windows 仍受阻，结论为 Adjust。** 首轮仅验证 [SPIKE-001](spike/SPIKE-001.md) 的闭环，不据此承诺生产可用性。
 
 ## 状态与证据规则
 
@@ -21,16 +21,22 @@
 
 | ID | 功能与用户收益 | 首轮边界 | 优先级 | 状态 | 验收 | 决策 | 证据 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| FL-001 | 任务记录与隔离：用户能看清本次操作属于哪个任务、从哪里开始 | 稳定 task ID；分别记录任务起点与审查基线；单仓库一次一个活动任务；在可丢弃演示仓库中使用独立任务 worktree/分支；起点不干净时停止并解释 | Must | planned | AC-01、AC-05、AC-10 | ADR-0001、ADR-0002 | not run |
-| FL-002 | Git Town 流程：既有 AI 助手通过明确命令执行同步，并在冲突解决后继续 | 仅 `sync --no-push`、冲突暂停与 `continue`；探针确认非交互配置及继续后的禁止推送约束；不自动发布远端分支 | Must | planned | AC-01、AC-02、AC-06 | ADR-0001、ADR-0003 | not run |
-| FL-003 | Crit 审查反馈：用户看到实际 diff，评论能返回同一任务的 AI 助手 | 复用 Crit 的现有界面；至少两轮审查；保存会话与轮次对应关系；不创建第二套审查界面 | Must | planned | AC-01、AC-02、AC-03 | ADR-0001、ADR-0002 | not run |
-| FL-004 | 候选版本与过期检测：用户的审查决定对应确定内容 | 记录 base/candidate commit OID 与 tree OID；审查和验证均绑定该版本；内容或基线变化后标记过期并重新审查/验证 | Must | planned | AC-03、AC-10 | ADR-0002 | not run |
-| FL-005 | 真实 Git 状态核验：结果报告能证明操作确实完成 | 读 Git 状态、分支/提交和未合并索引项；记录命令结果与验证结果；未完成、失败、未知和可进入下一步分别呈现 | Must | planned | AC-01、AC-02、AC-03、AC-06 | ADR-0001、ADR-0002 | not run |
-| FL-006 | 有限恢复：用户知道哪些操作可以撤销以及撤销的实际结果 | 仅演示已记录的一次 Git Town 操作级撤销；先核验状态；出现后续用户修改或状态不匹配时停止，保留现场 | Must | planned | AC-04、AC-06 | ADR-0003 | not run |
-| FL-007 | Windows 运行与资源测量：判断是否符合轻量、易启动的使用需求 | 原生 Windows x64 实际运行；中文与空格路径；按进程记录 CLI、Git、Crit、浏览器及 AI 助手的资源，不预填性能结论 | Must | planned | AC-07、AC-08 | ADR-0004 | not run |
-| FL-008 | 可重复演示与证据：他人能复现结论，后续能判断继续或放弃 | 可丢弃本地 fixture、场景脚本、执行记录、演示说明、结论与缺口清单；不依赖私有业务代码或真实远端写入 | Must | planned | AC-01—AC-10 | ADR-0001—ADR-0004 | not run |
+| FL-001 | 任务记录与隔离：用户能看清本次操作属于哪个任务、从哪里开始 | 稳定 task ID；分别记录任务起点与审查基线；单仓库一次一个活动任务；在可丢弃演示仓库中使用独立任务 worktree/分支；起点不干净时停止并解释 | Must | implemented | AC-01、AC-05、AC-10 | ADR-0001、ADR-0002 | [核心测试](spike/evidence/go-test.txt)、[真实演示](spike/evidence/run-3/demo.json)；AC-05 pass，其余关联项尚不完整 |
+| FL-002 | Git Town 流程：既有 AI 助手通过明确命令执行同步，并在冲突解决后继续 | 仅 `sync --no-push`、冲突暂停与 `continue`；探针确认非交互配置及继续后的禁止推送约束；不自动发布远端分支 | Must | implemented | AC-01、AC-02、AC-06 | ADR-0001、ADR-0003 | [正常/冲突/失败](spike/evidence/run-3/demo.json)；no-push 与 continue 已跑，AC-06 尚缺 Git 操作中断 |
+| FL-003 | Crit 审查反馈：用户看到实际 diff，评论能返回同一任务的 AI 助手 | 复用 Crit 的现有界面；至少两轮审查；保存会话与轮次对应关系；不创建第二套审查界面 | Must | blocked | AC-01、AC-02、AC-03 | ADR-0001、ADR-0002 | [Crit 探针](spike/evidence/probe-crit.json)、[结果](spike/RESULTS-001.md)；固定 OID 范围未完成初始化，未做人工两轮审查 |
+| FL-004 | 候选版本与过期检测：用户的审查决定对应确定内容 | 记录 base/candidate commit OID 与 tree OID；审查和验证均绑定该版本；内容或基线变化后标记过期并重新审查/验证 | Must | blocked | AC-03、AC-10 | ADR-0002 | [过期检测测试](spike/evidence/go-test.txt)；本地内容核验已实现；Crit 完成时范围绑定未证明，不能标 verified |
+| FL-005 | 真实 Git 状态核验：结果报告能证明操作确实完成 | 读 Git 状态、分支/提交和未合并索引项；记录命令结果与验证结果；未完成、失败、未知和可进入下一步分别呈现 | Must | implemented | AC-01、AC-02、AC-03、AC-06 | ADR-0001、ADR-0002 | [核心测试](spike/evidence/go-test.txt)、[真实演示](spike/evidence/run-3/demo.json)；没有 verified 放行路径 |
+| FL-006 | 有限恢复：用户知道哪些操作可以撤销以及撤销的实际结果 | 仅演示已记录的一次 Git Town 操作级撤销；先核验状态；出现后续用户修改或状态不匹配时停止，保留现场 | Must | implemented | AC-04、AC-06 | ADR-0003 | [撤销及保护](spike/evidence/run-3/demo.json)；AC-04 pass，AC-06 中断恢复尚缺 |
+| FL-007 | Windows 运行与资源测量：判断是否符合轻量、易启动的使用需求 | 原生 Windows x64 实际运行；中文与空格路径；按进程记录 CLI、Git、Crit、浏览器及 AI 助手的资源，不预填性能结论 | Must | blocked | AC-07、AC-08 | ADR-0004 | [环境](spike/evidence/environment.json)；仅 macOS，AC-07/08 blocked |
+| FL-008 | 可重复演示与证据：他人能复现结论，后续能判断继续或放弃 | 可丢弃本地 fixture、场景脚本、执行记录、演示说明、结论与缺口清单；不依赖私有业务代码或真实远端写入 | Must | implemented | AC-01—AC-10 | ADR-0001—ADR-0004 | [演示](../demo/README.md)、[结果](spike/RESULTS-001.md)、[证据索引](spike/evidence/README.md)；完整人工/Windows 复现尚缺 |
 
 `Must` 表示形成可用性结论所需的验证范围，不表示 8 小时内保证全部完成。时间盒结束时，未通过项必须如实保留；不能把部分演示通过改写为全项通过。
+
+## Agent 接入补充
+
+| ID | 功能与边界 | 状态 | 验收 | 证据 |
+| --- | --- | --- | --- | --- |
+| FL-009 | 自定义 Agent 可通过参数调用 `git-intent agent`；单 JSON 响应含错误、冲突路径、当前候选和下一步提示；Agent 自己推理/改文件，附接线说明。不包含模型调度、生产远端、Crit 审查修复或 Windows 适配 | verified | AC-11 | [接入说明](AGENT_INTEGRATION.md)、[测试](spike/evidence/agent-integration/go-test.txt)、[证据](spike/evidence/agent-integration/README.md) |
 
 ## 有意延后
 

@@ -1,0 +1,52 @@
+{
+  "time": "2026-11-26T09:14:34.539385+00:00",
+  "platform": "macOS-26.6.2-x86_64-i386-64bit",
+  "base_project_commit": "a8ffa4c5a4239ac59ad4542a86c156e14c1b5175",
+  "code_state": "uncommitted; exact implementation below",
+  "source_sha256": {
+    "cmd/git-intent/agent.go": "15acc08a8ea805a7175a272034e730f5b93826ac47255aef6f79011b6486bfac",
+    "cmd/git-intent/agent_test.go": "7ae576730d19bb9a12c5063ee8da6bfd8ea2d4d86d2f84492ca146524784438e",
+    "cmd/git-intent/main.go": "3e589397e263e6c5deeaad0ab4f67a4f3474053d57e6d3f3101d1089a6a3a7c6",
+    "cmd/git-intent/main_test.go": "6a197bf20768fe0a31cd45686c3bc37c3e71a9c300ae4658785404d9737849f4",
+    "cmd/git-intent/state.go": "0714329e690e4ae0d0a705cffae89656387246bb1548eded2d2695f66ae70ab3",
+    "cmd/git-intent/tools.go": "1b52d9436a820c104b9e9df61767072b2762a7622fbcca8377078f8006859c6e",
+    "demo/agent.py": "02449034133d98850fc9ad62e7e4e08eb3c12db55e87c4fb754e931587d49075",
+    "demo/fixture.py": "440b3fec3ad53fc39b084a1d5194da711f7cd2fee8f9c840de29cf354affc84c",
+    "go.mod": "ce9b6c52b915cd284d2af0de78602780af257a127e72c658cb239b9ea0cf1250"
+  },
+  "binary_sha256": "22e1ca4c4437d85357c2b222dc1736cc200e7865ca6ef3603dfe1faf5acefa9a",
+  "tool_versions": [
+    {
+      "argv": [
+        "git",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "git version 2.43.0\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/private/tmp/git-intent-tools/go/bin/go",
+        "version"
+      ],
+      "exit_code": 0,
+      "stdout": "go version go1.27.4 darwin/amd64\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/private/tmp/git-intent-tools/git-town",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "Git Town 24.2.0\n",
+      "stderr": ""
+    }
+  ],
+  "limitations": [
+    "No model invocation",
+    "Crit approval still blocked",
+    "No native Windows execution"
+  ]
+}

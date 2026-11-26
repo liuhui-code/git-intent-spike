@@ -61,3 +61,11 @@ worktree 用于分离工作文件、HEAD 和索引。它共享仓库对象、部
 - [Git Town](https://github.com/git-town/git-town) / [sync](https://www.git-town.com/commands/sync)
 - [aicp](https://github.com/weskao/aicp)
 - [git-worktree](https://git-scm.com/docs/git-worktree)
+
+## 2026-11-26 探针补充
+
+Go 薄层及本地 Git Town 工作流已实现。实际 `continue` 不支持 `--non-interactive`；调用无参数的 `continue`，使用已探明的非交互环境，并检查原操作身份及 remote refs。父分支通过公开 `set-parent PARENT --non-interactive` 设置。见 [探针](../spike/evidence/probe-town-conflict.json) 和 [结果](../spike/RESULTS-001.md)。未自行实现 Git Town 的同步算法。
+
+## 自定义 Agent 参数接入补充
+
+新增 `git-intent agent [-C REPO] ACTION [ARG...]`，复用原有动作一次，再做只读观察，输出协议 v1 的单个 JSON 响应。Agent 在原上下文中自行决定下一步、编辑文件和读取反馈；接入层不调用模型、不启动嵌套 Agent、不重复失败的写操作。原有普通 CLI 输出保持兼容。协议和宿主接线见 [Agent 说明](../AGENT_INTEGRATION.md)，验收见 [AC-11](../spike/ACCEPTANCE.md)。

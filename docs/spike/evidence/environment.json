@@ -1,0 +1,75 @@
+{
+  "time": "2026-11-26T08:49:54.636350+00:00",
+  "platform": "macOS-26.6.2-x86_64-i386-64bit",
+  "uname": [
+    "Darwin",
+    "liuhuideMacBook-Pro.local",
+    "25.6.0",
+    "Darwin Kernel Version 25.6.0: Fri Jul 31 19:11:49 PDT 2026; root:xnu-12377.161.14~5/RELEASE_X86_64",
+    "x86_64",
+    "i386"
+  ],
+  "base_project_commit": "a8ffa4c5a4239ac59ad4542a86c156e14c1b5175",
+  "code_state": "uncommitted; exact source hashes in manifest.json",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "git version 2.43.0\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/private/tmp/git-intent-tools/go/bin/go",
+        "version"
+      ],
+      "exit_code": 0,
+      "stdout": "go version go1.27.4 darwin/amd64\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/private/tmp/git-intent-tools/git-town",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "Git Town 24.2.0\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/private/tmp/git-intent-tools/crit-darwin-amd64",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "crit v0.24.0 (2026-11-20, f28f95b)\nInline code review for AI agent workflows\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "codex",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "codex-cli 0.172.0\n",
+      "stderr": "WARNING: proceeding, even though we could not create PATH aliases: Operation not permitted (os error 1)\n"
+    }
+  ],
+  "downloads": {
+    "git-town": {
+      "executable_sha256": "b1e0c54075e1c4aa51e662009956d29939a67582976f9ce921a49277843d1b06",
+      "verified_archive_or_binary_sha256": "5402e14a17c4587c8ea4899e8790e9debdace5ddb5d58ba0821e79671099ddbc"
+    },
+    "crit-darwin-amd64": {
+      "executable_sha256": "4213fa2d09a1771d35042e6c68796fd758694c9aacc92224010be53d9d577e2f",
+      "verified_archive_or_binary_sha256": "4213fa2d09a1771d35042e6c68796fd758694c9aacc92224010be53d9d577e2f"
+    }
+  },
+  "go_archive_sha256": "2b799377704ef12db39bd254995d5c348c9cc8d86562ca817724390e56c38f43",
+  "download_source": "Official Go download JSON and GitHub release asset digest; verified before execution. Toolchain extracted without upstream tests/docs to limit disk use.",
+  "windows": "not run",
+  "resources": "not measured"
+}

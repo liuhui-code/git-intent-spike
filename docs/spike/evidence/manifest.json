@@ -1,0 +1,18 @@
+{
+  "time": "2026-11-26T08:51:35.691321+00:00",
+  "code_state": "uncommitted implementation on a8ffa4c5a4239ac59ad4542a86c156e14c1b5175",
+  "applies_to": "final Go test and run-3 CLI binary; run-1/2 are earlier iterations, not fully fingerprinted",
+  "source_sha256": {
+    "cmd/git-intent/main.go": "9f05a43cafe6a3d37365d5f22552eb2ea872a464303846b8d619dc6ce1d4f93b",
+    "cmd/git-intent/main_test.go": "6a197bf20768fe0a31cd45686c3bc37c3e71a9c300ae4658785404d9737849f4",
+    "cmd/git-intent/state.go": "0714329e690e4ae0d0a705cffae89656387246bb1548eded2d2695f66ae70ab3",
+    "cmd/git-intent/tools.go": "1b52d9436a820c104b9e9df61767072b2762a7622fbcca8377078f8006859c6e",
+    "demo/fixture.py": "440b3fec3ad53fc39b084a1d5194da711f7cd2fee8f9c840de29cf354affc84c",
+    "demo/probe_crit.py": "b11bfad6f69198856d06d7b76aaa55061354c818d30b7a57e3b6e9437271a41d",
+    "demo/run.py": "bfae670340035d4fd04604cd6edcc177b12c6c158390990c419228c48d208538",
+    "go.mod": "ce9b6c52b915cd284d2af0de78602780af257a127e72c658cb239b9ea0cf1250"
+  },
+  "binary_sha256": {
+    "bin/git-intent": "efb959447e7fdf91cc6c9703f16e0133358e7fe4b5eb370f9d1d605c4dbffeb2"
+  }
+}

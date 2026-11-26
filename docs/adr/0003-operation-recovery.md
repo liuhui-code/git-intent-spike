@@ -83,3 +83,9 @@ Git reflog 记录引用更新；stash 对 untracked/ignored 的覆盖取决于�
 - [Git Town undo](https://www.git-town.com/commands/undo) / [continue](https://www.git-town.com/commands/continue) / [runlog](https://www.git-town.com/commands/runlog)
 - [git-ls-files](https://git-scm.com/docs/git-ls-files)
 - [git-reflog](https://git-scm.com/docs/git-reflog) / [git-stash](https://git-scm.com/docs/git-stash)
+
+## 2026-11-26 实测边界
+
+`status show` 与 `runlog` 在 linked worktree 下可读。本轮使用二者完整输出的 SHA256 作为固定版本的 **Git Town 状态身份**，独立于 task ID 与本地 operation record ID；它不是上游承诺的通用 operation UUID。撤销前比较该身份，以及本地 heads、worktree 清单、local config、remote refs；同时检查所有 worktree 干净。立即撤销和后续文件/提交/外部 Git Town 操作保护已通过 [AC-04](../spike/ACCEPTANCE.md)。
+
+另发现 Git Town 的 `SanitizePath` 会清洗非 ASCII 字符：`/private/tmp/git-intent-probe 正常/task` 和 `/private/tmp/git-intent-probe 冲突/task` 指向相同状态目录 `private-tmp-git-intent-probe-task`。本轮演示改为随机 ASCII 前缀，保存身份后仍检测外部操作漂移；这不证明全局状态目录无碰撞，进入真实工作区前必须补测/解决。来源：[固定目录算法](https://github.com/git-town/git-town/blob/dfc1fb6b8583cc4d0df7e1ef785ac1bc9540bd70/internal/config/configdomain/user_config_dir.go)、[正常](../spike/evidence/probe-town-configured.json)、[冲突](../spike/evidence/probe-town-conflict.json)。

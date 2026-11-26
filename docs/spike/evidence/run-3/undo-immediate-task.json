@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "task_id": "a903bbcf6b237f9300179863",
+  "name": "undo",
+  "source": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo/source",
+  "worktree": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo/task 中文 space",
+  "branch": "intent/a903bbcf6b237f9300179863",
+  "parent": "main",
+  "start_head_oid": "a9a6c14958c9042e908804345946b27ee407290e",
+  "state": "operation_undone",
+  "reason": "only the recorded Git Town operation restored; fetched tracking refs and ignored files are outside this claim",
+  "created": "2026-11-26T08:47:06.102299Z",
+  "platform": "darwin/amd64",
+  "commands": [
+    {
+      "time": "2026-11-26T08:47:06.124908Z",
+      "cwd": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo/source",
+      "argv": [
+        "git",
+        "worktree",
+        "add",
+        "-b",
+        "intent/a903bbcf6b237f9300179863",
+        "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo/task 中文 space",
+        "a9a6c14958c9042e908804345946b27ee407290e"
+      ],
+      "exit_code": 0,
+      "stdout": "HEAD is now at a9a6c14 feature greeting\n",
+      "stderr": "Preparing worktree (new branch 'intent/a903bbcf6b237f9300179863')\n"
+    },
+    {
+      "time": "2026-11-26T08:47:06.765405Z",
+      "cwd": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo/task 中文 space",
+      "argv": [
+        "/private/tmp/git-intent-tools/git-town",
+        "set-parent",
+        "main",
+        "--non-interactive"
+      ],
+      "exit_code": 0,
+      "stdout": "\n\n\u001b[36mbranch intent/a903bbcf6b237f9300179863 is now a child of main\u001b[0m\n",
+      "stderr": ""
+    },
+    {
+      "time": "2026-11-26T08:47:07.350868Z",
+      "cwd": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo/task 中文 space",
+      "argv": [
+        "/private/tmp/git-intent-tools/git-town",
+        "sync",
+        "--no-push",
+        "--non-interactive"
+      ],
+      "exit_code": 0,
+      "stdout": "\n\u001b[1m[intent/a903bbcf6b237f9300179863] git fetch --prune --tags\u001b[0m\n\n\u001b[1m[intent/a903bbcf6b237f9300179863] git checkout main\u001b[0m\nYour branch is behind 'origin/main' by 1 commit, and can be fast-forwarded.\n  (use \"git pull\" to update your local branch)\n\n\u001b[1m[main] git -c rebase.updateRefs=false rebase origin/main\u001b[0m\n\n\u001b[1m[main] git checkout intent/a903bbcf6b237f9300179863\u001b[0m\n\n\u001b[1m[intent/a903bbcf6b237f9300179863] git merge --no-edit --ff main\u001b[0m\nMerge made by the 'ort' strategy.\n upstream.txt | 1 +\n 1 file changed, 1 insertion(+)\n create mode 100644 upstream.txt\n\n",
+      "stderr": "From /private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo/remote\n   ad81e77..9c09f02  main       -\u003e origin/main\nSwitched to branch 'main'\n\r\u001b[KSuccessfully rebased and updated refs/heads/main.\nSwitched to branch 'intent/a903bbcf6b237f9300179863'\n"
+    },
+    {
+      "time": "2026-11-26T08:47:09.102179Z",
+      "cwd": "/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo/task 中文 space",
+      "argv": [
+        "/private/tmp/git-intent-tools/git-town",
+        "undo",
+        "--non-interactive"
+      ],
+      "exit_code": 0,
+      "stdout": "\n\u001b[1m[intent/a903bbcf6b237f9300179863] git reset --hard a9a6c14958c9042e908804345946b27ee407290e\u001b[0m\nHEAD is now at a9a6c14 feature greeting\n\n\u001b[1m[intent/a903bbcf6b237f9300179863] git checkout main\u001b[0m\nYour branch is up to date with 'origin/main'.\n\n\u001b[1m[main] git reset --hard ad81e7773f2049ff384e300007693521fe5ca4a0\u001b[0m\nHEAD is now at ad81e77 fixture base\n\n\u001b[1m[main] git checkout intent/a903bbcf6b237f9300179863\u001b[0m\n\n",
+      "stderr": "Switched to branch 'main'\nSwitched to branch 'intent/a903bbcf6b237f9300179863'\n"
+    }
+  ],
+  "rounds": null,
+  "operation": {
+    "operation_record_id": "dbae8dfb100bb39bdb02d8f3",
+    "git_town_identity": "8f7042c34e6e318efb74ec15d88702232e5917b21d609b377a329c31b90c00cc",
+    "before": {
+      "local_heads": "refs/heads/feature a9a6c14958c9042e908804345946b27ee407290e\nrefs/heads/intent/a903bbcf6b237f9300179863 a9a6c14958c9042e908804345946b27ee407290e\nrefs/heads/main ad81e7773f2049ff384e300007693521fe5ca4a0",
+      "worktrees": "worktree /private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo/source\u0000HEAD a9a6c14958c9042e908804345946b27ee407290e\u0000branch refs/heads/feature\u0000\u0000worktree /private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo/task 中文 space\u0000HEAD a9a6c14958c9042e908804345946b27ee407290e\u0000branch refs/heads/intent/a903bbcf6b237f9300179863\u0000\u0000",
+      "remote_refs": "9c09f02fa5a2300798bcccfa246ce24c23f985bb\tHEAD\n9c09f02fa5a2300798bcccfa246ce24c23f985bb\trefs/heads/main",
+      "local_config": "core.repositoryformatversion\n0\u0000core.filemode\ntrue\u0000core.bare\nfalse\u0000core.logallrefupdates\ntrue\u0000core.ignorecase\ntrue\u0000core.precomposeunicode\ntrue\u0000remote.origin.url\n/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo/remote.git\u0000remote.origin.fetch\n+refs/heads/*:refs/remotes/origin/*\u0000branch.main.remote\norigin\u0000branch.main.merge\nrefs/heads/main\u0000user.name\nSpike Fixture\u0000user.email\nspike@example.invalid\u0000git-town.main-branch\nmain\u0000git-town.sync-feature-strategy\nmerge\u0000git-town.sync-upstream\nfalse\u0000git-town.push-branches\nfalse\u0000git-town.perennial-branches\n\u0000git-town-branch.intent/a903bbcf6b237f9300179863.parent\nmain\u0000"
+    },
+    "after": {
+      "local_heads": "refs/heads/feature a9a6c14958c9042e908804345946b27ee407290e\nrefs/heads/intent/a903bbcf6b237f9300179863 c7c420034e8332e39808fff7d8ea0a021a1c56fe\nrefs/heads/main 9c09f02fa5a2300798bcccfa246ce24c23f985bb",
+      "worktrees": "worktree /private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo/source\u0000HEAD a9a6c14958c9042e908804345946b27ee407290e\u0000branch refs/heads/feature\u0000\u0000worktree /private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo/task 中文 space\u0000HEAD c7c420034e8332e39808fff7d8ea0a021a1c56fe\u0000branch refs/heads/intent/a903bbcf6b237f9300179863\u0000\u0000",
+      "remote_refs": "9c09f02fa5a2300798bcccfa246ce24c23f985bb\tHEAD\n9c09f02fa5a2300798bcccfa246ce24c23f985bb\trefs/heads/main",
+      "local_config": "core.repositoryformatversion\n0\u0000core.filemode\ntrue\u0000core.bare\nfalse\u0000core.logallrefupdates\ntrue\u0000core.ignorecase\ntrue\u0000core.precomposeunicode\ntrue\u0000remote.origin.url\n/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-demo-0hy7d9rl/undo/remote.git\u0000remote.origin.fetch\n+refs/heads/*:refs/remotes/origin/*\u0000branch.main.remote\norigin\u0000branch.main.merge\nrefs/heads/main\u0000user.name\nSpike Fixture\u0000user.email\nspike@example.invalid\u0000git-town.main-branch\nmain\u0000git-town.sync-feature-strategy\nmerge\u0000git-town.sync-upstream\nfalse\u0000git-town.push-branches\nfalse\u0000git-town.perennial-branches\n\u0000git-town-branch.intent/a903bbcf6b237f9300179863.parent\nmain\u0000"
+    },
+    "complete": true,
+    "undone": true
+  }
+}

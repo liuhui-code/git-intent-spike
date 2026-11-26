@@ -1,0 +1,64 @@
+=== RUN   TestAgentInvalidRequestsAndMissingRepo
+--- PASS: TestAgentInvalidRequestsAndMissingRepo (0.02s)
+=== RUN   TestAgentIdleBeginAndDuplicate
+--- PASS: TestAgentIdleBeginAndDuplicate (2.42s)
+=== RUN   TestAgentDirtyStartAndCorruptRecord
+--- PASS: TestAgentDirtyStartAndCorruptRecord (1.25s)
+=== RUN   TestAgentStaleNeverReusesValidation
+--- PASS: TestAgentStaleNeverReusesValidation (2.46s)
+=== RUN   TestAgentUnknownAndLockStopFurtherWrites
+--- PASS: TestAgentUnknownAndLockStopFurtherWrites (3.24s)
+=== RUN   TestAgentUnmergedPathsComeFromIndex
+--- PASS: TestAgentUnmergedPathsComeFromIndex (1.40s)
+=== RUN   TestAgentValidationArgvFailureAndFeedback
+--- PASS: TestAgentValidationArgvFailureAndFeedback (4.70s)
+=== RUN   TestAgentTimeoutReportsUnknown
+--- PASS: TestAgentTimeoutReportsUnknown (3.45s)
+=== RUN   TestDirtyBeginPreservesState
+=== RUN   TestDirtyBeginPreservesState/staged
+=== RUN   TestDirtyBeginPreservesState/unstaged
+=== RUN   TestDirtyBeginPreservesState/untracked
+--- PASS: TestDirtyBeginPreservesState (2.36s)
+    --- PASS: TestDirtyBeginPreservesState/staged (0.84s)
+    --- PASS: TestDirtyBeginPreservesState/unstaged (0.75s)
+    --- PASS: TestDirtyBeginPreservesState/untracked (0.77s)
+=== RUN   TestActiveTaskAndLock
+--- PASS: TestActiveTaskAndLock (0.67s)
+=== RUN   TestStaleCandidate
+=== RUN   TestStaleCandidate/untracked
+=== RUN   TestStaleCandidate/candidate_ref
+=== RUN   TestStaleCandidate/base_ref
+=== RUN   TestStaleCandidate/hidden_index_flag
+=== RUN   TestStaleCandidate/worktree
+=== RUN   TestStaleCandidate/index_only
+--- PASS: TestStaleCandidate (11.56s)
+    --- PASS: TestStaleCandidate/untracked (1.83s)
+    --- PASS: TestStaleCandidate/candidate_ref (2.01s)
+    --- PASS: TestStaleCandidate/base_ref (2.02s)
+    --- PASS: TestStaleCandidate/hidden_index_flag (1.99s)
+    --- PASS: TestStaleCandidate/worktree (1.85s)
+    --- PASS: TestStaleCandidate/index_only (1.85s)
+=== RUN   TestScopeAndIgnoredFiles
+--- PASS: TestScopeAndIgnoredFiles (1.64s)
+=== RUN   TestOutsideIndexCannotLeakIntoCandidate
+--- PASS: TestOutsideIndexCannotLeakIntoCandidate (0.86s)
+=== RUN   TestValidationFailureMutationAndArgv
+=== RUN   TestValidationFailureMutationAndArgv/pass
+=== RUN   TestValidationFailureMutationAndArgv/fail
+=== RUN   TestValidationFailureMutationAndArgv/mutate
+--- PASS: TestValidationFailureMutationAndArgv (6.20s)
+    --- PASS: TestValidationFailureMutationAndArgv/pass (2.12s)
+    --- PASS: TestValidationFailureMutationAndArgv/fail (2.19s)
+    --- PASS: TestValidationFailureMutationAndArgv/mutate (1.89s)
+=== RUN   TestProcessHelper
+--- PASS: TestProcessHelper (0.00s)
+=== RUN   TestMissingProcessAndCorruptRecord
+--- PASS: TestMissingProcessAndCorruptRecord (0.70s)
+=== RUN   TestProcessTimeout
+--- PASS: TestProcessTimeout (0.00s)
+=== RUN   TestMissingDependencyPersistsFailure
+--- PASS: TestMissingDependencyPersistsFailure (0.82s)
+=== RUN   TestInterruptedValidationRemainsUnknown
+--- PASS: TestInterruptedValidationRemainsUnknown (2.88s)
+PASS
+ok  	github.com/liuhui-code/git-intent-spike/cmd/git-intent	47.088s
