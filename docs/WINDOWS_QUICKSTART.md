@@ -29,7 +29,7 @@ go build -o bin/git-intent.exe ./cmd/git-intent
 - “追一下 src/validation.go 第 10 到 25 行的修改历史。”
 - “打开这次 merge 的三方冲突面板，我来合并。”
 
-AI 使用 `git_open_history` 或 `git_resolve_conflicts`；浏览器页面按需启动。历史面板可以连续点击提交、选择父基线、比较两提交、查看文件与行历史；最后选择上下文或明确关闭，结果回到原 AI。完整参数见 [MCP 接入](MCP_INTEGRATION.md)。
+AI 使用 `git_open_history` 或 `git_resolve_conflicts`；浏览器页面按需启动。AI 先指定提交、文件或代码范围，页面上方左右比较变更前后内容，下方分页展示提交，并显示完整提交信息；点击提交联动刷新，merge 可明确选择另一父基线。支持行评论，最后提交评论、交回所选内容或明确关闭，结果回到原 AI。不提供全局导航或自建 Local History。完整参数见 [MCP 接入](MCP_INTEGRATION.md)。
 
 默认打开系统浏览器。宿主不在同一台电脑时，loopback 页面无法直接访问；本轮不提供远程转发。初次调用建议 wait_seconds:0，再通过 git_ui_result 等待同一 session_id。
 
@@ -51,7 +51,7 @@ AI 使用 `git_open_history` 或 `git_resolve_conflicts`；浏览器页面按需
 
 自动回归使用 --no-open，不能替代在交互式 Windows 桌面验证默认浏览器自动拉起。取得实际输出前，Windows 原生、PowerShell 脚本和自动拉起都保持待验证。
 
-[原生 CI 定义](../.github/workflows/native-spike.yml) 先运行 Windows job，再运行 macOS；Actions 固定到具体源码提交。本轮没有推送源码或触发远端 CI，因此 CI 定义不算运行证据。
+[原生 CI 定义](../.github/workflows/native-spike.yml) 先运行 Windows job，再运行 macOS；Actions 固定到具体源码提交。源码已推送 GitHub；CI 定义本身不算运行证据，执行状态与结果以 [Actions 记录](https://github.com/liuhui-code/git-intent-spike/actions) 为准。此文档仍不据此宣称 Windows 原生验证通过。
 
 ## macOS 次级入口
 

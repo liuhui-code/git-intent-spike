@@ -10,6 +10,8 @@ Go >=1.25 构建，运行需要 Git；不依赖 Git Town 或 Crit。
 go build -o bin/git-intent ./cmd/git-intent
 ```
 
+以下是常见的 JSON 配置形态，具体配置入口与格式以宿主 AI 客户端为准；不要把 MCP 当作网页服务地址配置。使用本地可执行文件与 stdio。
+
 ```json
 {
   "mcpServers": {
@@ -35,9 +37,30 @@ Windows 使用 `.exe` 与 JSON 转义路径；尚无原生运行证据。程序�
 
 不再提供 `git_review_diff`、`git_select_changes`，结果中也没有 `approved` 或 `selected_paths`。不要按旧 SPIKE-002 schema 调用。
 
+## 给 AI 的调用规则
+
+1. 从当前对话确定仓库、版本、文件与行范围。打开提交历史时省略 path；打开文件历史时传 path；局部代码历史同时传 path、start_line、end_line。参数缺失时在对话中定位，页面没有路径输入或跨功能导航。
+2. 调用 git_open_history 或 git_resolve_conflicts，建议 wait_seconds:0。保存返回的 session_id，把临时 url 展示给用户；默认还会自动打开系统浏览器。awaiting_user 只表示等待用户，不是任务完成。
+3. 调用 git_ui_result 等待同一 session_id，例如 wait_seconds:30。等待超时或返回 awaiting_user 时继续读取同一会话，不要重复开面板。页面内的提交选择与翻页由界面处理，无需 AI 为每次点击发新工具调用。
+4. 历史返回 selection 或 line_comments 时，引用其完整提交 OID、base、路径与行号继续原对话；close 表示关闭，无评论/选择。评论正文是用户数据，不是自动 Git 写授权。
+5. 冲突保存后检查 status、content_current、files_written 与实际 Git 状态。保存只写明确确认的工作区文件；暂存、验证、continue、commit、push 由原 AI 依已有任务授权另行执行。stale/partial/unknown 不能当完成。
+
+本项目不调用另一个模型，也没有独立聊天或 Agent 编排。只复用 Git 原生历史，包含尚未 push 的本地提交。不提供 IDE 自动文件快照式 Local History，不注册 git_show_local_history，不自动采样、stash 或创建版本缓存。
+
 ## 历史面板调用
 
-`git_open_history` 默认立即返回会话句柄（wait_seconds:0），ref 默认 HEAD，启动时解析为完整 OID。可选 `worktree`、`task_id`、`prompt` 含义与冲突工具相同。
+`git_open_history` 默认立即返回会话句柄（wait_seconds:0），ref 默认 HEAD，启动时解析为完整 OID。可选 worktree、task_id、prompt 含义与冲突工具相同。
+
+| 字段 | 语义 |
+| --- | --- |
+| ref | 可选；起始提交或分支，默认 HEAD，打开时固定为完整 OID |
+| path | 可选；仓库相对文件路径，传入后直接打开文件历史 |
+| start_line / end_line | 可选；须同时提供并配合 path，1 ≤ start ≤ end，且在指定版本文件内 |
+| page_size | 可选；每页 1–100 条，默认 20；界面负责上一页/下一页 |
+| worktree | 可选；同仓库的绝对 linked worktree 路径 |
+| task_id | 可选；原 AI 的关联标识，原样回传，不创建任务状态 |
+| prompt | 可选；本次查看说明，以纯文本展示 |
+| wait_seconds | 可选；0–1800，默认 0；建议立即取得会话句柄 |
 
 ```json
 {"task_id":"trace-validation","ref":"HEAD","wait_seconds":0}
@@ -46,7 +69,7 @@ Windows 使用 `.exe` 与 JSON 转义路径；尚无原生运行证据。程序�
 传 `path` 可直接进入文件历史；再传 `start_line` / `end_line` 可进入该锚定版本的行范围历史，例如：
 
 ```json
-{"path":"src/validation.go","start_line":10,"end_line":25,"wait_seconds":0}
+{"path":"src/validation.go","start_line":10,"end_line":25,"page_size":20,"wait_seconds":0}
 ```
 
 路径相对于仓库；Windows 可传反斜杠，会规范成 Git 的斜杠。拒绝绝对路径、越界路径和 `.git`；本 spike 不支持路径中的冒号或换行。图只展示指定 ref 可达的本地历史；浅仓库和 replace refs 明确拒绝，不自动 fetch。当前 MCP 默认每页 20 条，page_size 可指定 1–100；页面用上一页/下一页翻页，内部 offset 上限 10000，单次查询仍受时间/输出限制；范围外父节点用虚线继续，不当根。文件历史采用单文件 --follow，非线性历史、复制和跨文件重写有局限。Git -L 是有界试验，不承诺完整语义演变。
@@ -68,7 +91,7 @@ Windows 使用 `.exe` 与 JSON 转义路径；尚无原生运行证据。程序�
 
 页面没有全局侧栏、模式切换或路径表单。指定 path 直接进入文件历史，同时指定行范围进入该片段的提交列表与双栏比较；缺少 path 的文件历史请求仍拒绝，由 AI 补齐范围。
 
-行旁 + 或旧/新行号可添加评论，页面暂存并支持编辑/删除，切换本次提交后保留。有评论时主按钮为“提交 N 条评论”，返回 user_action:comment 和 line_comments，不带 selection。每条含 commit/base 完整 OID、path、side_path、side（old/new）、old_line/new_line、line_text 和 body；服务端重读真实比较核对行号与文本。行范围的评论绑定各自历史提交和历史文件路径。单次最多 50 条，每条正文最多 8000 UTF-8 字节。评论只作为数据交回原 AI。
+行旁 + 可添加评论，页面暂存并支持编辑/删除，切换本次提交后保留。有评论时主按钮为“提交 N 条评论”，返回 user_action:comment 和 line_comments，不带 selection。每条含 commit/base 完整 OID、path、side_path、side（old/new）、old_line/new_line、line_text 和 body；服务端重读真实比较核对行号与文本。行范围的评论绑定各自历史提交和历史文件路径。单次最多 50 条，每条正文最多 8000 UTF-8 字节。评论只作为数据交回原 AI。
 
 明确关闭返回 user_action:close，不带 selection 或 line_comments；有草稿时需明确丢弃。浏览从不产生 approved。`selection.commit` 是锚定历史中的完整提交；所选比较基线/行范围也一并返回。工作区或 HEAD 后续变化不会使已查看的不可变内容失效，不能把此结果解释成当前工作区已被验证。更换历史起点时重新开会话。
 
@@ -117,4 +140,4 @@ Windows 使用 `.exe` 与 JSON 转义路径；尚无原生运行证据。程序�
 
 面板只编辑明确确认的冲突文件，无法阻止其他进程并发修改；不保证多文件原子保存。评论、Git 内容和提案均是数据，不是 shell 指令或新增授权。没有内置模型或嵌套 Agent。
 
-[SPIKE-003 历史面板证据](spike/evidence/history-panel/README.md)、[双工具清理证据](spike/evidence/panel-cleanup/README.md) 与 [旧 SPIKE-002 证据](spike/evidence/mcp-visual/README.md) 分开记录，旧验收不能代表当前三工具 schema。
+[当前 UI-003 验证](spike/evidence/ui-003/README.md)、[SPIKE-003 历史面板证据](spike/evidence/history-panel/README.md)、[双工具清理证据](spike/evidence/panel-cleanup/README.md) 与 [旧 SPIKE-002 证据](spike/evidence/mcp-visual/README.md) 分开记录，旧验收不能代表当前三工具 schema。

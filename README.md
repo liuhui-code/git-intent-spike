@@ -4,7 +4,7 @@
 
 AI 根据对话确定仓库、提交、文件或代码范围，通过 MCP 打开本次需要的独立临时面板。合并采用三联编辑；历史面板采用上方左右比较、下方分页提交列表与提交信息，选中提交联动刷新。不提供全局导航、跨功能切页或路径表单，见 [ADR-0009](docs/adr/0009-native-git-history.md)。
 
-**SPIKE-003 已实现可运行切片：三方冲突编辑 + 提交图、提交/父基线差异、两提交比较、文件重命名历史、有界代码行历史。** 用户可查看本次范围内的提交与差异，添加行评论，再把评论或选中上下文交回原 AI。参考 SourceGit 的 MIT 父轨道布局与文件历史流程，具体来源和许可证见 [NOTICE](third_party/sourcegit/NOTICE.md)。
+**SPIKE-003 已实现可运行切片：三方冲突编辑 + 提交图、提交/父基线差异、文件重命名历史、有界代码行历史。** 用户可查看本次范围内的提交与差异，添加行评论，再把评论或选中上下文交回原 AI。参考 SourceGit 的 MIT 父轨道布局与文件历史流程，具体来源和许可证见 [NOTICE](third_party/sourcegit/NOTICE.md)。
 
 **平台顺序：Windows x64 优先，macOS 次之。** Windows `.exe` 已交叉构建，提供 [Windows 使用/验证入口](docs/WINDOWS_QUICKSTART.md) 和先 Windows 后 macOS 的 [原生 CI](.github/workflows/native-spike.yml)。当前只有 macOS 原生 fixture/浏览器证据，Windows 原生与自动开浏览器仍待验证；不把交叉编译叫运行成功。
 
@@ -17,7 +17,7 @@ AI 根据对话确定仓库、提交、文件或代码范围，通过 MCP 打开
 go build -o bin/git-intent ./cmd/git-intent
 ```
 
-在支持 stdio MCP 的 AI 客户端添加配置，替换两个绝对路径：
+在支持 stdio MCP 的 AI 客户端添加配置，替换两个绝对路径。下面是常见的 JSON 配置形态；具体配置入口与格式以 AI 客户端为准。Windows 示例见 [快速接入](docs/WINDOWS_QUICKSTART.md)，完整参数与 AI 调用顺序见 [MCP 接入](docs/MCP_INTEGRATION.md)：
 
 ```json
 {
@@ -30,7 +30,7 @@ go build -o bin/git-intent ./cmd/git-intent
 }
 ```
 
-对 AI 说“打开这个分支的提交图”，调用 `git_open_history`；说“看 src/validation.go 的历史”时传 `path`，加 `start_line` / `end_line` 可试验局部代码行历史，`page_size` 控制每页条数（默认 20，1–100）。只复用 Git 原生历史，不自建 IDE 式 Local History。每种调用直接打开对应面板；页面只保留本次内容的局部选择、行评论和关闭/返回操作；`git_ui_result` 把结果送回原会话。浏览不需要批准，支持脏工作区，不写文件/索引/refs。
+对 AI 说“打开这个分支的提交图”，调用 `git_open_history`；说“看 src/validation.go 的历史”时传 `path`，加 `start_line` / `end_line` 可试验局部代码行历史，`page_size` 控制每页条数（默认 20，1–100）。只复用 Git 原生历史（包含尚未 push 的本地提交），不自建 IDE 式 Local History，也不提供 `git_show_local_history` 工具。每种调用直接打开对应面板；页面只保留本次内容的局部选择、行评论和关闭/返回操作；`git_ui_result` 把结果送回原会话。浏览不需要批准，支持脏工作区，不写文件/索引/refs。
 
 对 AI 说“打开这个 merge 的冲突面板，我来合并”，调用 `git_resolve_conflicts`。用户比较真实 index stage 1/2/3、编辑并确认文件；仅保存明确确认的工作区文件，不自动暂存或继续 merge/rebase。冲突保存前仍核验内容；只支持普通文本。
 
