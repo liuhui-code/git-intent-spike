@@ -1,5 +1,8 @@
 # Agent 接入验证 / AC-11
 
+> 2026-12-02 清理更新：旧 CLI/Agent 入口和 demo/agent.py 已删除。本目录记录历史版本，下面命令不再适用于当前源码；历史实现可从 [SPIKE-001 提交](https://github.com/liuhui-code/git-intent-spike/tree/107786a427fa2f2f86ca540b7be39cd84ae8bc7b) 查看。当前入口见 [MCP 接入](../../../MCP_INTEGRATION.md)。
+
+
 **结果：AC-11 pass（macOS 参数/JSON 契约）。** 完整 Go 测试含 8 项 Agent 接口测试通过，最终构建及真实正常/冲突两条接入演示通过。
 
 本轮只补参数调用与 JSON 适配层，回答三个问题：非零退出能否保留结构化状态；Agent 能否定位冲突路径及当前候选；未知/锁定/内容过期能否阻止旧验证被误报为通过。

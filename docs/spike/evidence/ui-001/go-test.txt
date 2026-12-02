@@ -1,0 +1,1 @@
+ok  	github.com/liuhui-code/git-intent-spike/cmd/git-intent	21.072s

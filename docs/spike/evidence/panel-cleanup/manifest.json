@@ -1,0 +1,19 @@
+{
+  "recorded_at": "2026-12-02T15:17:48.415606+00:00",
+  "baseline_head": "107786a427fa2f2f86ca540b7be39cd84ae8bc7b",
+  "identity_note": "Uncommitted source. Baseline HEAD does not identify this implementation; use source/binary hashes.",
+  "sha256": {
+    "cmd/git-intent/mcp_test.go": "9d06eca8099a3651f2759edfebfe3785ee2bf162c12fb2db6d3c95a21990b4d8",
+    "cmd/git-intent/git.go": "b673943014814c8311e41e445a3a47f70d2fec3b11c282d40023e016919bdfcd",
+    "cmd/git-intent/visual_session.go": "227fd045493a51fc918bdefdb66293f67cabf3bba1a9e713a09288f539784a54",
+    "cmd/git-intent/visual.html": "918269c3ad160f9411e3472c932a849cb1ace2be8a1e7555d31eb1572e019e8f",
+    "cmd/git-intent/mcp.go": "cd1e0019e3692edb910c3bf6d44b5612e9a5722ad7e5a685b6f216691fa5c023",
+    "cmd/git-intent/visual_git.go": "195a123f2d62b101ebfbda0ecca82d98833dcd3fd54a6e4c1e9467adb45f431b",
+    "cmd/git-intent/visual_test.go": "2c0a0fb42deb68d9191c53424efd7cd3418a567ebcec3929751ace72315cc515",
+    "cmd/git-intent/main.go": "5e882a0013d31b504cfd646a38d62be848d3f38a24c09bd6d237f7fc471d2795",
+    "demo/mcp-visual.mjs": "4a1ed2d58258f917d250879c794e6dc64ee49457253b96d9ae12fb639e13efdf",
+    "go.mod": "687883bc9f667a29d90a8b5d9f74a6240399435515277f564f3d8efff1f3d278",
+    "go.sum": "1e6f6d18745bd5b6b0bc9316989a607688eb60e52be72ead8449e361f6c084f5",
+    "bin/git-intent": "30ec75b2df52ee562c27a7516ee520f6e1b9f7fa5bd9460ff95b9a24ecdce482"
+  }
+}

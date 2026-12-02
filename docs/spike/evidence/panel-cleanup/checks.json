@@ -1,0 +1,120 @@
+{
+  "recorded_at": "2026-12-02T15:17:48.415606+00:00",
+  "timing_note": "Earlier command start/end timestamps were not captured; observed terminal outcomes are recorded without invented timestamps.",
+  "environment": {
+    "GOCACHE": "/private/tmp/git-intent-gocache",
+    "GOPATH": "/private/tmp/git-intent-gopath"
+  },
+  "checks": [
+    {
+      "argv": [
+        "bin/git-intent",
+        "--help"
+      ],
+      "observed_at": "2026-12-02T15:17:48.415606+00:00",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "git-intent: temporary Git panels over MCP\n  git-intent mcp [-C repo] [--no-open]\nImplemented: three-way conflict editing and session results.\nHistory panels are planned. Requires Go >=1.25 and Git.\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "bin/git-intent",
+        "agent",
+        "status"
+      ],
+      "observed_at": "2026-12-02T15:17:48.415606+00:00",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "",
+      "stderr": "unknown command: agent\n"
+    },
+    {
+      "argv": [
+        "bin/git-intent",
+        "begin",
+        "test",
+        "unused",
+        "main"
+      ],
+      "observed_at": "2026-12-02T15:17:48.415606+00:00",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "",
+      "stderr": "unknown command: begin\n"
+    },
+    {
+      "argv": [
+        "/private/tmp/git-intent-mcp-tools/go/bin/go",
+        "test",
+        "./..."
+      ],
+      "exit_code": 1,
+      "source": "terminal tool result",
+      "note": "Sandbox denied loopback bind; rerun outside sandbox below."
+    },
+    {
+      "argv": [
+        "/private/tmp/git-intent-mcp-tools/go/bin/go",
+        "test",
+        "-race",
+        "./..."
+      ],
+      "exit_code": 0,
+      "source": "terminal tool result",
+      "stdout": "ok  \\tgithub.com/liuhui-code/git-intent-spike/cmd/git-intent\\t18.123s\n",
+      "note": "Loopback enabled outside sandbox; no test code changes after this run."
+    },
+    {
+      "argv": [
+        "/private/tmp/git-intent-mcp-tools/go/bin/go",
+        "vet",
+        "./..."
+      ],
+      "exit_code": 0,
+      "source": "terminal tool result",
+      "note": "Ran before build in a sequential successful shell command."
+    },
+    {
+      "argv": [
+        "/private/tmp/git-intent-mcp-tools/go/bin/go",
+        "build",
+        "-o",
+        "bin/git-intent",
+        "./cmd/git-intent"
+      ],
+      "exit_code": 0,
+      "source": "terminal tool result"
+    },
+    {
+      "argv": [
+        "node",
+        "demo/mcp-visual.mjs",
+        "--cli",
+        "bin/git-intent",
+        "--evidence",
+        "/private/tmp/git-intent-panel-cleanup-browser",
+        "--playwright-module",
+        "/Users/liuhui/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs"
+      ],
+      "exit_code": 1,
+      "source": "terminal tool result",
+      "note": "Initial runtime package expected absent chromium_headless_shell-1234. Used previously installed matching Playwright for the successful rerun; no download or product code change."
+    },
+    {
+      "argv": [
+        "node",
+        "demo/mcp-visual.mjs",
+        "--cli",
+        "bin/git-intent",
+        "--evidence",
+        "/private/tmp/git-intent-panel-cleanup-browser",
+        "--playwright-module",
+        "/Users/liuhui/.npm/_npx/e41f203b7505f1fb/node_modules/playwright/index.mjs"
+      ],
+      "exit_code": 0,
+      "source": "terminal tool result",
+      "stdout": "MCP visual browser roundtrip: 1 checks passed.\n"
+    }
+  ]
+}

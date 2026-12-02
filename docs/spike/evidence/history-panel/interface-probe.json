@@ -1,0 +1,198 @@
+{
+  "os": "macOS",
+  "fixture": "/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-panel-probe-cuyefccp/repo 中文 space",
+  "git": "git version 2.43.0",
+  "records": [
+    {
+      "time": "2026-12-02T15:37:55.385223+00:00",
+      "argv": [
+        "git",
+        "init",
+        "--initial-branch=main"
+      ],
+      "exit_code": 0,
+      "stdout_repr": "b'Initialized empty Git repository in /private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-panel-probe-cuyefccp/repo \\xe4\\xb8\\xad\\xe6\\x96\\x87 space/.git/\\n'",
+      "stderr": ""
+    },
+    {
+      "time": "2026-12-02T15:37:55.401884+00:00",
+      "argv": [
+        "git",
+        "config",
+        "user.name",
+        "Fixture"
+      ],
+      "exit_code": 0,
+      "stdout_repr": "b''",
+      "stderr": ""
+    },
+    {
+      "time": "2026-12-02T15:37:55.416009+00:00",
+      "argv": [
+        "git",
+        "config",
+        "user.email",
+        "fixture@example.invalid"
+      ],
+      "exit_code": 0,
+      "stdout_repr": "b''",
+      "stderr": ""
+    },
+    {
+      "time": "2026-12-02T15:37:55.430081+00:00",
+      "argv": [
+        "git",
+        "config",
+        "core.autocrlf",
+        "false"
+      ],
+      "exit_code": 0,
+      "stdout_repr": "b''",
+      "stderr": ""
+    },
+    {
+      "time": "2026-12-02T15:37:55.451309+00:00",
+      "argv": [
+        "git",
+        "add",
+        "--",
+        "old name.go"
+      ],
+      "exit_code": 0,
+      "stdout_repr": "b''",
+      "stderr": ""
+    },
+    {
+      "time": "2026-12-02T15:37:55.492765+00:00",
+      "argv": [
+        "git",
+        "commit",
+        "-m",
+        "initial"
+      ],
+      "exit_code": 0,
+      "stdout_repr": "b'[main (root-commit) ce69b9c] initial\\n 1 file changed, 4 insertions(+)\\n create mode 100644 old name.go\\n'",
+      "stderr": ""
+    },
+    {
+      "time": "2026-12-02T15:37:55.511680+00:00",
+      "argv": [
+        "git",
+        "mv",
+        "old name.go",
+        "校验 space.go"
+      ],
+      "exit_code": 0,
+      "stdout_repr": "b''",
+      "stderr": ""
+    },
+    {
+      "time": "2026-12-02T15:37:55.548697+00:00",
+      "argv": [
+        "git",
+        "commit",
+        "-m",
+        "rename logic"
+      ],
+      "exit_code": 0,
+      "stdout_repr": "b'[main f20c7fe] rename logic\\n 1 file changed, 0 insertions(+), 0 deletions(-)\\n rename old name.go => \"\\\\346\\\\240\\\\241\\\\351\\\\252\\\\214 space.go\" (100%)\\n'",
+      "stderr": ""
+    },
+    {
+      "time": "2026-12-02T15:37:55.567055+00:00",
+      "argv": [
+        "git",
+        "add",
+        "--",
+        "校验 space.go"
+      ],
+      "exit_code": 0,
+      "stdout_repr": "b''",
+      "stderr": ""
+    },
+    {
+      "time": "2026-12-02T15:37:55.604915+00:00",
+      "argv": [
+        "git",
+        "commit",
+        "-m",
+        "tighten threshold"
+      ],
+      "exit_code": 0,
+      "stdout_repr": "b'[main 0bbf280] tighten threshold\\n 1 file changed, 1 insertion(+), 1 deletion(-)\\n'",
+      "stderr": ""
+    },
+    {
+      "time": "2026-12-02T15:37:55.621254+00:00",
+      "argv": [
+        "git",
+        "--no-pager",
+        "log",
+        "--no-show-signature",
+        "--topo-order",
+        "-z",
+        "--format=%H%x00%P%x00%an%x00%aI%x00%s%x00%D",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout_repr": "b'0bbf280a84938becc631aa8d43e8231968547107\\x00f20c7fe4efbe0da9a0509c01543c26dd634143cf\\x00Fixture\\x002026-12-02T23:37:55+08:00\\x00tighten threshold\\x00HEAD -> main\\x00f20c7fe4efbe0da9a0509c01543c26dd634143cf\\x00ce69b9c53df3260156a21b5c716e0a11be91df84\\x00Fixture\\x002026-12-02T23:37:55+08:00\\x00rename logic\\x00\\x00ce69b9c53df3260156a21b5c716e0a11be91df84\\x00\\x00Fixture\\x002026-12-02T23:37:55+08:00\\x00initial\\x00\\x00'",
+      "stderr": ""
+    },
+    {
+      "time": "2026-12-02T15:37:55.638100+00:00",
+      "argv": [
+        "git",
+        "--no-pager",
+        "log",
+        "--no-show-signature",
+        "--topo-order",
+        "-z",
+        "--format=%H%x00%P%x00%an%x00%aI%x00%s%x00%D",
+        "--follow",
+        "HEAD",
+        "--",
+        "校验 space.go"
+      ],
+      "exit_code": 0,
+      "stdout_repr": "b'0bbf280a84938becc631aa8d43e8231968547107\\x00f20c7fe4efbe0da9a0509c01543c26dd634143cf\\x00Fixture\\x002026-12-02T23:37:55+08:00\\x00tighten threshold\\x00HEAD -> main\\x00f20c7fe4efbe0da9a0509c01543c26dd634143cf\\x00ce69b9c53df3260156a21b5c716e0a11be91df84\\x00Fixture\\x002026-12-02T23:37:55+08:00\\x00rename logic\\x00\\x00ce69b9c53df3260156a21b5c716e0a11be91df84\\x00\\x00Fixture\\x002026-12-02T23:37:55+08:00\\x00initial\\x00\\x00'",
+      "stderr": ""
+    },
+    {
+      "time": "2026-12-02T15:37:55.656288+00:00",
+      "argv": [
+        "git",
+        "diff-tree",
+        "--no-commit-id",
+        "--name-status",
+        "-r",
+        "-z",
+        "-M",
+        "HEAD~1",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout_repr": "b'M\\x00\\xe6\\xa0\\xa1\\xe9\\xaa\\x8c space.go\\x00'",
+      "stderr": ""
+    },
+    {
+      "time": "2026-12-02T15:37:55.673182+00:00",
+      "argv": [
+        "git",
+        "--no-pager",
+        "log",
+        "--no-show-signature",
+        "--no-color",
+        "--no-ext-diff",
+        "--no-textconv",
+        "-n",
+        "3",
+        "--format=commit %H%n%an%n%s",
+        "-L2,3:校验 space.go",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout_repr": "b'commit 0bbf280a84938becc631aa8d43e8231968547107\\nFixture\\ntighten threshold\\n\\ndiff --git a/\\xe6\\xa0\\xa1\\xe9\\xaa\\x8c space.go b/\\xe6\\xa0\\xa1\\xe9\\xaa\\x8c space.go\\n--- a/\\xe6\\xa0\\xa1\\xe9\\xaa\\x8c space.go\\n+++ b/\\xe6\\xa0\\xa1\\xe9\\xaa\\x8c space.go\\n@@ -2,2 +2,2 @@\\n func check(v int) bool {\\n- return v > 0\\n+ return v > 1\\ncommit ce69b9c53df3260156a21b5c716e0a11be91df84\\nFixture\\ninitial\\n\\ndiff --git a/old name.go b/old name.go\\n--- /dev/null\\n+++ b/old name.go\\n@@ -0,0 +2,2 @@\\n+func check(v int) bool {\\n+ return v > 0\\n'",
+      "stderr": ""
+    }
+  ]
+}

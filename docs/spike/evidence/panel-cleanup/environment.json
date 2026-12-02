@@ -1,0 +1,9 @@
+{
+  "observed_at": "2026-12-02T15:17:48.415606+00:00",
+  "os": "macOS-26.6.2-x86_64-i386-64bit",
+  "go": "go version go1.27.4 darwin/amd64",
+  "git": "git version 2.43.0",
+  "node": "v26.3.0",
+  "windows_native": false,
+  "human_or_model_invoked": false
+}

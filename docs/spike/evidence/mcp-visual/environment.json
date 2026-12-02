@@ -1,0 +1,14 @@
+{
+  "time": "2026-12-02T10:09:10.205253+00:00",
+  "os": "macOS-26.6.2-x86_64-i386-64bit",
+  "baseline_commit": "107786a427fa2f2f86ca540b7be39cd84ae8bc7b",
+  "worktree_changes": "uncommitted; use manifest hashes, not baseline commit as implementation identity",
+  "go": "go version go1.27.4 darwin/amd64",
+  "git": "git version 2.43.0",
+  "node": "v26.3.0",
+  "playwright": "1.61.0",
+  "mcp_go_sdk": "v1.9.0",
+  "windows_native": "not run",
+  "real_human_or_model": "not run",
+  "binary_sha256": "f18888ab51cafd340e1930770207f730268bb4459609a2cfabe1a4a8612dff12"
+}

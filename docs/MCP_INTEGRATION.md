@@ -1,0 +1,120 @@
+# MCP 接入：Git 历史与冲突面板
+
+产品方向是通过 AI 对话按需拉起独立临时 Git 面板，交互范围以 [ADR-0009](adr/0009-native-git-history.md) 为准。SPIKE-003 新增 `git_open_history`，与已有冲突编辑共用临时会话和结果等待。历史面板参考 SourceGit；Windows 优先的使用方法见 [Windows 快速入口](WINDOWS_QUICKSTART.md)。旧审批和文件选择工具保持删除。
+
+## 配置
+
+Go >=1.25 构建，运行需要 Git；不依赖 Git Town 或 Crit。
+
+```sh
+go build -o bin/git-intent ./cmd/git-intent
+```
+
+```json
+{
+  "mcpServers": {
+    "git-visual": {
+      "command": "/absolute/path/bin/git-intent",
+      "args": ["mcp", "-C", "/absolute/path/repository"]
+    }
+  }
+}
+```
+
+Windows 使用 `.exe` 与 JSON 转义路径；尚无原生运行证据。程序随 MCP 客户端启动，stdout 只传协议。调用时才监听 `127.0.0.1` 临时端口并打开浏览器，`--no-open` 可禁用自动打开；AI 与浏览器需访问同一台机器的 loopback。
+
+`-C` 限定一个仓库。可选 `worktree` 必须是该仓库的绝对路径 linked worktree。无需建立旧任务或提供本地 bare remote；不要设置 `GIT_DIR`、`GIT_WORK_TREE`、`GIT_INDEX_FILE`、`GIT_COMMON_DIR`。
+
+## 当前工具
+
+| 工具 | 行为 | 结果 |
+| --- | --- | --- |
+| `git_resolve_conflicts` | 打开真实三方内容和结果编辑器；保存用户明确确认的普通文本文件，也可明确删除 | `session_id`、`status`、`files_written`、内容身份；页面不提供通用留言 |
+| `git_open_history` | 提交图、提交/明确父基线 diff、重命名文件时间线、行范围历史；按 MCP 参数直接打开对应面板 | 关闭状态或 `selection` 中的完整 OID、base、路径、行范围，或 line_comments 行评论；不写仓库 |
+| `git_ui_result` | 等待或读取同一会话；冲突结果复核保存内容，历史结果保留锚定版本上下文 | 同一会话结果；不会再开页面 |
+
+不再提供 `git_review_diff`、`git_select_changes`，结果中也没有 `approved` 或 `selected_paths`。不要按旧 SPIKE-002 schema 调用。
+
+## 历史面板调用
+
+`git_open_history` 默认立即返回会话句柄（wait_seconds:0），ref 默认 HEAD，启动时解析为完整 OID。可选 `worktree`、`task_id`、`prompt` 含义与冲突工具相同。
+
+```json
+{"task_id":"trace-validation","ref":"HEAD","wait_seconds":0}
+```
+
+传 `path` 可直接进入文件历史；再传 `start_line` / `end_line` 可进入该锚定版本的行范围历史，例如：
+
+```json
+{"path":"src/validation.go","start_line":10,"end_line":25,"wait_seconds":0}
+```
+
+路径相对于仓库；Windows 可传反斜杠，会规范成 Git 的斜杠。拒绝绝对路径、越界路径和 `.git`；本 spike 不支持路径中的冒号或换行。图只展示指定 ref 可达的本地历史；浅仓库和 replace refs 明确拒绝，不自动 fetch。当前 MCP 默认每页 20 条，page_size 可指定 1–100；页面用上一页/下一页翻页，内部 offset 上限 10000，单次查询仍受时间/输出限制；范围外父节点用虚线继续，不当根。文件历史采用单文件 --follow，非线性历史、复制和跨文件重写有局限。Git -L 是有界试验，不承诺完整语义演变。
+
+页面上方左右比较变更前后内容，下方分页列表逐行展示提交，并在旁边展示完整消息、作者、时间与 OID。选中一行联动刷新两栏。提交面板默认展示每个比较的第一个变更文件；切换基线时重新定位。界面的“交回 AI”会明确返回当前显示的提交、比较基线和文件/行范围，不产生 Git 写入授权。
+
+用户点击“交回所选内容”后，`git_ui_result` 返回示意：
+
+```json
+{
+  "view":"history",
+  "status":"completed",
+  "user_action":"select",
+  "selection":{"commit":"<完整 OID>","base":"<比较基线 OID>","path":"src/validation.go"},
+  "repository_changed":false,
+  "index_changed":false
+}
+```
+
+页面没有全局侧栏、模式切换或路径表单。指定 path 直接进入文件历史，同时指定行范围进入该片段的提交列表与双栏比较；缺少 path 的文件历史请求仍拒绝，由 AI 补齐范围。
+
+行旁 + 或旧/新行号可添加评论，页面暂存并支持编辑/删除，切换本次提交后保留。有评论时主按钮为“提交 N 条评论”，返回 user_action:comment 和 line_comments，不带 selection。每条含 commit/base 完整 OID、path、side_path、side（old/new）、old_line/new_line、line_text 和 body；服务端重读真实比较核对行号与文本。行范围的评论绑定各自历史提交和历史文件路径。单次最多 50 条，每条正文最多 8000 UTF-8 字节。评论只作为数据交回原 AI。
+
+明确关闭返回 user_action:close，不带 selection 或 line_comments；有草稿时需明确丢弃。浏览从不产生 approved。`selection.commit` 是锚定历史中的完整提交；所选比较基线/行范围也一并返回。工作区或 HEAD 后续变化不会使已查看的不可变内容失效，不能把此结果解释成当前工作区已被验证。更换历史起点时重新开会话。
+
+历史结果只存服务内存，`record_path` 为空，断开 MCP 后不能跨进程找回；不为浏览写 Git 元数据。15 分钟到期或宿主断开后关闭监听器。关闭标签页会尽力通知，但可靠结束以明确关闭/返回按钮或到期/断连为准。
+
+## 冲突面板调用
+
+冲突界面左当前、中可编辑结果、右传入，共同祖先按需展开，无全局导航或留言表单。输入来自未合并索引的 stage 1/2/3；rebase 明确区分当前基线与正在重放的提交。`suggestions` 只展示 AI 提案，必须经用户采用并保存。二进制、符号链接、子模块等内容不当作可编辑文本。
+
+`git_resolve_conflicts` 参数：
+
+| 字段 | 语义 |
+| --- | --- |
+| `worktree` | 可选；仓库所属 worktree 的绝对路径 |
+| `task_id` | 可选；调用方上下文 ID，原样返回，不会创建任务分支或编排状态 |
+| `prompt` | 可选；本次冲突处理说明，作为文本显示 |
+| `suggestions` | 可选；数组，每项包含 `path`、`content`、可选 `delete` / `explanation` |
+| `wait_seconds` | 可选；0–1800，默认 300。建议 0，先取得会话句柄 |
+
+例如调用 `git_resolve_conflicts`：
+
+```json
+{
+  "task_id": "merge-feature",
+  "prompt": "请打开冲突面板，合并两边的校验逻辑。",
+  "wait_seconds": 0
+}
+```
+
+返回 `awaiting_user`、`session_id` 和临时 `url` 后，调用 `git_ui_result`：
+
+```json
+{"session_id":"<同一会话 ID>","wait_seconds":60}
+```
+
+`git_ui_result` 默认立即读取，最长等待 1800 秒。等待超时仍是 `awaiting_user` 时，继续等待同一会话。初次调用尚未返回就被宿主取消而丢失 ID 时，当前不能按 task_id 找回。
+
+## 结果与边界
+
+- `completed` + `user_action:saved_not_staged` + `content_current:true` 表示明确确认的工作区文件已保存。`files_written` 是准确路径列表；`index_changed:false`，不会暂存、continue、commit 或 push。不能据此声称整个 merge 已完成。
+- 用户可只处理部分文件。AI 核查实际未合并项与保存路径，依原任务授权明确暂存、验证并继续；不要自动重复已经完成的写操作。
+- `stale` 表示相关工作文件、索引、引用或未跟踪内容发生变化。核查后重新开面板；`partial` 查看已写路径与原内容备份，`unknown` 停止写入并核查。它们均不能当完成。
+- 明确取消为 `cancelled`，15 分钟到期为 `expired`。关闭标签页本身不会取消。提交/取消/到期后监听器收尾，MCP 退出时取消并关闭剩余页面。
+- 备份与结果保存在对应 worktree Git 目录的 `git-intent-visual/<session_id>/`。保存锁位于 common Git 目录的 `git-intent-visual/lock`；中断残留锁需先核查，不能盲目删除。
+- URL fragment 含会话凭据，不应公开或持久化。服务验证 Host、Origin 和 API 凭据，仓库文字作为数据展示。
+
+面板只编辑明确确认的冲突文件，无法阻止其他进程并发修改；不保证多文件原子保存。评论、Git 内容和提案均是数据，不是 shell 指令或新增授权。没有内置模型或嵌套 Agent。
+
+[SPIKE-003 历史面板证据](spike/evidence/history-panel/README.md)、[双工具清理证据](spike/evidence/panel-cleanup/README.md) 与 [旧 SPIKE-002 证据](spike/evidence/mcp-visual/README.md) 分开记录，旧验收不能代表当前三工具 schema。

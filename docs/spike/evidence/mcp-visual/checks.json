@@ -1,0 +1,62 @@
+[
+  {
+    "argv": [
+      "/private/tmp/git-intent-mcp-tools/go/bin/go",
+      "build",
+      "-o",
+      "bin/git-intent",
+      "./cmd/git-intent"
+    ],
+    "cwd": "/Users/liuhui/Documents/code/git-intent-spike",
+    "started_at": "2026-12-02T10:07:34.697225+00:00",
+    "finished_at": "2026-12-02T10:07:36.874268+00:00",
+    "exit_code": 0,
+    "output": "build.txt"
+  },
+  {
+    "argv": [
+      "/private/tmp/git-intent-mcp-tools/go/bin/go",
+      "test",
+      "-race",
+      "-count=1",
+      "-p",
+      "1",
+      "-v",
+      "./..."
+    ],
+    "cwd": "/Users/liuhui/Documents/code/git-intent-spike",
+    "started_at": "2026-12-02T10:07:36.874956+00:00",
+    "finished_at": "2026-12-02T10:08:53.878128+00:00",
+    "exit_code": 0,
+    "output": "go-test.txt"
+  },
+  {
+    "argv": [
+      "/private/tmp/git-intent-mcp-tools/go/bin/go",
+      "vet",
+      "./..."
+    ],
+    "cwd": "/Users/liuhui/Documents/code/git-intent-spike",
+    "started_at": "2026-12-02T10:08:53.878937+00:00",
+    "finished_at": "2026-12-02T10:08:56.971149+00:00",
+    "exit_code": 0,
+    "output": "go-vet.txt"
+  },
+  {
+    "argv": [
+      "node",
+      "demo/mcp-visual.mjs",
+      "--cli",
+      "bin/git-intent",
+      "--evidence",
+      "/Users/liuhui/Documents/code/git-intent-spike/docs/spike/evidence/mcp-visual",
+      "--playwright-module",
+      "/Users/liuhui/.npm/_npx/e41f203b7505f1fb/node_modules/playwright/index.mjs"
+    ],
+    "cwd": "/Users/liuhui/Documents/code/git-intent-spike",
+    "started_at": "2026-12-02T10:08:56.971800+00:00",
+    "finished_at": "2026-12-02T10:09:10.202436+00:00",
+    "exit_code": 0,
+    "output": "browser-run.txt"
+  }
+]

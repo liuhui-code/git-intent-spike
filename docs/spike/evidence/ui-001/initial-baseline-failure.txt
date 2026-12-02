@@ -1,0 +1,5 @@
+Recorded from the first terminal browser check (exit 1).
+AssertionError: expected /v > 1/, actual: 这个比较范围没有文本差异。
+Cause: switching merge parent kept the file selected under the previous baseline; that file had no diff under the new baseline.
+Fix: switching/restoring baseline selects its first changed file. The final browser run passed.
+Original tool output start/end timestamps were not captured; no timestamps are invented here.

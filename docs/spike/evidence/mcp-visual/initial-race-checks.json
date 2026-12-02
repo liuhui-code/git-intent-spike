@@ -1,0 +1,33 @@
+[
+  {
+    "argv": [
+      "/private/tmp/git-intent-mcp-tools/go/bin/go",
+      "build",
+      "-o",
+      "bin/git-intent",
+      "./cmd/git-intent"
+    ],
+    "cwd": "/Users/liuhui/Documents/code/git-intent-spike",
+    "started_at": "2026-12-02T10:04:53.419386+00:00",
+    "finished_at": "2026-12-02T10:04:55.174528+00:00",
+    "exit_code": 0,
+    "output": "build.txt"
+  },
+  {
+    "argv": [
+      "/private/tmp/git-intent-mcp-tools/go/bin/go",
+      "test",
+      "-race",
+      "-count=1",
+      "-p",
+      "1",
+      "-v",
+      "./..."
+    ],
+    "cwd": "/Users/liuhui/Documents/code/git-intent-spike",
+    "started_at": "2026-12-02T10:04:55.176661+00:00",
+    "finished_at": "2026-12-02T10:07:06.980517+00:00",
+    "exit_code": 1,
+    "output": "go-test.txt"
+  }
+]

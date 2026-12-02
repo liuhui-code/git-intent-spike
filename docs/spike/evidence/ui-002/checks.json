@@ -1,0 +1,58 @@
+{
+  "recorded_at": "2026-12-02T16:44:39.316Z",
+  "commands": [
+    {
+      "command": "GOCACHE=/private/tmp/git-intent-gocache GOPATH=/private/tmp/git-intent-gopath /private/tmp/git-intent-mcp-tools/go/bin/go test -race ./...",
+      "exit_code": 0,
+      "stdout": "ok  github.com/liuhui-code/git-intent-spike/cmd/git-intent 58.358s\n"
+    },
+    {
+      "command": "GOCACHE=/private/tmp/git-intent-gocache GOPATH=/private/tmp/git-intent-gopath /private/tmp/git-intent-mcp-tools/go/bin/go vet ./...",
+      "exit_code": 0,
+      "stdout": ""
+    },
+    {
+      "command": "GOCACHE=/private/tmp/git-intent-gocache GOPATH=/private/tmp/git-intent-gopath /private/tmp/git-intent-mcp-tools/go/bin/go build -o bin/git-intent ./cmd/git-intent",
+      "exit_code": 0,
+      "stdout": ""
+    },
+    {
+      "command": "GOCACHE=/private/tmp/git-intent-gocache GOPATH=/private/tmp/git-intent-gopath GOOS=windows GOARCH=amd64 CGO_ENABLED=0 /private/tmp/git-intent-mcp-tools/go/bin/go build -o bin/git-intent-windows-amd64.exe ./cmd/git-intent",
+      "exit_code": 0,
+      "stdout": ""
+    },
+    {
+      "command": "node demo/history.mjs --cli bin/git-intent --evidence /private/tmp/git-intent-ui002-evidence/history --playwright-module /Users/liuhui/.npm/_npx/e41f203b7505f1fb/node_modules/playwright/index.mjs",
+      "exit_code": 0,
+      "stdout": "MCP history browser roundtrip: 4 checks passed.\n"
+    },
+    {
+      "command": "node demo/mcp-visual.mjs --cli bin/git-intent --evidence /private/tmp/git-intent-ui002-evidence/merge --playwright-module /Users/liuhui/.npm/_npx/e41f203b7505f1fb/node_modules/playwright/index.mjs",
+      "exit_code": 0,
+      "stdout": "MCP visual browser roundtrip: 1 checks passed.\n"
+    }
+  ],
+  "prior_failures": [
+    {
+      "check": "old sidebar file history without path",
+      "exit_code": 1,
+      "observed": "AssertionError: file history requires a path",
+      "artifact": "file-history-before.json"
+    },
+    {
+      "check": "new tests initial compile",
+      "exit_code": 1,
+      "observed": "undefined historyOpenInput; corrected to existing HistoryRequest"
+    },
+    {
+      "check": "sandboxed loopback test",
+      "exit_code": 1,
+      "observed": "listen tcp 127.0.0.1:0: bind: operation not permitted; rerun with approved local-loopback access passed"
+    },
+    {
+      "check": "browser fixture read immediately after click",
+      "exit_code": 1,
+      "observed": "selection undefined while awaiting_user; fixture now waits for terminal UI before result assertion"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+	"Path": "github.com/modelcontextprotocol/go-sdk",
+	"Version": "v1.9.0",
+	"Time": "2026-11-17T09:38:18Z",
+	"Dir": "/private/tmp/git-intent-gopath/pkg/mod/github.com/modelcontextprotocol/go-sdk@v1.9.0",
+	"GoMod": "/private/tmp/git-intent-gopath/pkg/mod/cache/download/github.com/modelcontextprotocol/go-sdk/@v/v1.9.0.mod",
+	"GoVersion": "1.25.0",
+	"Sum": "h1:XVjBrIMg82x7ff2bqwSPgRThLp4TC1lGTX74Ofaie1g=",
+	"GoModSum": "h1:dL7u98E/zjJTGzEq+j30jQ8K2k1mb6LeAH4inEcSGts="
+}

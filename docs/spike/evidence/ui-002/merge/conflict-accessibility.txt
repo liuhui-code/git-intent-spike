@@ -1,0 +1,26 @@
+- banner:
+  - heading "合并冲突" [level=1]
+  - text: task 中文 spaceHEAD d3e34a1614
+  - paragraph: "SYNTHETIC: decide how to combine both greetings"
+- button "message.txt等待你处理" [pressed]
+- text: 已确认 0 / 1
+- main:
+  - text: 当前侧
+  - button "采用当前侧"
+  - text: local greeting 只读 · 当前版本 合并结果 可直接编辑
+  - textbox "最终合并结果":
+    - /placeholder: ""
+    - text: <<<<<<< HEAD local greeting ======= incoming greeting >>>>>>> incoming
+  - text: 尚未确认；不会保存这个文件
+  - button "确认此文件的结果"
+  - text: 传入侧
+  - button "采用传入侧"
+  - text: incoming greeting 只读 · 传入版本
+  - button "删除此文件"
+  - group: 查看共同祖先
+  - button "使用 AI 提案"
+  - paragraph: Synthetic candidate; a model was not invoked.
+- contentinfo:
+  - text: 仅保存你确认的文件，不会自动暂存、继续合并或提交。
+  - button "取消并返回 AI"
+  - button "保存已确认结果，返回 AI" [disabled]

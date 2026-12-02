@@ -1,0 +1,11 @@
+{
+  "name": "git-intent-spike-browser-checks",
+  "private": true,
+  "description": "QA only; the shipped Go executable does not require Node or Playwright",
+  "scripts": {
+    "install-browser": "playwright install chromium"
+  },
+  "devDependencies": {
+    "playwright": "1.61.0"
+  }
+}

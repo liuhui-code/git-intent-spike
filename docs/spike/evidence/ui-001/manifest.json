@@ -1,0 +1,24 @@
+{
+  "recorded_at": "2026-12-02T16:16:02.141081+00:00",
+  "baseline_head": "107786a427fa2f2f86ca540b7be39cd84ae8bc7b",
+  "identity_note": "Uncommitted implementation; baseline HEAD is not this UI version.",
+  "source_sha256": {
+    "cmd/git-intent/history.html": "0e1629b2ef05f9641dc3aa5138375423e85d8b0314417e33a1ed61e943cc9642",
+    "cmd/git-intent/history_graph.js": "d66b185f64c3045d7a9fb96adf3a3483caad1f0cb1b6998846642ff7a00d6de3",
+    "cmd/git-intent/history.go": "a618e5d517ee1cd7653aea3b17815eb9fc339b40907972cf33a09646a51d1d68",
+    "cmd/git-intent/visual_session.go": "ff20e073e532d6a84445956b70d101f87a6656df71305c4d79cf793d3645459f",
+    "demo/history.mjs": "eb7e4030fb9d3e87b409f20c41a0241dab099222aab7efaf1af2440518e999c5",
+    "go.mod": "687883bc9f667a29d90a8b5d9f74a6240399435515277f564f3d8efff1f3d278",
+    "go.sum": "1e6f6d18745bd5b6b0bc9316989a607688eb60e52be72ead8449e361f6c084f5"
+  },
+  "artifacts": {
+    "bin/git-intent": {
+      "sha256": "93246806185ff6ab80bf80ba71da58c3a3ef7460923f51627853da6c24d52146",
+      "bytes": 13817744
+    },
+    "bin/git-intent-windows-amd64.exe": {
+      "sha256": "86aa61e51f1d3a6b81fb612d78a3d6327e698198eb5ab454b2861c3922c559ab",
+      "bytes": 13698560
+    }
+  }
+}

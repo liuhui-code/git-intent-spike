@@ -5,6 +5,8 @@
 /.git-intent/
 *.test
 coverage.out
+/demo/node_modules/
+/output/
 
 # Local credentials and configuration; publish only intentional examples.
 .env

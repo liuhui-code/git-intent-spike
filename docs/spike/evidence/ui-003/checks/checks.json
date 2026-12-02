@@ -1,0 +1,153 @@
+[
+  {
+    "name": "race",
+    "started": "2026-12-02T17:07:08.498Z",
+    "finished": "2026-12-02T17:07:55.394Z",
+    "argv": [
+      "/private/tmp/git-intent-mcp-tools/go/bin/go",
+      "test",
+      "-race",
+      "./..."
+    ],
+    "env": {
+      "GOCACHE": "/private/tmp/git-intent-gocache",
+      "GOPATH": "/private/tmp/git-intent-gopath"
+    },
+    "exit_code": 0,
+    "stdout": "ok  \tgithub.com/liuhui-code/git-intent-spike/cmd/git-intent\t43.491s\n",
+    "stderr": ""
+  },
+  {
+    "name": "vet",
+    "started": "2026-12-02T17:07:55.397Z",
+    "finished": "2026-12-02T17:07:55.803Z",
+    "argv": [
+      "/private/tmp/git-intent-mcp-tools/go/bin/go",
+      "vet",
+      "./..."
+    ],
+    "env": {
+      "GOCACHE": "/private/tmp/git-intent-gocache",
+      "GOPATH": "/private/tmp/git-intent-gopath"
+    },
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "name": "macos-build",
+    "started": "2026-12-02T17:07:55.803Z",
+    "finished": "2026-12-02T17:07:57.091Z",
+    "argv": [
+      "/private/tmp/git-intent-mcp-tools/go/bin/go",
+      "build",
+      "-o",
+      "bin/git-intent",
+      "./cmd/git-intent"
+    ],
+    "env": {
+      "GOCACHE": "/private/tmp/git-intent-gocache",
+      "GOPATH": "/private/tmp/git-intent-gopath"
+    },
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "name": "windows-build",
+    "started": "2026-12-02T17:07:57.091Z",
+    "finished": "2026-12-02T17:07:59.041Z",
+    "argv": [
+      "/private/tmp/git-intent-mcp-tools/go/bin/go",
+      "build",
+      "-o",
+      "bin/git-intent-windows-amd64.exe",
+      "./cmd/git-intent"
+    ],
+    "env": {
+      "GOCACHE": "/private/tmp/git-intent-gocache",
+      "GOPATH": "/private/tmp/git-intent-gopath",
+      "GOOS": "windows",
+      "GOARCH": "amd64",
+      "CGO_ENABLED": "0"
+    },
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "name": "macos-final",
+    "argv": [
+      "/private/tmp/git-intent-mcp-tools/go/bin/go",
+      "build",
+      "-o",
+      "bin/git-intent",
+      "./cmd/git-intent"
+    ],
+    "started": "2026-12-02T17:08:14.869Z",
+    "finished": "2026-12-02T17:08:16.149Z",
+    "env": {},
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "name": "windows-final",
+    "argv": [
+      "/private/tmp/git-intent-mcp-tools/go/bin/go",
+      "build",
+      "-o",
+      "bin/git-intent-windows-amd64.exe",
+      "./cmd/git-intent"
+    ],
+    "started": "2026-12-02T17:08:16.151Z",
+    "finished": "2026-12-02T17:08:17.346Z",
+    "env": {
+      "GOOS": "windows",
+      "GOARCH": "amd64",
+      "CGO_ENABLED": "0"
+    },
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "name": "macos-display-final",
+    "recorded_after_execution": "2026-12-02T17:10:04.796Z",
+    "argv": [
+      "/private/tmp/git-intent-mcp-tools/go/bin/go",
+      "build",
+      "-o",
+      "bin/git-intent",
+      "./cmd/git-intent"
+    ],
+    "env": {
+      "GOCACHE": "/private/tmp/git-intent-gocache",
+      "GOPATH": "/private/tmp/git-intent-gopath"
+    },
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "name": "windows-display-final",
+    "recorded_after_execution": "2026-12-02T17:10:04.797Z",
+    "argv": [
+      "/private/tmp/git-intent-mcp-tools/go/bin/go",
+      "build",
+      "-o",
+      "bin/git-intent-windows-amd64.exe",
+      "./cmd/git-intent"
+    ],
+    "env": {
+      "GOCACHE": "/private/tmp/git-intent-gocache",
+      "GOPATH": "/private/tmp/git-intent-gopath",
+      "GOOS": "windows",
+      "GOARCH": "amd64",
+      "CGO_ENABLED": "0"
+    },
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+]

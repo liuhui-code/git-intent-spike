@@ -1,0 +1,43 @@
+- banner:
+  - heading "代码变更历史" [level=1]
+  - text: task 中文 space · 43faadfe 校验 space.go · 行 2–3 · 最多 40 次变更，可能截断
+  - paragraph: 解释这两行代码如何演变。
+- main:
+  - text: 校验 space.go +4−2 点击行旁 + 添加评论 提交 43faadfe46 adjust threshold · History Fixture diff --git a/校验 space.go b/校验 space.go @@ -2,2 +2,2 @@
+  - button "评论新版第 2 行": +
+  - button "评论旧版第 2 行": "2"
+  - button "评论新版第 2 行": "2"
+  - text: "func check(v int) bool {"
+  - button "评论旧版第 3 行": +
+  - button "评论旧版第 3 行": "3"
+  - text: "- return v > 1"
+  - button "评论新版第 3 行": +
+  - button "评论新版第 3 行": "3"
+  - text: + return v > 2 新版本 · 第 3 行 · 43faadfe 待发送
+  - paragraph: 请解释这个边界值。
+  - button "修改"
+  - button "删除"
+  - text: 提交 8a2787b296 tighten validation · History Fixture diff --git a/旧 逻辑.go b/旧 逻辑.go @@ -2,2 +2,2 @@
+  - button "评论新版第 2 行": +
+  - button "评论旧版第 2 行": "2"
+  - button "评论新版第 2 行": "2"
+  - text: "func check(v int) bool {"
+  - button "评论旧版第 3 行": +
+  - button "评论旧版第 3 行": "3"
+  - text: "- return v > 0"
+  - button "评论新版第 3 行": +
+  - button "评论新版第 3 行": "3"
+  - text: + return v > 1 提交 2de164dd76 add validation · History Fixture diff --git a/旧 逻辑.go b/旧 逻辑.go @@ -0,0 +2,2 @@
+  - button "评论新版第 2 行": +
+  - button "评论新版第 2 行": "2"
+  - text: "+ func check(v int) bool {"
+  - button "评论新版第 3 行": +
+  - button "评论新版第 3 行": "3"
+  - text: + return v > 0 新版本 · 第 3 行 · 2de164dd 待发送
+  - paragraph: 最初版本为什么从零开始？
+  - button "修改"
+  - button "删除"
+- contentinfo:
+  - text: 43faadfe46 / 校验 space.go 2 条待提交评论
+  - button "关闭并返回 AI": 关闭
+  - button "提交 2 条评论"

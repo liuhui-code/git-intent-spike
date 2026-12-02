@@ -1,0 +1,27 @@
+- banner: GIT HISTORY / LOCAL SESSION Git Intent / 历史 /private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-mcp-u7wze4/task 中文 space 锚定 03a28278fba4c185c2803df3c148a0a0d19cfb8e
+- text: 查看校验逻辑的演变，选择上下文交回原 AI。
+- button "提交图"
+- button "文件历史"
+- textbox "仓库相对文件路径":
+  - /placeholder: src/validation.go
+  - text: 校验 space.go
+- text: 行
+- spinbutton "起始行": "2"
+- spinbutton "结束行": "3"
+- button "追踪这段代码"
+- heading "代码范围历史" [level=1]
+- text: Git -L 有界行范围试验，最多 40 条；可能截断，不承诺跨文件重构或语义逻辑的完整追踪。 03a28278fba4c185c2803df3c148a0a0d19cfb8e
+- heading "校验 space.go · 行 2–3" [level=2]
+- text: 锚定版本的行范围
+- button "设为比较起点" [disabled]
+- button "这个文件的历史" [disabled]
+- text: 比较基线
+- combobox "比较基线" [disabled]:
+  - option "父提交 86286d1ac757fae4e6414c4a8fccd66ea43607c1" [selected]
+- text: "commit 03a28278fba4c185c2803df3c148a0a0d19cfb8e History Fixture adjust threshold diff --git a/校验 space.go b/校验 space.go --- a/校验 space.go +++ b/校验 space.go @@ -2,2 +2,2 @@ func check(v int) bool { - return v > 1 + return v > 2 commit f5c09b263f82b2cfa362d0d1adbea81615648040 History Fixture tighten validation diff --git a/旧 逻辑.go b/旧 逻辑.go --- a/旧 逻辑.go +++ b/旧 逻辑.go @@ -2,2 +2,2 @@ func check(v int) bool { - return v > 0 + return v > 1 commit 91e3f3d47340c628708b574e99fa6cde43a72f6a History Fixture add validation diff --git a/旧 逻辑.go b/旧 逻辑.go --- /dev/null +++ b/旧 逻辑.go @@ -0,0 +2,2 @@ +func check(v int) bool { + return v > 0 差异基线为明确的父提交或所选比较提交；根提交与空树比较。二进制仅显示 Git 摘要。"
+- textbox "给 AI 的反馈":
+  - /placeholder: 给 AI 留下上下文或下一步要求（可选）
+- contentinfo:
+  - text: "03a28278fba4 / 校验 space.go : 2–3"
+  - button "关闭并返回 AI"
+  - button "把当前上下文交给 AI"

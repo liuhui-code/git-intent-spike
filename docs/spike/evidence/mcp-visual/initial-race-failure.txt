@@ -1,0 +1,134 @@
+=== RUN   TestAgentInvalidRequestsAndMissingRepo
+--- PASS: TestAgentInvalidRequestsAndMissingRepo (0.02s)
+=== RUN   TestAgentIdleBeginAndDuplicate
+--- PASS: TestAgentIdleBeginAndDuplicate (1.63s)
+=== RUN   TestAgentDirtyStartAndCorruptRecord
+--- PASS: TestAgentDirtyStartAndCorruptRecord (0.84s)
+=== RUN   TestAgentStaleNeverReusesValidation
+--- PASS: TestAgentStaleNeverReusesValidation (2.05s)
+=== RUN   TestAgentUnknownAndLockStopFurtherWrites
+--- PASS: TestAgentUnknownAndLockStopFurtherWrites (2.59s)
+=== RUN   TestAgentUnmergedPathsComeFromIndex
+--- PASS: TestAgentUnmergedPathsComeFromIndex (1.20s)
+=== RUN   TestAgentValidationArgvFailureAndFeedback
+--- PASS: TestAgentValidationArgvFailureAndFeedback (5.12s)
+=== RUN   TestAgentTimeoutReportsUnknown
+--- PASS: TestAgentTimeoutReportsUnknown (3.24s)
+=== RUN   TestDirtyBeginPreservesState
+=== RUN   TestDirtyBeginPreservesState/staged
+=== RUN   TestDirtyBeginPreservesState/unstaged
+=== RUN   TestDirtyBeginPreservesState/untracked
+--- PASS: TestDirtyBeginPreservesState (2.22s)
+    --- PASS: TestDirtyBeginPreservesState/staged (0.81s)
+    --- PASS: TestDirtyBeginPreservesState/unstaged (0.64s)
+    --- PASS: TestDirtyBeginPreservesState/untracked (0.77s)
+=== RUN   TestActiveTaskAndLock
+--- PASS: TestActiveTaskAndLock (0.65s)
+=== RUN   TestStaleCandidate
+=== RUN   TestStaleCandidate/candidate_ref
+=== RUN   TestStaleCandidate/base_ref
+=== RUN   TestStaleCandidate/hidden_index_flag
+=== RUN   TestStaleCandidate/worktree
+=== RUN   TestStaleCandidate/index_only
+=== RUN   TestStaleCandidate/untracked
+--- PASS: TestStaleCandidate (9.89s)
+    --- PASS: TestStaleCandidate/candidate_ref (1.81s)
+    --- PASS: TestStaleCandidate/base_ref (1.74s)
+    --- PASS: TestStaleCandidate/hidden_index_flag (1.72s)
+    --- PASS: TestStaleCandidate/worktree (1.52s)
+    --- PASS: TestStaleCandidate/index_only (1.55s)
+    --- PASS: TestStaleCandidate/untracked (1.55s)
+=== RUN   TestScopeAndIgnoredFiles
+--- PASS: TestScopeAndIgnoredFiles (1.39s)
+=== RUN   TestOutsideIndexCannotLeakIntoCandidate
+--- PASS: TestOutsideIndexCannotLeakIntoCandidate (0.70s)
+=== RUN   TestValidationFailureMutationAndArgv
+=== RUN   TestValidationFailureMutationAndArgv/pass
+=== RUN   TestValidationFailureMutationAndArgv/fail
+=== RUN   TestValidationFailureMutationAndArgv/mutate
+--- PASS: TestValidationFailureMutationAndArgv (7.56s)
+    --- PASS: TestValidationFailureMutationAndArgv/pass (2.77s)
+    --- PASS: TestValidationFailureMutationAndArgv/fail (1.88s)
+    --- PASS: TestValidationFailureMutationAndArgv/mutate (2.90s)
+=== RUN   TestProcessHelper
+--- PASS: TestProcessHelper (0.00s)
+=== RUN   TestMissingProcessAndCorruptRecord
+--- PASS: TestMissingProcessAndCorruptRecord (0.96s)
+=== RUN   TestProcessTimeout
+--- PASS: TestProcessTimeout (0.00s)
+=== RUN   TestMissingDependencyPersistsFailure
+--- PASS: TestMissingDependencyPersistsFailure (0.68s)
+=== RUN   TestInterruptedValidationRemainsUnknown
+--- PASS: TestInterruptedValidationRemainsUnknown (2.86s)
+=== RUN   TestMCPVisualToolsDiscoverAndReturnHumanDecision
+--- PASS: TestMCPVisualToolsDiscoverAndReturnHumanDecision (2.20s)
+=== RUN   TestMCPPendingAndStaleApproval
+--- PASS: TestMCPPendingAndStaleApproval (2.29s)
+=== RUN   TestMCPStdioHelper
+--- PASS: TestMCPStdioHelper (0.00s)
+=== RUN   TestMCPRealStdioHandshake
+--- PASS: TestMCPRealStdioHandshake (1.88s)
+=== RUN   TestVisualConflictsHumanRoundTrip
+--- PASS: TestVisualConflictsHumanRoundTrip (2.43s)
+=== RUN   TestVisualRejectsStaleConflictWithoutOverwriting
+--- PASS: TestVisualRejectsStaleConflictWithoutOverwriting (1.72s)
+=== RUN   TestVisualReviewAndSelectionReturnDecisions
+--- PASS: TestVisualReviewAndSelectionReturnDecisions (4.31s)
+=== RUN   TestVisualInvalidPathsAndBinaryCannotWrite
+--- PASS: TestVisualInvalidPathsAndBinaryCannotWrite (2.23s)
+=== RUN   TestVisualModifyDeleteAndCancellation
+--- PASS: TestVisualModifyDeleteAndCancellation (2.19s)
+=== RUN   TestVisualScopeAndListenerLifecycle
+==================
+WARNING: DATA RACE
+Read at 0x00c000278440 by goroutine 6930:
+  github.com/liuhui-code/git-intent-spike/cmd/git-intent.(*visualSession).completeLocked()
+      /Users/liuhui/Documents/code/git-intent-spike/cmd/git-intent/visual_session.go:321 +0x44
+  github.com/liuhui-code/git-intent-spike/cmd/git-intent.(*visualSession).end()
+      /Users/liuhui/Documents/code/git-intent-spike/cmd/git-intent/visual_session.go:349 +0x544
+  github.com/liuhui-code/git-intent-spike/cmd/git-intent.(*visualManager).open.func1()
+      /Users/liuhui/Documents/code/git-intent-spike/cmd/git-intent/visual_session.go:203 +0x46
+
+Previous write at 0x00c000278440 by goroutine 6711:
+  github.com/liuhui-code/git-intent-spike/cmd/git-intent.(*visualManager).open()
+      /Users/liuhui/Documents/code/git-intent-spike/cmd/git-intent/visual_session.go:203 +0x1efd
+  github.com/liuhui-code/git-intent-spike/cmd/git-intent.openView()
+      /Users/liuhui/Documents/code/git-intent-spike/cmd/git-intent/visual_test.go:59 +0x11d
+  github.com/liuhui-code/git-intent-spike/cmd/git-intent.TestVisualScopeAndListenerLifecycle()
+      /Users/liuhui/Documents/code/git-intent-spike/cmd/git-intent/visual_test.go:262 +0x62d
+  testing.tRunner()
+      /private/tmp/git-intent-mcp-tools/go/src/testing/testing.go:2195 +0x21c
+  testing.(*T).Run.gowrap1()
+      /private/tmp/git-intent-mcp-tools/go/src/testing/testing.go:2260 +0x38
+
+Goroutine 6930 (running) created at:
+  time.goFunc()
+      /private/tmp/git-intent-mcp-tools/go/src/time/sleep.go:182 +0x44
+
+Goroutine 6711 (running) created at:
+  testing.(*T).Run()
+      /private/tmp/git-intent-mcp-tools/go/src/testing/testing.go:2260 +0xb12
+  testing.runTests.func1()
+      /private/tmp/git-intent-mcp-tools/go/src/testing/testing.go:2744 +0x84
+  testing.tRunner()
+      /private/tmp/git-intent-mcp-tools/go/src/testing/testing.go:2195 +0x21c
+  testing.runTests()
+      /private/tmp/git-intent-mcp-tools/go/src/testing/testing.go:2742 +0x9e9
+  testing.(*M).Run()
+      /private/tmp/git-intent-mcp-tools/go/src/testing/testing.go:2602 +0xf44
+  main.main()
+      _testmain.go:110 +0x164
+==================
+    testing.go:1867: race detected during execution of test
+--- FAIL: TestVisualScopeAndListenerLifecycle (4.07s)
+=== RUN   TestVisualCommentAndSelectionValidation
+--- PASS: TestVisualCommentAndSelectionValidation (2.91s)
+=== RUN   TestVisualSnapshotTracksIndexRefsAndOutsideFiles
+--- PASS: TestVisualSnapshotTracksIndexRefsAndOutsideFiles (2.34s)
+=== RUN   TestVisualReviewRejectsBinaryBaseline
+--- PASS: TestVisualReviewRejectsBinaryBaseline (2.44s)
+=== RUN   TestVisualRebaseSourcesAndSave
+--- PASS: TestVisualRebaseSourcesAndSave (2.40s)
+FAIL
+FAIL	github.com/liuhui-code/git-intent-spike/cmd/git-intent	78.185s
+FAIL

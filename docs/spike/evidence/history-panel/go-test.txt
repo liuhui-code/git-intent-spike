@@ -1,0 +1,38 @@
+=== RUN   TestHistoryGraphDetailsRenameAndRange
+--- PASS: TestHistoryGraphDetailsRenameAndRange (1.34s)
+=== RUN   TestHistoryRejectsInvalidScopeAndHandlesRoot
+--- PASS: TestHistoryRejectsInvalidScopeAndHandlesRoot (1.29s)
+=== RUN   TestHistoryMCPSessionReturnsContextWithoutWriting
+--- PASS: TestHistoryMCPSessionReturnsContextWithoutWriting (1.40s)
+=== RUN   TestHistoryHTTPAuthCloseAndExpiry
+--- PASS: TestHistoryHTTPAuthCloseAndExpiry (1.41s)
+=== RUN   TestHistoryReturnsDeletedPathButRejectsInventedPath
+--- PASS: TestHistoryReturnsDeletedPathButRejectsInventedPath (1.04s)
+=== RUN   TestHistoryRejectsShallowAndReplaceBoundaries
+--- PASS: TestHistoryRejectsShallowAndReplaceBoundaries (0.30s)
+=== RUN   TestMCPVisualToolsDiscoverAndReturnHumanDecision
+--- PASS: TestMCPVisualToolsDiscoverAndReturnHumanDecision (2.44s)
+=== RUN   TestMCPPendingAndStaleSavedContent
+--- PASS: TestMCPPendingAndStaleSavedContent (2.04s)
+=== RUN   TestMCPStdioHelper
+--- PASS: TestMCPStdioHelper (0.00s)
+=== RUN   TestMCPRealStdioHandshake
+--- PASS: TestMCPRealStdioHandshake (2.07s)
+=== RUN   TestVisualConflictsHumanRoundTrip
+--- PASS: TestVisualConflictsHumanRoundTrip (1.86s)
+=== RUN   TestVisualRejectsStaleConflictWithoutOverwriting
+--- PASS: TestVisualRejectsStaleConflictWithoutOverwriting (1.06s)
+=== RUN   TestVisualInvalidPathsAndBinaryCannotWrite
+--- PASS: TestVisualInvalidPathsAndBinaryCannotWrite (1.64s)
+=== RUN   TestVisualModifyDeleteAndCancellation
+--- PASS: TestVisualModifyDeleteAndCancellation (1.63s)
+=== RUN   TestVisualScopeAndListenerLifecycle
+--- PASS: TestVisualScopeAndListenerLifecycle (3.07s)
+=== RUN   TestVisualSnapshotTracksIndexRefsAndOutsideFiles
+--- PASS: TestVisualSnapshotTracksIndexRefsAndOutsideFiles (1.66s)
+=== RUN   TestVisualRebaseSourcesAndSave
+--- PASS: TestVisualRebaseSourcesAndSave (1.80s)
+=== RUN   TestRemovedPanelsAndDecisionsAreRejected
+--- PASS: TestRemovedPanelsAndDecisionsAreRejected (1.83s)
+PASS
+ok  	github.com/liuhui-code/git-intent-spike/cmd/git-intent	30.067s

@@ -8,6 +8,12 @@ ADR 记录影响实现方向的决定、理由和退出条件。这里的 **Acce
 | [ADR-0002](0002-review-version-binding.md) | 审查、反馈和验证绑定具体 Git 内容版本 | Accepted for Spike | 2026-11-25 |
 | [ADR-0003](0003-operation-recovery.md) | 从真实 Git 状态判断结果，限定恢复的作用范围 | Accepted for Spike | 2026-11-25 |
 | [ADR-0004](0004-windows-validation.md) | Windows 原生验证，并测量完整使用链路 | Accepted for Spike | 2026-11-25 |
+| [ADR-0005](0005-mcp-visual-capabilities.md) | AI 按需调用可视化 Git 能力，用户结果通过 MCP 返回 | Accepted for SPIKE-002 | 2026-12-02 |
+| [ADR-0006](0006-conversational-git-panels.md) | AI 对话驱动的临时 Git 客户端面板，包含历史浏览与局部代码追踪 | Accepted for direction；有界切片见 ADR-0007 | 2026-12-02 |
+| [ADR-0007](0007-windows-history-spike.md) | Windows 优先，参考 SourceGit 的轻量历史面板切片 | Accepted for SPIKE-003 | 2026-12-02 |
+| [ADR-0008](0008-focused-temporary-panels.md) | AI 定位的独立临时面板、三联合并与历史行评论 | Accepted for current spike | 2026-12-03 |
+
+| [ADR-0009](0009-native-git-history.md) | 原生 Git 历史、上下双栏与分页提交联动；不自建 Local History | Accepted for current spike | 2026-12-03 |
 
 ## 维护方式
 

@@ -1,0 +1,39 @@
+{
+  "recorded_at": "2026-12-02T15:55:10.729367+00:00",
+  "baseline_head": "107786a427fa2f2f86ca540b7be39cd84ae8bc7b",
+  "identity_note": "Uncommitted source; baseline HEAD is not this implementation. Match source and executable hashes.",
+  "source_sha256": {
+    "cmd/git-intent/mcp_test.go": "6754d7befd4822150984e3af2428f7ed315a5fedc7e44a063bc3207732692266",
+    "cmd/git-intent/git.go": "b673943014814c8311e41e445a3a47f70d2fec3b11c282d40023e016919bdfcd",
+    "cmd/git-intent/visual_session.go": "ff20e073e532d6a84445956b70d101f87a6656df71305c4d79cf793d3645459f",
+    "cmd/git-intent/history_test.go": "e497370a05b95711276265c776bd118645cf4e1b63bf8c411a3b16cd0cedde85",
+    "cmd/git-intent/visual.html": "918269c3ad160f9411e3472c932a849cb1ace2be8a1e7555d31eb1572e019e8f",
+    "cmd/git-intent/history.html": "27ed675251b68b6dbf4c5be46bde91687eb812618958d2da98bced5dc55c36a8",
+    "cmd/git-intent/mcp.go": "5f6272a3c6446fe8754811ceb1898b33c08b4cc92d057dcdd7f1d159f2292e84",
+    "cmd/git-intent/history.go": "a618e5d517ee1cd7653aea3b17815eb9fc339b40907972cf33a09646a51d1d68",
+    "cmd/git-intent/visual_git.go": "195a123f2d62b101ebfbda0ecca82d98833dcd3fd54a6e4c1e9467adb45f431b",
+    "cmd/git-intent/history_graph.js": "d66b185f64c3045d7a9fb96adf3a3483caad1f0cb1b6998846642ff7a00d6de3",
+    "cmd/git-intent/visual_test.go": "2c0a0fb42deb68d9191c53424efd7cd3418a567ebcec3929751ace72315cc515",
+    "cmd/git-intent/main.go": "b2d567d4aa9326ed709834e7c3ba4ebc8528ba4d7fc5df727ba346da092c5c29",
+    "go.mod": "687883bc9f667a29d90a8b5d9f74a6240399435515277f564f3d8efff1f3d278",
+    "go.sum": "1e6f6d18745bd5b6b0bc9316989a607688eb60e52be72ead8449e361f6c084f5",
+    "demo/history.mjs": "b55afec7cca66ac4444e3570f17f5f79eb8cadb564710dd1e7da04b99d5e1ad7",
+    "demo/mcp-visual.mjs": "821d99d40a1f06b371fa46c30babb2a6ecd98b89b1145b4bb117982cb3710241",
+    "demo/package.json": "f101b778f6868e5b050a2a2adb1d67292e92fe3edaf4f3c8b0d4f043c604a113",
+    "demo/package-lock.json": "185cbd5403b4b054767aa1146552ac34cfa117d8e95c3c5c21ddf3f20036396d",
+    "scripts/verify-spike.ps1": "26768a14a2e079f152c0a3282b3ef1150ae620954a20b0ceb9ad722aaa1d98ee",
+    ".github/workflows/native-spike.yml": "f26ba6645a7647acf3b4f53b8413ce1a80787fe6ad873569b69f8c94d29c1472",
+    "third_party/sourcegit/LICENSE": "ec746490472d7ae4317d257df27ea8077f68c6079b07f8ff32ac6ae12db9f32f",
+    "third_party/sourcegit/NOTICE.md": "8efc477b240ef90602c24ba24f565cacf9613c6152ba2f13deeddfcc6203b950"
+  },
+  "artifacts": {
+    "bin/git-intent": {
+      "sha256": "4243d3991d80887ae3c13ac6cbb967975e53425f763f0f06db9a279dc0510fef",
+      "bytes": 13793168
+    },
+    "bin/git-intent-windows-amd64.exe": {
+      "sha256": "bd4faa8ccf5b94774fac292455e6c3f29ce9e34031d6e8e04c50362cb9bda8a5",
+      "bytes": 13673984
+    }
+  }
+}

@@ -1,0 +1,1 @@
+MCP visual browser roundtrip: 6 checks passed.

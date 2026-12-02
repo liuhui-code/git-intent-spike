@@ -1,0 +1,24 @@
+{
+  "recorded_at": "2026-12-02T17:09:46.754Z",
+  "prior_failure": {
+    "test": "TestHistoryGraphDetailsRenameAndRange",
+    "observed": "Old test required more=true for every range response; range pagination now detects the actual extra row. Updated the assertion to require real commits instead of permanent truncation."
+  },
+  "removed": [
+    "custom local_history.go snapshot store and sampler",
+    "git_show_local_history MCP tool",
+    "local snapshot identity fields and frontend mode"
+  ],
+  "retained_tools": [
+    "git_open_history",
+    "git_resolve_conflicts",
+    "git_ui_result"
+  ],
+  "limits": {
+    "page_size": "default 20, 1..100",
+    "offset": "0..10000",
+    "file_follow": "prefix walk preserves historical rename paths; not optimized for large histories",
+    "range": "Git -L line tracing, not complete semantic history",
+    "windows": "cross-build only; native runtime unverified"
+  }
+}

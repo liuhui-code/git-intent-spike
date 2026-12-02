@@ -1,0 +1,22 @@
+{
+  "recorded_at": "2026-12-02T15:55:10.729367+00:00",
+  "os": "macOS-26.6.2-x86_64-i386-64bit",
+  "architecture": "x86_64",
+  "go": "go version go1.27.4 darwin/amd64",
+  "git": "git version 2.43.0",
+  "node": "v26.3.0",
+  "playwright": "1.61.0",
+  "mcp_go_sdk": "v1.9.0",
+  "windows_cross_build": {
+    "GOOS": "windows",
+    "GOARCH": "amd64",
+    "CGO_ENABLED": "0",
+    "artifact": "bin/git-intent-windows-amd64.exe",
+    "native_run": false
+  },
+  "powershell_native_run": false,
+  "ci_triggered": false,
+  "default_browser_auto_open_tested": false,
+  "real_human_or_ai_client": false,
+  "resource_measurement": false
+}

@@ -1,0 +1,21 @@
+- banner: HUMAN IN THE LOOP Git Intent / /private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-mcp-3AL7eu/review-and-selection/task 中文 space HEAD d4137f6827 · 内容快照 d12edc790d
+- heading "请审查这次差异" [level=1]
+- paragraph: "SYNTHETIC literal text: <img src=x onerror=alert(1)>"
+- text: 2 个文件
+- complementary:
+  - text: 本次交互范围
+  - button "message.txt" [pressed]
+  - button "用户 选择.txt"
+- main:
+  - heading "message.txt" [level=2]
+  - text: 只读审查 --- STAGED / 已暂存 --- --- WORKING TREE / 未暂存 --- diff --git a/message.txt b/message.txt index df967b9..6a61711 100644 --- a/message.txt +++ b/message.txt @@ -1 +1 @@ -base +modified for visual review 给 AI 的文件意见（可选）
+  - textbox "给 AI 的文件意见（可选）":
+    - /placeholder: 指出需要调整的地方，或解释你的选择…
+  - text: 给 AI 的整体反馈（可选）
+  - textbox "给 AI 的整体反馈（可选）":
+    - /placeholder: 这些意见会和你的处理结果一起返回给 AI。
+- contentinfo:
+  - text: 只回传你的审查决定和意见，不会修改、提交或推送代码。
+  - button "取消并返回 AI"
+  - button "需要修改"
+  - button "批准此快照"

@@ -25,3 +25,11 @@
 所有 Crit 探针均标明 synthetic；最终失败发生在评论/完成实验之前，没有真实人工批准。未运行 Windows 或资源测量。状态与后续实验见 [RESULTS-001](../RESULTS-001.md)。
 
 后续 Agent 接入的 AC-11 证据单独保存在 [agent-integration](agent-integration/README.md)，含独立源码/二进制 manifest，不覆盖本页上一轮的历史证据。
+
+SPIKE-002 的可视化 MCP 证据独立保存在 [mcp-visual](mcp-visual/README.md)，不改写 SPIKE-001 的验证结果。
+
+SPIKE-003 的历史面板、Windows 交叉构建和原生待验证边界见 [history-panel](history-panel/README.md)。
+
+当前独立临时面板、三联合并与行评论见 [UI-002](ui-002/README.md)，关联 FL-017 / AC-21；修正 UI-001 的工作台导航形态，旧记录保留。
+
+当前 Git 原生历史上下双栏、分页和提交信息见 [UI-003](ui-003/README.md)，关联 FL-018 / AC-22。用户要求取消自建 Local History；UI-002 的三联合并与其他历史证据保留。

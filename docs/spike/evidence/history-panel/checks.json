@@ -1,0 +1,107 @@
+[
+  {
+    "name": "go-test",
+    "argv": [
+      "/private/tmp/git-intent-mcp-tools/go/bin/go",
+      "test",
+      "-race",
+      "-count=1",
+      "-v",
+      "./..."
+    ],
+    "cwd": "/Users/liuhui/Documents/code/git-intent-spike",
+    "environment": {},
+    "started_at": "2026-12-02T15:53:15.903014+00:00",
+    "finished_at": "2026-12-02T15:53:48.744987+00:00",
+    "exit_code": 0,
+    "output": "go-test.txt"
+  },
+  {
+    "name": "go-vet",
+    "argv": [
+      "/private/tmp/git-intent-mcp-tools/go/bin/go",
+      "vet",
+      "./..."
+    ],
+    "cwd": "/Users/liuhui/Documents/code/git-intent-spike",
+    "environment": {},
+    "started_at": "2026-12-02T15:53:48.745761+00:00",
+    "finished_at": "2026-12-02T15:53:49.103294+00:00",
+    "exit_code": 0,
+    "output": "go-vet.txt"
+  },
+  {
+    "name": "build-macos",
+    "argv": [
+      "/private/tmp/git-intent-mcp-tools/go/bin/go",
+      "build",
+      "-o",
+      "bin/git-intent",
+      "./cmd/git-intent"
+    ],
+    "cwd": "/Users/liuhui/Documents/code/git-intent-spike",
+    "environment": {},
+    "started_at": "2026-12-02T15:53:49.103925+00:00",
+    "finished_at": "2026-12-02T15:53:50.372514+00:00",
+    "exit_code": 0,
+    "output": "build-macos.txt"
+  },
+  {
+    "name": "build-windows",
+    "argv": [
+      "/private/tmp/git-intent-mcp-tools/go/bin/go",
+      "build",
+      "-o",
+      "bin/git-intent-windows-amd64.exe",
+      "./cmd/git-intent"
+    ],
+    "cwd": "/Users/liuhui/Documents/code/git-intent-spike",
+    "environment": {
+      "GOOS": "windows",
+      "GOARCH": "amd64",
+      "CGO_ENABLED": "0"
+    },
+    "started_at": "2026-12-02T15:53:50.373318+00:00",
+    "finished_at": "2026-12-02T15:53:51.733539+00:00",
+    "exit_code": 0,
+    "output": "build-windows.txt"
+  },
+  {
+    "name": "history-browser",
+    "argv": [
+      "node",
+      "demo/history.mjs",
+      "--cli",
+      "bin/git-intent",
+      "--evidence",
+      "/private/tmp/git-intent-history-spike-final",
+      "--playwright-module",
+      "/Users/liuhui/.npm/_npx/e41f203b7505f1fb/node_modules/playwright/index.mjs"
+    ],
+    "cwd": "/Users/liuhui/Documents/code/git-intent-spike",
+    "environment": {},
+    "started_at": "2026-12-02T15:53:51.734163+00:00",
+    "finished_at": "2026-12-02T15:53:59.336262+00:00",
+    "exit_code": 0,
+    "output": "history-browser.txt"
+  },
+  {
+    "name": "conflict-browser",
+    "argv": [
+      "node",
+      "demo/mcp-visual.mjs",
+      "--cli",
+      "bin/git-intent",
+      "--evidence",
+      "/private/tmp/git-intent-conflict-spike-final",
+      "--playwright-module",
+      "/Users/liuhui/.npm/_npx/e41f203b7505f1fb/node_modules/playwright/index.mjs"
+    ],
+    "cwd": "/Users/liuhui/Documents/code/git-intent-spike",
+    "environment": {},
+    "started_at": "2026-12-02T15:53:59.336941+00:00",
+    "finished_at": "2026-12-02T15:54:02.571052+00:00",
+    "exit_code": 0,
+    "output": "conflict-browser.txt"
+  }
+]

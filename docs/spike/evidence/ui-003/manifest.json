@@ -1,0 +1,71 @@
+{
+  "recorded_at": "2026-12-02T17:09:46.485Z",
+  "base_head": "107786a427fa2f2f86ca540b7be39cd84ae8bc7b",
+  "source_is_dirty": true,
+  "source_sha256": {
+    "cmd/git-intent/git.go": "b673943014814c8311e41e445a3a47f70d2fec3b11c282d40023e016919bdfcd",
+    "cmd/git-intent/history.go": "63c759e6bd75446397f08d6fade9a3a7ba4fd3e055ec20ddce38c6b4d52e4b56",
+    "cmd/git-intent/history.html": "0910d5e88d39db8f0f261b8b0565362d3a6109f2da909635bcde3f214bd801cf",
+    "cmd/git-intent/history_comments.go": "207c7c0f3c333b1e7d6be5b716aae9034a948de23e9efe4a4d9e3ba52e945db7",
+    "cmd/git-intent/history_comments_test.go": "52b55144b34f68acd45d7188034f0474dbcfabc1c3478e4c4663eeb23df665d5",
+    "cmd/git-intent/history_graph.js": "d66b185f64c3045d7a9fb96adf3a3483caad1f0cb1b6998846642ff7a00d6de3",
+    "cmd/git-intent/history_page.go": "3ad263191bf175e62df0d819f8a4b7a6b6cbf05a006c3e0795c9ebfb2f33894c",
+    "cmd/git-intent/history_page_test.go": "11f6b6be185c1402634aab1bdc3db06dec344c0a7cf59ff39b5f0b1c68930319",
+    "cmd/git-intent/history_test.go": "54790b810d30f244bb7925107f926325e32652c590d2f2f4d60b97b90ddf0f0e",
+    "cmd/git-intent/main.go": "b2d567d4aa9326ed709834e7c3ba4ebc8528ba4d7fc5df727ba346da092c5c29",
+    "cmd/git-intent/mcp.go": "0800f2f2a35ebb28494f6ff00f3f0961bdf8818a12c089d3fefcc085fda02769",
+    "cmd/git-intent/mcp_test.go": "6754d7befd4822150984e3af2428f7ed315a5fedc7e44a063bc3207732692266",
+    "cmd/git-intent/visual.html": "7b2545d3a88dd939b9cdfd0daeee49abfeeeededa07182d575937c07fcb2a014",
+    "cmd/git-intent/visual_git.go": "195a123f2d62b101ebfbda0ecca82d98833dcd3fd54a6e4c1e9467adb45f431b",
+    "cmd/git-intent/visual_session.go": "84d9c08e08f5cfbe9fca176611251a59f9c4d539716df987dfa6ff022068dc2c",
+    "cmd/git-intent/visual_test.go": "2c0a0fb42deb68d9191c53424efd7cd3418a567ebcec3929751ace72315cc515",
+    "go.mod": "687883bc9f667a29d90a8b5d9f74a6240399435515277f564f3d8efff1f3d278",
+    "go.sum": "1e6f6d18745bd5b6b0bc9316989a607688eb60e52be72ead8449e361f6c084f5",
+    "demo/history.mjs": "d10f53ea66068b4be33c1fecc7bed5949511d2885ae2603f1e2aa080c53c5d4c",
+    "demo/mcp-visual.mjs": "a0a2af4344044bf22a7660e6e5917e4433ee565fa337ca3436461c5fc4ada8c3"
+  },
+  "binary_sha256": {
+    "macos": "77facc19006ef036b75cd23296e9579c4f206e17935c7b22fc70f4515f7fcba2",
+    "windows_amd64_cross_build": "b27c32e7ecca1abd01534f712d1b42136ed9ed3e96a69250897191c34b189b37"
+  },
+  "environment": [
+    {
+      "argv": [
+        "/private/tmp/git-intent-mcp-tools/go/bin/go",
+        "version"
+      ],
+      "exit_code": 0,
+      "stdout": "go version go1.27.4 darwin/amd64\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "git version 2.43.0\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "node",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "v26.3.0\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "uname",
+        "-sm"
+      ],
+      "exit_code": 0,
+      "stdout": "Darwin x86_64\n",
+      "stderr": ""
+    }
+  ],
+  "windows_native_verified": false,
+  "local_history_implemented": false
+}

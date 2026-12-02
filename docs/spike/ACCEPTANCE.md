@@ -1,4 +1,7 @@
-# SPIKE-001 验收矩阵
+# Spike 验收矩阵
+
+> 2026-12-02 清理更新：当前代码已清理：旧 CLI/Agent 及 MCP 审批/文件选择移除。AC-01—14 保留历史判定；当前保留能力单独按 AC-18 验证，不继承旧四工具 schema 结论。
+
 
 关联：[任务说明](SPIKE-001.md) · [Feature Ledger](../FEATURE_LEDGER.md) · [ADR](../adr/README.md)
 
@@ -30,6 +33,38 @@
 **AC-11 / FL-009**：通过真实编译产物的 `agent` 入口，以参数数组运行正常同步、冲突继续、候选冻结、验证通过/非零及版本过期；每次 stdout 恰好一个 JSON 对象，包括退出 1/2；协议退出码与进程一致。测试脏起点保留、损坏记录、锁定/中断、旧验证失效及反馈文本不可冒充批准。提供 Agent 可读的接线/状态处理说明。验收范围是 macOS 上的参数与 JSON 契约，不包含真实自定义模型推理、Crit 人工批准或 Windows 运行。
 
 当前：**pass（macOS 参数/JSON 契约）**。完整 Go 测试退出 0；最终编译产物的正常/真实冲突两条流程通过，源码与二进制 SHA256 已记录。见 [测试](evidence/agent-integration/go-test.txt)、[演示](evidence/agent-integration/demo.json)、[说明](../AGENT_INTEGRATION.md)。既有 AC-01—AC-10 的结果和阻塞不因此改变。
+
+## MCP 可视化验收（SPIKE-002）
+
+下列验收仅指 macOS 可丢弃 fixture 上的协议、Git 后置条件和自动点击闭环。用户可用性、真实 AI 客户端接入、Windows 与性能没有计入通过；AC-01—AC-11 的原判定保留。
+
+| ID / 关联功能 | 场景与通过条件 | 当前结果 / 证据 |
+| --- | --- | --- |
+| AC-12 / FL-010 | 官方 SDK 经 stdio 完成初始化、schema 和工具发现；仅暴露三个视觉能力及结果等待工具。等待中的调用在浏览器提交后收到相同 session/task 的人类结果；pending 不算批准；工具错误可识别 | **pass（macOS 合成）**：[协议测试](evidence/mcp-visual/go-test.txt)、[真实 stdio + Chromium](evidence/mcp-visual/browser-demo.json) |
+| AC-13 / FL-010 | 真 merge/rebase 索引 stage 1/2/3；文本编辑保存，修改/删除冲突可明确删除；不暂存/继续/提交；保存前原内容有备份；外部文件/索引/引用/未跟踪变化使旧决定失效；二进制、非法路径不写入 | **pass（macOS fixture）**：[Go 测试](evidence/mcp-visual/go-test.txt)、[浏览器冲突回传](evidence/mcp-visual/browser-demo.json)。不声称多文件事务或全部 Git 冲突类型支持；部分写入状态已实现，磁盘故障注入尚未覆盖 |
+| AC-14 / FL-010 | diff 审查意见/明确批准/要求修改和中文空格路径选择回传；保持索引；批准后外部变化失效；取消/到期/MCP 退出收尾；鉴权/Origin 拒绝；结束后 HTTP 停止；320px 页面不横向溢出 | **pass（macOS 合成）**：[测试](evidence/mcp-visual/go-test.txt)、[浏览器与截图](evidence/mcp-visual/README.md)。没有真实用户/模型结论 |
+
+## Git 历史面板规划验收（ADR-0006）
+
+以下已由 SPIKE-003 执行有界切片验证；macOS 与 Windows、行范围试验与完整语义追踪分别记录，不改写旧证据。
+
+| ID / 关联功能 | 场景与通过条件 | 当前结果 / 证据 |
+| --- | --- | --- |
+| AC-15 / FL-011 | 在包含分叉、merge、重命名和未提交修改的 fixture 打开提交图；核对 OID/父关系，点选提交进入详情及按明确父基线展示的 diff，再进入文件历史与版本比较。分页的范围/截断可见，未加载的父节点不误标为根；重命名来源和识别限制可见 | **pass（macOS 有界 fixture）**；merge/两父基线、根提交、分页、中文路径、重命名与同页浏览已跑，浅仓库/replace refs 明确拒绝。[SPIKE-003](evidence/history-panel/README.md) |
+| AC-16 / FL-012 | 以确定提交、路径及行范围打开局部代码历史；用已知修改和无关修改核对结果，展示对应提交与片段差异；包含移动/重写等无法可靠追踪的场景并报告局限，不能用整文件历史冒充逻辑追踪 | **部分 implemented**；Git -L 探针/行范围 diff/返回范围已跑，未覆盖跨文件重写/语义无法追踪验收，不将完整 AC-16 计通过。[证据](evidence/history-panel/README.md) |
+| AC-17 / FL-013 | 用户通过 AI 主动开只读面板，页面内连续导航；脏工作区可浏览，操作前后文件/索引/refs 不变；关闭/取消和明确选中的提交/路径/范围经真实 MCP 返回原 AI，不产生批准。刷新不继承审批；关闭/到期/断连收尾并明确会话结果 | **pass（macOS 合成协议/浏览器）**；真实 stdio、同页导航、只读前后、返回完整上下文/关闭、鉴权/Origin、到期/监听器收尾已跑；真实 AI 客户端人工使用另行记录。[证据](evidence/history-panel/README.md) |
+
+## 清理后的冲突面板验收
+
+**AC-18 / FL-014：pass（macOS 合成 fixture 契约）。** 仅发现冲突编辑和结果等待两个 MCP 工具；旧 review/select 面板和审批动作拒绝；源码不含 CLI/Agent 编排。真实 stdio + 浏览器采用提案、确认并保存，只写工作区，索引/HEAD 不变，原 task/session 收到结果。保留 merge/rebase、修改/删除、二进制/非法路径、外部修改、取消/到期/监听器关闭测试；race、vet、构建与冲突浏览器回归通过。[运行记录](evidence/panel-cleanup/README.md)。不覆盖历史面板、真实人工/AI 客户端、Windows 或性能。
+
+## Windows 优先验收（SPIKE-003）
+
+**AC-19 / FL-015：implemented，Windows 原生 blocked。** 要求在真实 Windows x64 运行 PowerShell 验证脚本：普通/中文/空格路径、真实 exe stdio MCP、提交/文件/行历史和冲突回传、未授权/越界拒绝、取消/退出与文件/索引/refs 保持；交互式桌面另验证默认浏览器打开。记录系统、Git/Go/Node 版本、二进制与源码散列、命令、退出码、OID 与截图。当前只有 Windows amd64 交叉构建和未执行的原生脚本/CI；macOS 已跑不能代替本项。[入口](../WINDOWS_QUICKSTART.md)、[证据](evidence/history-panel/README.md)。
+
+## 历史面板视觉修订验收
+
+**AC-20 / FL-016：pass（macOS Chromium 合成布局/交互）。** 在桌面与 390px 窄屏完成图→父基线/两提交比较→重命名文件历史→代码范围→回传/关闭，保持文件/索引/refs。核对图节点居中、旧新行号与以 ---/+++ 开头的真实代码行、基线切换选择、键盘展开范围和留言；截图检查不遮挡代码，无整页横向溢出、无页面异常。用户审美认可、完整可访问性审计与 Windows 原生视觉不计通过。[证据](evidence/ui-001/README.md)。
 
 ## 关键断言的实现提示
 
@@ -72,3 +107,11 @@ limitations: <未覆盖内容与已知限制>
 ```
 
 上面是记录模板，不是已有执行结果。实施阶段的证据存入 `docs/spike/evidence/` 后，回填本矩阵；不要创建带有占位成功值的报告。
+
+## AC-21：AI 定位的独立临时面板与行评论
+
+pass（macOS 合成 fixture/MCP/Chromium）；Windows 原生未验证。提交、文件及局部范围由 MCP 参数分别直接打开，无全局侧栏、模式切换、路径表单或通用留言。合并桌面左当前/中可编辑结果/右传入同屏，共同祖先按需查看，确认保存只写明确文件且不暂存。范围历史直接展示主要 diff。行评论绑定完整比较身份与行文本，服务端重新核验；评论编辑、跨局部查看保留及回到原 AI 已跑通；关闭有草稿需明确丢弃。只读路径核对文件/索引/refs 不变，窄屏无整页横向溢出。旧空路径侧栏错误先复现再移除入口。[证据](evidence/ui-002/README.md)。
+
+## AC-22：原生 Git 历史的双栏比较与分页提交联动
+
+pass（macOS fixture/MCP/Chromium），Windows 原生未验证。上方两栏分别展示父/所选提交内容，下方多行提交列表支持分页，选中提交与明确 merge 父基线联动；完整消息、作者、时间、OID、父提交及路径可见。文件翻页保留重命名历史；纯重命名不产生虚假新增行；Git -L 每页对应真实提交与片段。评论跨页保留且双栏后续行对齐，原 MCP 回传保留 OID/base/path/side/line/text；文件/索引/refs 不变。没有自建 Local History、采样缓存或新增工具。[证据](evidence/ui-003/README.md)。
