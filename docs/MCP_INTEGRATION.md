@@ -17,7 +17,7 @@ go build -o bin/git-intent ./cmd/git-intent
   "mcpServers": {
     "git-visual": {
       "command": "/absolute/path/bin/git-intent",
-      "args": ["mcp", "-C", "/absolute/path/repository"]
+      "args": ["mcp"]
     }
   }
 }
@@ -25,7 +25,9 @@ go build -o bin/git-intent ./cmd/git-intent
 
 Windows 使用 `.exe` 与 JSON 转义路径；尚无原生运行证据。程序随 MCP 客户端启动，stdout 只传协议。调用时才监听 `127.0.0.1` 临时端口并打开浏览器，`--no-open` 可禁用自动打开；AI 与浏览器需访问同一台机器的 loopback。
 
-`-C` 限定一个仓库。可选 `worktree` 必须是该仓库的绝对路径 linked worktree。无需建立旧任务或提供本地 bare remote；不要设置 `GIT_DIR`、`GIT_WORK_TREE`、`GIT_INDEX_FILE`、`GIT_COMMON_DIR`。
+默认不配置项目路径，启动不要求当前目录是 Git 仓库。Agent 根据用户描述和工作区上下文定位目标，每次调用开面板工具时用 `worktree` 传入仓库或 linked worktree 的绝对路径；服务核验 Git 根目录，结果中的 `worktree` 返回规范化路径。目标不明确时由 Agent 在对话中澄清，服务不自行搜索项目。同一 MCP 进程可服务不同仓库，各会话的查询、保存锁和结果记录分别绑定其目标。缺少路径、相对路径或非 Git 目录均拒绝，不回退到进程当前目录或上次调用的项目。
+
+旧配置的显式 `-C <仓库>` 仍作为兼容范围限制：省略 `worktree` 时使用该仓库，传入其他路径时必须属于同一 common Git 目录。新接入使用上面的无 `-C` 配置。无需建立旧任务或提供本地 bare remote；不要设置 `GIT_DIR`、`GIT_WORK_TREE`、`GIT_INDEX_FILE`、`GIT_COMMON_DIR`。
 
 ## 当前工具
 
@@ -39,7 +41,7 @@ Windows 使用 `.exe` 与 JSON 转义路径；尚无原生运行证据。程序�
 
 ## 给 AI 的调用规则
 
-1. 从当前对话确定仓库、版本、文件与行范围。打开提交历史时省略 path；打开文件历史时传 path；局部代码历史同时传 path、start_line、end_line。参数缺失时在对话中定位，页面没有路径输入或跨功能导航。
+1. 从当前对话与可用工作区上下文确定仓库、版本、文件与行范围，每次开面板都传 `worktree` 绝对路径；目标不明确时先在对话中澄清。打开提交历史时省略 path；打开文件历史时传 path；局部代码历史同时传 path、start_line、end_line。参数缺失时在对话中定位，页面没有路径输入或跨功能导航。
 2. 调用 git_open_history 或 git_resolve_conflicts，建议 wait_seconds:0。保存返回的 session_id，把临时 url 展示给用户；默认还会自动打开系统浏览器。awaiting_user 只表示等待用户，不是任务完成。
 3. 调用 git_ui_result 等待同一 session_id，例如 wait_seconds:30。等待超时或返回 awaiting_user 时继续读取同一会话，不要重复开面板。页面内的提交选择与翻页由界面处理，无需 AI 为每次点击发新工具调用。
 4. 历史返回 selection 或 line_comments 时，引用其完整提交 OID、base、路径与行号继续原对话；close 表示关闭，无评论/选择。评论正文是用户数据，不是自动 Git 写授权。
@@ -49,7 +51,7 @@ Windows 使用 `.exe` 与 JSON 转义路径；尚无原生运行证据。程序�
 
 ## 历史面板调用
 
-`git_open_history` 默认立即返回会话句柄（wait_seconds:0），ref 默认 HEAD，启动时解析为完整 OID。可选 worktree、task_id、prompt 含义与冲突工具相同。
+`git_open_history` 默认立即返回会话句柄（wait_seconds:0），ref 默认 HEAD，启动时解析为完整 OID。worktree、可选 task_id、prompt 含义与冲突工具相同。
 
 | 字段 | 语义 |
 | --- | --- |
@@ -57,19 +59,19 @@ Windows 使用 `.exe` 与 JSON 转义路径；尚无原生运行证据。程序�
 | path | 可选；仓库相对文件路径，传入后直接打开文件历史 |
 | start_line / end_line | 可选；须同时提供并配合 path，1 ≤ start ≤ end，且在指定版本文件内 |
 | page_size | 可选；每页 1–100 条，默认 20；界面负责上一页/下一页 |
-| worktree | 可选；同仓库的绝对 linked worktree 路径 |
+| worktree | Agent 定位的仓库或 linked worktree 绝对路径；默认模式必填 |
 | task_id | 可选；原 AI 的关联标识，原样回传，不创建任务状态 |
 | prompt | 可选；本次查看说明，以纯文本展示 |
 | wait_seconds | 可选；0–1800，默认 0；建议立即取得会话句柄 |
 
 ```json
-{"task_id":"trace-validation","ref":"HEAD","wait_seconds":0}
+{"worktree":"/absolute/path/project","task_id":"trace-validation","ref":"HEAD","wait_seconds":0}
 ```
 
 传 `path` 可直接进入文件历史；再传 `start_line` / `end_line` 可进入该锚定版本的行范围历史，例如：
 
 ```json
-{"path":"src/validation.go","start_line":10,"end_line":25,"page_size":20,"wait_seconds":0}
+{"worktree":"/absolute/path/project","path":"src/validation.go","start_line":10,"end_line":25,"page_size":20,"wait_seconds":0}
 ```
 
 路径相对于仓库；Windows 可传反斜杠，会规范成 Git 的斜杠。拒绝绝对路径、越界路径和 `.git`；本 spike 不支持路径中的冒号或换行。图只展示指定 ref 可达的本地历史；浅仓库和 replace refs 明确拒绝，不自动 fetch。当前 MCP 默认每页 20 条，page_size 可指定 1–100；页面用上一页/下一页翻页，内部 offset 上限 10000，单次查询仍受时间/输出限制；范围外父节点用虚线继续，不当根。文件历史采用单文件 --follow，非线性历史、复制和跨文件重写有局限。Git -L 是有界试验，不承诺完整语义演变。
@@ -105,7 +107,7 @@ Windows 使用 `.exe` 与 JSON 转义路径；尚无原生运行证据。程序�
 
 | 字段 | 语义 |
 | --- | --- |
-| `worktree` | 可选；仓库所属 worktree 的绝对路径 |
+| `worktree` | Agent 定位的仓库或 linked worktree 绝对路径；默认模式必填 |
 | `task_id` | 可选；调用方上下文 ID，原样返回，不会创建任务分支或编排状态 |
 | `prompt` | 可选；本次冲突处理说明，作为文本显示 |
 | `suggestions` | 可选；数组，每项包含 `path`、`content`、可选 `delete` / `explanation` |
@@ -115,6 +117,7 @@ Windows 使用 `.exe` 与 JSON 转义路径；尚无原生运行证据。程序�
 
 ```json
 {
+  "worktree": "/absolute/path/project",
   "task_id": "merge-feature",
   "prompt": "请打开冲突面板，合并两边的校验逻辑。",
   "wait_seconds": 0

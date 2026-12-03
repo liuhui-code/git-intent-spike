@@ -14,7 +14,7 @@ import (
 const visualFileLimit = 1024 * 1024
 
 type VisualRequest struct {
-	Worktree    string             `json:"worktree,omitempty" jsonschema:"Optional linked worktree in the configured repository; defaults to the configured worktree"`
+	Worktree    string             `json:"worktree,omitempty" jsonschema:"Absolute path to the target Git repository or linked worktree, resolved by the AI from the conversation; required unless the server has an explicit legacy -C scope"`
 	TaskID      string             `json:"task_id,omitempty" jsonschema:"Opaque caller task identifier returned with the human response"`
 	Prompt      string             `json:"prompt,omitempty" jsonschema:"Describe the requested conflict editing; shown as text, never executed"`
 	Suggestions []VisualSuggestion `json:"suggestions,omitempty" jsonschema:"Optional AI conflict suggestions to display; never applied without the human submitting"`

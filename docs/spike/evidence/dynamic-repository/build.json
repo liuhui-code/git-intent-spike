@@ -1,0 +1,14 @@
+{
+  "started_at": "2026-12-03T15:17:53.670061+00:00",
+  "finished_at": "2026-12-03T15:17:55.262921+00:00",
+  "cwd": ".",
+  "argv": [
+    "go",
+    "build",
+    "-o",
+    "bin/git-intent",
+    "./cmd/git-intent"
+  ],
+  "exit_code": 0,
+  "platform": "macOS-26.6.2-x86_64-i386-64bit"
+}

@@ -25,7 +25,7 @@ const historyFormat = "%H%x00%P%x00%an%x00%aI%x00%s%x00%D"
 
 type HistoryRequest struct {
 	PageSize    int    `json:"page_size,omitempty" jsonschema:"History rows per page, 1..100; default 20"`
-	Worktree    string `json:"worktree,omitempty" jsonschema:"Optional absolute linked worktree in the configured repository"`
+	Worktree    string `json:"worktree,omitempty" jsonschema:"Absolute path to the target Git repository or linked worktree, resolved by the AI from the conversation; required unless the server has an explicit legacy -C scope"`
 	TaskID      string `json:"task_id,omitempty"`
 	Prompt      string `json:"prompt,omitempty"`
 	Ref         string `json:"ref,omitempty" jsonschema:"Starting commit or branch; resolved once to a full OID; default HEAD"`
@@ -380,7 +380,7 @@ func readHistory(ctx context.Context, root, anchor string, q HistoryQuery) (Hist
 	return d, nil
 }
 func (m *visualManager) openHistory(ctx context.Context, input HistoryRequest) (*visualSession, error) {
-	root, err := m.worktree(ctx, input.Worktree)
+	root, common, err := m.worktree(ctx, input.Worktree)
 	if err != nil {
 		return nil, err
 	}
@@ -407,7 +407,7 @@ func (m *visualManager) openHistory(ctx context.Context, input HistoryRequest) (
 		return nil, err
 	}
 	snapshot := VisualSnapshot{ID: hash("history\x00" + root + "\x00" + anchor), Worktree: root, View: "history", Head: anchor, Files: []VisualFile{}}
-	return m.startSession(ctx, snapshot, VisualRequest{Worktree: input.Worktree, TaskID: input.TaskID, Prompt: input.Prompt}, &historyState{anchor: anchor, initial: q, data: data})
+	return m.startSession(ctx, common, snapshot, VisualRequest{Worktree: input.Worktree, TaskID: input.TaskID, Prompt: input.Prompt}, &historyState{anchor: anchor, initial: q, data: data})
 }
 func decodeHistory(w http.ResponseWriter, r *http.Request, out any) error {
 	decoder := json.NewDecoder(http.MaxBytesReader(w, r.Body, 1024*1024))

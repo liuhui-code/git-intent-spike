@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"os"
 	"os/exec"
+	"path/filepath"
 	"sync"
 	"testing"
 	"time"
@@ -147,7 +148,7 @@ func TestMCPStdioHelper(t *testing.T) {
 	if os.Getenv("GIT_INTENT_MCP_HELPER") != "1" {
 		return
 	}
-	if err := runMCP(context.Background(), []string{"-C", os.Getenv("GIT_INTENT_MCP_REPO"), "--no-open"}); err != nil {
+	if err := runMCP(context.Background(), []string{"--no-open"}); err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}
@@ -155,9 +156,11 @@ func TestMCPStdioHelper(t *testing.T) {
 }
 func TestMCPRealStdioHandshake(t *testing.T) {
 	root, _ := visualFixture(t, "text")
+	other := repoFixture(t)
 	var stderr bytes.Buffer
 	cmd := exec.Command(os.Args[0], "-test.run=^TestMCPStdioHelper$")
-	cmd.Env = append(os.Environ(), "GIT_INTENT_MCP_HELPER=1", "GIT_INTENT_MCP_REPO="+root)
+	cmd.Env = append(os.Environ(), "GIT_INTENT_MCP_HELPER=1")
+	cmd.Dir = t.TempDir() // MCP startup must work outside any Git repository.
 	cmd.Stderr = &stderr
 	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Second)
 	defer cancel()
@@ -172,6 +175,28 @@ func TestMCPRealStdioHandshake(t *testing.T) {
 	}
 	if len(tools.Tools) != 3 {
 		t.Fatal("unexpected tools over real stdio")
+	}
+	for _, repo := range []string{root, other} {
+		response, err := session.CallTool(ctx, &mcp.CallToolParams{Name: "git_open_history", Arguments: map[string]any{"worktree": repo, "wait_seconds": 0}})
+		if err != nil {
+			t.Fatal(err)
+		}
+		result := decodeVisualTool(t, response)
+		canonical, err := filepath.EvalSymlinks(repo)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if result.Worktree != canonical || result.Head != mustGit(t, repo, "rev-parse", "HEAD") || result.Status != "awaiting_user" {
+			t.Fatalf("stdio call targeted wrong repository: %+v", result)
+		}
+	}
+	response, err := session.CallTool(ctx, &mcp.CallToolParams{Name: "git_resolve_conflicts", Arguments: map[string]any{"worktree": root, "wait_seconds": 0}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	result := decodeVisualTool(t, response)
+	if len(result.FileVersions) != 1 || result.FileVersions[0].Path != "message.txt" {
+		t.Fatal("dynamic conflict call lost repository scope")
 	}
 	if err = session.Close(); err != nil {
 		t.Fatal(err)

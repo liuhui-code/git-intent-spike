@@ -103,3 +103,9 @@ ADR-0008 收缩 UI-001 工作台形态。FL-016 / AC-20 是当时版本的历史
 | ID | 功能与边界 | 状态 | 验收 | 证据 |
 | --- | --- | --- | --- | --- |
 | FL-018 | 上方左右比较、下方分页提交表与完整提交信息；选中提交联动；图/文件/范围共用；跨页重命名与评论身份保留；删除自建 Local History | verified（macOS fixture/MCP/Chromium）；Windows 仅交叉构建 | AC-22 | [ADR-0009](adr/0009-native-git-history.md)、[UI-003 证据](spike/evidence/ui-003/README.md)；覆盖 UI-002 的历史页面布局，不覆盖人工/Windows 原生验收 |
+
+## Agent 按调用定位仓库（2026-12-03）
+
+| ID | 功能与边界 | 状态 | 验收 | 证据 |
+| --- | --- | --- | --- | --- |
+| FL-019 | MCP 默认不绑定项目；Agent 每次传 worktree 绝对路径；同进程多仓库会话的查询、保存锁和结果隔离；无目标拒绝而不隐式使用 cwd；旧显式 -C 范围限制保留 | verified（macOS fixture、真实 stdio/HTTP）；Windows 仅交叉构建 | AC-23 | [ADR-0010](adr/0010-agent-resolved-repository.md)、[运行证据](spike/evidence/dynamic-repository/README.md) |

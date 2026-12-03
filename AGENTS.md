@@ -39,7 +39,7 @@
 
 ## MCP 可视化入口
 
-当前产品入口为 `git-intent mcp -C <仓库>`，接入规则见 [docs/MCP_INTEGRATION.md](docs/MCP_INTEGRATION.md)。目前提供 `git_open_history`、`git_resolve_conflicts` 和 `git_ui_result`，结果返回原 AI，不嵌套调用模型。旧 review/selection 工具及 approved/selected_paths 字段保持删除；history 的 selection 返回明确提交/基线/路径/行范围，不能当批准。冲突保存只写明确确认的工作区文件，不能自动暂存/continue/commit/push；stale/partial/unknown 不可当作完成。
+当前产品入口为 `git-intent mcp`，不预先绑定项目；Agent 根据用户描述和工作区上下文定位仓库，每次开面板通过 `worktree` 传入绝对路径，目标含糊时在对话中澄清。显式 `-C <仓库>` 仅保留旧配置的仓库范围限制，见 ADR-0010。接入规则见 [docs/MCP_INTEGRATION.md](docs/MCP_INTEGRATION.md)。目前提供 `git_open_history`、`git_resolve_conflicts` 和 `git_ui_result`，结果返回原 AI，不嵌套调用模型。旧 review/selection 工具及 approved/selected_paths 字段保持删除；history 的 selection 返回明确提交/基线/路径/行范围，不能当批准。冲突保存只写明确确认的工作区文件，不能自动暂存/continue/commit/push；stale/partial/unknown 不可当作完成。
 
 产品方向以 [ADR-0006](docs/adr/0006-conversational-git-panels.md) 为准。SPIKE-003 按 [ADR-0007](docs/adr/0007-windows-history-spike.md) 参考 MIT SourceGit 实现有界的提交图/差异/文件历史与 Git -L 试验；来源保留在 third_party/sourcegit。纯浏览不需要批准或干净工作区，不写 Git 元数据，关闭不代表授权；页面内连续导航。Windows 优先、macOS 次之，原生 Windows 与交叉构建证据必须区分。新增写操作单独定义与验收。
 

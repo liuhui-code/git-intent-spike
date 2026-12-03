@@ -76,6 +76,7 @@ type visualManager struct {
 }
 type visualSession struct {
 	manager               *visualManager
+	common                string
 	input                 VisualRequest
 	snapshot              VisualSnapshot
 	history               *historyState
@@ -88,62 +89,64 @@ type visualSession struct {
 }
 
 func newVisualManager(ctx context.Context, dir string, noOpen bool) (*visualManager, error) {
+	m := &visualManager{noOpen: noOpen, ttl: 15 * time.Minute, sessions: map[string]*visualSession{}}
+	if dir != "" {
+		var err error
+		m.root, m.common, err = resolveVisualWorktree(ctx, dir)
+		if err != nil {
+			return nil, err
+		}
+	}
+	return m, nil
+}
+func resolveVisualWorktree(ctx context.Context, dir string) (string, string, error) {
 	root, err := git(ctx, dir, "rev-parse", "--show-toplevel")
 	if err != nil {
-		return nil, err
+		return "", "", err
 	}
 	root, err = filepath.EvalSymlinks(root)
 	if err != nil {
-		return nil, err
+		return "", "", err
 	}
 	common, err := git(ctx, root, "rev-parse", "--path-format=absolute", "--git-common-dir")
 	if err != nil {
-		return nil, err
+		return "", "", err
 	}
 	common, err = filepath.EvalSymlinks(common)
 	if err != nil {
-		return nil, err
+		return "", "", err
 	}
-	return &visualManager{root: root, common: common, noOpen: noOpen, ttl: 15 * time.Minute, sessions: map[string]*visualSession{}}, nil
+	return root, common, nil
 }
-func (m *visualManager) worktree(ctx context.Context, requested string) (string, error) {
+func (m *visualManager) worktree(ctx context.Context, requested string) (string, string, error) {
 	if requested == "" {
-		return m.root, nil
+		requested = m.root
+		if requested == "" {
+			return "", "", fmt.Errorf("worktree is required: resolve the target repository from the conversation and supply its absolute path")
+		}
 	}
 	if !filepath.IsAbs(requested) {
-		return "", fmt.Errorf("worktree must be an absolute path")
+		return "", "", fmt.Errorf("worktree must be an absolute path")
 	}
-	root, err := git(ctx, requested, "rev-parse", "--show-toplevel")
+	root, common, err := resolveVisualWorktree(ctx, requested)
 	if err != nil {
-		return "", err
+		return "", "", err
 	}
-	root, err = filepath.EvalSymlinks(root)
-	if err != nil {
-		return "", err
-	}
-	common, err := git(ctx, root, "rev-parse", "--path-format=absolute", "--git-common-dir")
-	if err != nil {
-		return "", err
-	}
-	common, err = filepath.EvalSymlinks(common)
-	if err != nil {
-		return "", err
-	}
-	if common != m.common {
+	if m.common != "" && common != m.common {
 		a, aErr := os.Stat(common)
 		b, bErr := os.Stat(m.common)
 		if aErr != nil || bErr != nil || !os.SameFile(a, b) {
-			return "", fmt.Errorf("worktree is not in the configured repository")
+			return "", "", fmt.Errorf("worktree is not in the configured repository")
 		}
 	}
-	return root, nil
+	return root, common, nil
 }
 func (m *visualManager) open(ctx context.Context, view string, input VisualRequest) (*visualSession, error) {
-	root, err := m.worktree(ctx, input.Worktree)
+	root, common, err := m.worktree(ctx, input.Worktree)
 	if err != nil {
 		return nil, err
 	}
-	if _, err = os.Stat(filepath.Join(m.common, "git-intent-visual", "lock")); err == nil {
+	if _, err = os.Stat(filepath.Join(common, "git-intent-visual", "lock")); err == nil {
 		return nil, fmt.Errorf("repository operation is locked; do not open a decision against unknown state")
 	} else if !os.IsNotExist(err) {
 		return nil, err
@@ -180,9 +183,9 @@ func (m *visualManager) open(ctx context.Context, view string, input VisualReque
 			}
 		}
 	}
-	return m.startSession(ctx, snapshot, input, nil)
+	return m.startSession(ctx, common, snapshot, input, nil)
 }
-func (m *visualManager) startSession(ctx context.Context, snapshot VisualSnapshot, input VisualRequest, history *historyState) (*visualSession, error) {
+func (m *visualManager) startSession(ctx context.Context, common string, snapshot VisualSnapshot, input VisualRequest, history *historyState) (*visualSession, error) {
 	root, view := snapshot.Worktree, snapshot.View
 	listener, err := net.Listen("tcp", "127.0.0.1:0")
 	if err != nil {
@@ -197,7 +200,7 @@ func (m *visualManager) startSession(ctx context.Context, snapshot VisualSnapsho
 		listener.Close()
 		return nil, err
 	}
-	s := &visualSession{manager: m, input: input, snapshot: snapshot, history: history, token: token, origin: origin, prefix: prefix, done: make(chan struct{})}
+	s := &visualSession{manager: m, common: common, input: input, snapshot: snapshot, history: history, token: token, origin: origin, prefix: prefix, done: make(chan struct{})}
 	s.result = VisualResult{SessionID: sid, TaskID: input.TaskID, View: view, Worktree: root, Head: snapshot.Head, FileVersions: []VisualFileVersion{}, Status: "awaiting_user", SnapshotID: snapshot.ID, FilesWritten: []string{}, Comments: []VisualComment{}, URL: origin + prefix + "#" + token, ExpiresAt: time.Now().Add(m.ttl).UTC().Format(time.RFC3339Nano), RecordPath: filepath.Join(gitDir, "git-intent-visual", sid, "result.json"), Message: "Waiting for the human in the temporary Git view; do not infer completion"}
 	if history != nil {
 		s.result.RecordPath = ""
@@ -398,7 +401,7 @@ func (s *visualSession) submit(ctx context.Context, input VisualSubmission) erro
 	if input.SnapshotID != s.snapshot.ID {
 		return fmt.Errorf("submission does not belong to this content snapshot")
 	}
-	unlock, err := lockVisual(s.manager.common)
+	unlock, err := lockVisual(s.common)
 	if err != nil {
 		return err
 	}

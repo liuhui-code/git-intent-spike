@@ -34,8 +34,8 @@ async function makeFixture() {
   const head=git(worktree,'rev-parse','HEAD');await writeFile(join(worktree,'other.txt'),'user dirty edit\n');await writeFile(join(worktree,'未跟踪.txt'),'keep me\n');
   return {source,worktree,head,merge,first};
 }
-async function connect(repo) {
-  const child = spawn(cli, ['mcp', '-C', repo, '--no-open'], { env, stdio: ['pipe', 'pipe', 'pipe'] });
+async function connect() {
+  const child = spawn(cli, ['mcp', '--no-open'], { env, stdio: ['pipe', 'pipe', 'pipe'] });
   let buffer = '', next = 0, stderr = ''; const pending = new Map();
   child.stderr.on('data', chunk => { stderr += chunk.toString(); });
   child.stdout.on('data', chunk => { buffer += chunk.toString(); for (;;) { const nl = buffer.indexOf('\n'); if (nl < 0) break; const line = buffer.slice(0, nl); buffer = buffer.slice(nl + 1); if (!line) continue; const message = JSON.parse(line); if (message.id !== undefined && pending.has(message.id)) { const p = pending.get(message.id); pending.delete(message.id); clearTimeout(p.timer); message.error ? p.reject(Error(JSON.stringify(message.error))) : p.resolve(message.result); } } });
@@ -55,7 +55,7 @@ async function noOverflow(page) { assert.equal(await page.evaluate(() => documen
 const browser = await chromium.launch({ headless: true });
 try {
   const page=await browser.newPage({viewport:{width:1440,height:1000}});page.on('pageerror',error=>pageErrors.push(error.message));
-  const fixture=await makeFixture(),client=await connect(fixture.source);
+  const fixture=await makeFixture(),client=await connect();
   const fingerprint=()=>JSON.stringify([git(fixture.worktree,'status','--porcelain=v2','-z','--untracked-files=all'),git(fixture.worktree,'diff','--binary','HEAD','--'),git(fixture.worktree,'ls-files','--stage','-z'),git(fixture.worktree,'show-ref')]);
   const before=fingerprint();const tools=await client.list();assert.deepEqual(tools.tools.map(t=>t.name).sort(),['git_open_history','git_resolve_conflicts','git_ui_result'].sort());
   const session=await client.tool('git_open_history',{worktree:fixture.worktree,task_id:'history-same-ai',page_size:2,wait_seconds:0,prompt:'选择下方提交，在上方比较前后内容。'});

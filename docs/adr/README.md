@@ -21,3 +21,5 @@ ADR 记录影响实现方向的决定、理由和退出条件。这里的 **Acce
 2. 功能进度记在 [Feature Ledger](../FEATURE_LEDGER.md)，实验任务和结果记在 [SPIKE-001](../spike/SPIKE-001.md)。ADR 不用来替代验收记录。
 3. 调整对用户可见的行为、版本绑定方式、恢复范围或平台承诺时，需要更新相关 ADR。
 4. 当前文档中的接口和数据字段是设计约定。第三方工具的实际命令、输出和平台行为，必须经过 Spike 探针后才可视为可用集成。
+
+当前仓库定位规则见 [ADR-0010：由 Agent 按调用定位仓库](0010-agent-resolved-repository.md)（Accepted for current spike，2026-12-03），修正启动时绑定单仓库的接入限制。

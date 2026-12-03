@@ -115,3 +115,9 @@ pass（macOS 合成 fixture/MCP/Chromium）；Windows 原生未验证。提交�
 ## AC-22：原生 Git 历史的双栏比较与分页提交联动
 
 pass（macOS fixture/MCP/Chromium），Windows 原生未验证。上方两栏分别展示父/所选提交内容，下方多行提交列表支持分页，选中提交与明确 merge 父基线联动；完整消息、作者、时间、OID、父提交及路径可见。文件翻页保留重命名历史；纯重命名不产生虚假新增行；Git -L 每页对应真实提交与片段。评论跨页保留且双栏后续行对齐，原 MCP 回传保留 OID/base/path/side/line/text；文件/索引/refs 不变。没有自建 Local History、采样缓存或新增工具。[证据](evidence/ui-003/README.md)。
+
+## AC-23 / FL-019：由 Agent 按调用指定仓库
+
+验收范围：不指定 `-C`，从非 Git 目录启动并完成真实 stdio 握手；同一进程按 `worktree` 打开两个独立仓库与 linked worktree，已有面板继续读取自己的内容与完整 OID；缺失/相对/非 Git/不存在路径均拒绝且不创建会话。冲突 A 的锁拒绝 A 的打开/保存，同时 B 可保存；A/B 保存与结果复核各留在自己的仓库，索引不变。纯历史浏览不写文件、索引、refs 或 Git 元数据。旧显式 `-C` 仍拒绝其他仓库。
+
+pass（macOS 合成 fixture、真实 stdio/HTTP）。结果见 [动态仓库证据](evidence/dynamic-repository/README.md)；Windows 原生与真实 AI 客户端人工使用单独计，不由 macOS fixture 或 Windows 交叉编译推定。

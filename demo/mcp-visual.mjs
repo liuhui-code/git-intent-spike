@@ -35,8 +35,8 @@ async function makeFixture(name, conflict) {
   }
   return { source, worktree };
 }
-async function connect(repo) {
-  const child = spawn(cli, ['mcp', '-C', repo, '--no-open'], { env, stdio: ['pipe', 'pipe', 'pipe'] });
+async function connect() {
+  const child = spawn(cli, ['mcp', '--no-open'], { env, stdio: ['pipe', 'pipe', 'pipe'] });
   let buffer = '', next = 0, stderr = ''; const pending = new Map();
   child.stderr.on('data', chunk => { stderr += chunk.toString(); });
   child.stdout.on('data', chunk => { buffer += chunk.toString(); for (;;) { const nl = buffer.indexOf('\n'); if (nl < 0) break; const line = buffer.slice(0, nl); buffer = buffer.slice(nl + 1); if (!line) continue; const message = JSON.parse(line); if (message.id !== undefined && pending.has(message.id)) { const p = pending.get(message.id); pending.delete(message.id); clearTimeout(p.timer); message.error ? p.reject(Error(JSON.stringify(message.error))) : p.resolve(message.result); } } });
@@ -56,7 +56,7 @@ async function noOverflow(page) { assert.equal(await page.evaluate(() => documen
 const browser = await chromium.launch({ headless: true });
 try {
   const page = await browser.newPage({ viewport: { width: 1280, height: 950 } }); page.on('pageerror', error => pageErrors.push(error.message));
-  const fixture = await makeFixture('conflicts', true); const client = await connect(fixture.source);
+  const fixture = await makeFixture('conflicts', true); const client = await connect();
   const tools = await client.list(); assert.deepEqual(tools.tools.map(t => t.name).sort(), ['git_resolve_conflicts', 'git_ui_result', 'git_open_history'].sort());
   const originalIndex = git(fixture.worktree, 'ls-files', '--stage', '-z');
   const interaction = await client.tool('git_resolve_conflicts', { task_id: 'synthetic-conflict-task', worktree: fixture.worktree, wait_seconds: 0, prompt: 'SYNTHETIC: decide how to combine both greetings', suggestions: [{ path: 'message.txt', content: 'local and incoming greeting\n', explanation: 'Synthetic candidate; a model was not invoked.' }] });

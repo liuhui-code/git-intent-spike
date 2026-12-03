@@ -16,11 +16,13 @@ go build -o bin/git-intent.exe ./cmd/git-intent
   "mcpServers": {
     "git-visual": {
       "command": "C:\\Tools\\git-intent.exe",
-      "args": ["mcp", "-C", "D:\\项目\\my-repository"]
+      "args": ["mcp"]
     }
   }
 }
 ```
+
+配置只指定程序位置，项目路径由 Agent 根据对话定位，并在每次开面板时通过 `worktree` 传入，例如 `{"worktree":"D:\\项目\\my-repository","wait_seconds":0}`。同一 MCP 进程可以打开不同仓库的独立面板。
 
 然后直接对原 AI 说：
 
@@ -59,4 +61,4 @@ AI 使用 `git_open_history` 或 `git_resolve_conflicts`；浏览器页面按需
 go build -o bin/git-intent ./cmd/git-intent
 ```
 
-同一 MCP 配置换成 macOS 的二进制与仓库绝对路径即可。当前有 macOS x86_64 合成 fixture/浏览器运行证据；Apple Silicon 原生运行仍未取得证据。此 spike 不宣称生产可用或完成跨平台验收。
+同一 MCP 配置换成 macOS 的二进制绝对路径即可，仓库路径仍由 Agent 按调用传入。当前有 macOS x86_64 合成 fixture/浏览器运行证据；Apple Silicon 原生运行仍未取得证据。此 spike 不宣称生产可用或完成跨平台验收。

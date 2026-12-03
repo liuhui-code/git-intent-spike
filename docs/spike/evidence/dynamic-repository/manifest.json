@@ -1,0 +1,37 @@
+{
+  "recorded_at": "2026-12-03T15:18:53.193212+00:00",
+  "base_head": "0f3c9fd8cff965aa0e8fee5115d579e0dcbe9cd5",
+  "source_state": "uncommitted; base_head is not the implementation identity; source_sha256 identifies the tested source",
+  "platform": "macOS-26.6.2-x86_64-i386-64bit",
+  "go": "go version go1.27.4 darwin/amd64",
+  "git": "git version 2.43.0",
+  "mcp_go_sdk": "github.com/modelcontextprotocol/go-sdk v1.9.0 (unchanged go.mod/go.sum)",
+  "source_sha256": {
+    "cmd/git-intent/git.go": "b673943014814c8311e41e445a3a47f70d2fec3b11c282d40023e016919bdfcd",
+    "cmd/git-intent/history.go": "d885722a5ad9c2edd77f29065e3badefa4bd60d552d35d66ce45b364f9f3bf42",
+    "cmd/git-intent/history.html": "0910d5e88d39db8f0f261b8b0565362d3a6109f2da909635bcde3f214bd801cf",
+    "cmd/git-intent/history_comments.go": "207c7c0f3c333b1e7d6be5b716aae9034a948de23e9efe4a4d9e3ba52e945db7",
+    "cmd/git-intent/history_comments_test.go": "52b55144b34f68acd45d7188034f0474dbcfabc1c3478e4c4663eeb23df665d5",
+    "cmd/git-intent/history_graph.js": "d66b185f64c3045d7a9fb96adf3a3483caad1f0cb1b6998846642ff7a00d6de3",
+    "cmd/git-intent/history_page.go": "3ad263191bf175e62df0d819f8a4b7a6b6cbf05a006c3e0795c9ebfb2f33894c",
+    "cmd/git-intent/history_page_test.go": "11f6b6be185c1402634aab1bdc3db06dec344c0a7cf59ff39b5f0b1c68930319",
+    "cmd/git-intent/history_test.go": "54790b810d30f244bb7925107f926325e32652c590d2f2f4d60b97b90ddf0f0e",
+    "cmd/git-intent/main.go": "e6147e2338bf8dc5217a81a0c25d972d999c50e22cd31a08b39ce1ff9e0ded2c",
+    "cmd/git-intent/mcp.go": "058a4216ed0ebd60a1db876e4fe67755a17f896dbd06043d206090238c03ee9c",
+    "cmd/git-intent/mcp_test.go": "acda7c1198ddcb7d6ae855fe12db19ac49e380d563cd98fb1e1f5e96310345fd",
+    "cmd/git-intent/repository_scope_test.go": "24b6478023d20aba82491f4c73aa87661dfd81a22fcab69b88d60a78c5af6d7a",
+    "cmd/git-intent/visual.html": "7b2545d3a88dd939b9cdfd0daeee49abfeeeededa07182d575937c07fcb2a014",
+    "cmd/git-intent/visual_git.go": "715ad0b4e950ee5242b4442e78b80c2f44520048ef32697831f39a2a8bdf2a0e",
+    "cmd/git-intent/visual_session.go": "1e81fed99a2b6e3eedff1b10e45fc0a640b6d1034f712afa99d5cf487c31b1e7",
+    "cmd/git-intent/visual_test.go": "2c0a0fb42deb68d9191c53424efd7cd3418a567ebcec3929751ace72315cc515"
+  },
+  "binary_sha256": {
+    "bin/git-intent": "7fe0aaa9e91bb04df5bd52d94dd267770bcf5a5d63086934e644c6c5808ec5ed",
+    "bin/git-intent-windows-amd64.exe": "2d3117a4601150cb5219009b171a1952e1ff9431c41c7bc4ecdc49254add6c35"
+  },
+  "limits": [
+    "macOS synthetic disposable fixture and real stdio/HTTP tests; no human AI client test",
+    "Windows cross-build only; no native Windows execution",
+    "Changed browser demos passed Node syntax checks; not executed in this run; no UI assets changed"
+  ]
+}
