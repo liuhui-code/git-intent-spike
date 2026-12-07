@@ -36,6 +36,7 @@ type VisualSubmission struct {
 	Resolutions []VisualResolution `json:"resolutions"`
 }
 type VisualResult struct {
+	LocalSelection    *LocalSelection      `json:"local_selection,omitempty"`
 	SessionID         string               `json:"session_id"`
 	TaskID            string               `json:"task_id"`
 	View              string               `json:"view"`
@@ -562,6 +563,18 @@ func (m *visualManager) result(ctx context.Context, sid string, wait int) (Visua
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	result := s.result
+	if result.Status == "completed" && s.history != nil && s.history.local != nil && result.LocalSelection != nil {
+		current, err := captureLocal(ctx, s.snapshot.Worktree, s.history.local.path)
+		if err != nil || current.id != s.history.local.id {
+			result.Status = "stale"
+			result.ContentCurrent = false
+			result.Message = "本地内容在查看返回后变化，请重新打开面板。"
+			if err != nil {
+				result.Status = "unknown"
+				result.Message = "无法重新核验本地内容：" + err.Error()
+			}
+		}
+	}
 	if result.Status == "completed" && s.history == nil {
 		current, err := captureVisual(ctx, s.snapshot.Worktree, s.snapshot.View, s.input)
 		if err != nil || current.ID != result.AfterSnapshotID {

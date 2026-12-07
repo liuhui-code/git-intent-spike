@@ -12,3 +12,5 @@
 数据读取复用 git log/show/diff；代码只承担分页、关联具体比较及 MCP 回传。评论绑定真实 OID/base/path/side/line/text。结果不表示当前工作区被批准或可自动执行写操作。
 
 原生能力依据：[Git reflog](https://git-scm.com/docs/git-reflog)、[Git stash](https://git-scm.com/docs/git-stash)。界面与证据见 [UI-003](../design/UI-003.md)。Windows 优先与原生/交叉构建证据分级保持不变。
+
+2026-12-05：双栏比较增加相同代码展开/折叠、差异聚焦与上下导航，见 [UI-004](../design/UI-004.md)。这只改变展示，不改变比较身份、Git 数据或 MCP 回传语义。

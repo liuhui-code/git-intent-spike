@@ -1,0 +1,101 @@
+=== RUN   TestHistoryLineCommentsBindActualComparison
+=== RUN   TestHistoryLineCommentsBindActualComparison/side
+=== RUN   TestHistoryLineCommentsBindActualComparison/path_traversal
+=== RUN   TestHistoryLineCommentsBindActualComparison/empty_body
+=== RUN   TestHistoryLineCommentsBindActualComparison/oversized_body
+=== RUN   TestHistoryLineCommentsBindActualComparison/quote
+=== RUN   TestHistoryLineCommentsBindActualComparison/line
+=== RUN   TestHistoryLineCommentsBindActualComparison/commit_alias
+=== RUN   TestHistoryLineCommentsBindActualComparison/base_alias
+=== RUN   TestHistoryLineCommentsBindActualComparison/missing_base
+=== RUN   TestHistoryLineCommentsBindActualComparison/wrong_side_path
+--- PASS: TestHistoryLineCommentsBindActualComparison (3.54s)
+    --- PASS: TestHistoryLineCommentsBindActualComparison/side (0.00s)
+    --- PASS: TestHistoryLineCommentsBindActualComparison/path_traversal (0.00s)
+    --- PASS: TestHistoryLineCommentsBindActualComparison/empty_body (0.00s)
+    --- PASS: TestHistoryLineCommentsBindActualComparison/oversized_body (0.00s)
+    --- PASS: TestHistoryLineCommentsBindActualComparison/quote (0.25s)
+    --- PASS: TestHistoryLineCommentsBindActualComparison/line (0.27s)
+    --- PASS: TestHistoryLineCommentsBindActualComparison/commit_alias (0.26s)
+    --- PASS: TestHistoryLineCommentsBindActualComparison/base_alias (0.27s)
+    --- PASS: TestHistoryLineCommentsBindActualComparison/missing_base (0.26s)
+    --- PASS: TestHistoryLineCommentsBindActualComparison/wrong_side_path (0.26s)
+=== RUN   TestRangeCommentsKeepHistoricalCommitAndRename
+--- PASS: TestRangeCommentsKeepHistoricalCommitAndRename (3.62s)
+=== RUN   TestHistoryPaginationKeepsRenameAndRangeIdentity
+=== RUN   TestHistoryPaginationKeepsRenameAndRangeIdentity/graph
+=== RUN   TestHistoryPaginationKeepsRenameAndRangeIdentity/file
+=== RUN   TestHistoryPaginationKeepsRenameAndRangeIdentity/range
+--- PASS: TestHistoryPaginationKeepsRenameAndRangeIdentity (7.30s)
+    --- PASS: TestHistoryPaginationKeepsRenameAndRangeIdentity/graph (0.61s)
+    --- PASS: TestHistoryPaginationKeepsRenameAndRangeIdentity/file (0.75s)
+    --- PASS: TestHistoryPaginationKeepsRenameAndRangeIdentity/range (4.58s)
+=== RUN   TestHistoryGraphDetailsRenameAndRange
+--- PASS: TestHistoryGraphDetailsRenameAndRange (2.21s)
+=== RUN   TestHistoryRejectsInvalidScopeAndHandlesRoot
+--- PASS: TestHistoryRejectsInvalidScopeAndHandlesRoot (1.28s)
+=== RUN   TestHistoryMCPSessionReturnsContextWithoutWriting
+--- PASS: TestHistoryMCPSessionReturnsContextWithoutWriting (2.06s)
+=== RUN   TestHistoryHTTPAuthCloseAndExpiry
+--- PASS: TestHistoryHTTPAuthCloseAndExpiry (0.93s)
+=== RUN   TestHistoryReturnsDeletedPathButRejectsInventedPath
+--- PASS: TestHistoryReturnsDeletedPathButRejectsInventedPath (0.98s)
+=== RUN   TestHistoryRejectsShallowAndReplaceBoundaries
+--- PASS: TestHistoryRejectsShallowAndReplaceBoundaries (0.27s)
+=== RUN   TestLocalChangesComparisonsAndReadOnly
+    local_changes_test.go:130: head=b1eccc306ba257d8035c67bef94a06f179c69073 content_identity=7046856c77c35a8ba03dfea9615d3ce4f4b90a2dc0bee16b642c335f2f9c938d comparisons=8
+--- PASS: TestLocalChangesComparisonsAndReadOnly (3.42s)
+=== RUN   TestLocalChangesCleanUnbornAndLiteralScope
+--- PASS: TestLocalChangesCleanUnbornAndLiteralScope (2.23s)
+=== RUN   TestLocalChangesRejectSpoofingAndUnsupportedFiles
+--- PASS: TestLocalChangesRejectSpoofingAndUnsupportedFiles (0.90s)
+=== RUN   TestLocalChangesDetectExternalStateAndRecheckResult
+=== RUN   TestLocalChangesDetectExternalStateAndRecheckResult/working
+=== RUN   TestLocalChangesDetectExternalStateAndRecheckResult/index
+=== RUN   TestLocalChangesDetectExternalStateAndRecheckResult/head
+=== RUN   TestLocalChangesDetectExternalStateAndRecheckResult/untracked
+=== RUN   TestLocalChangesDetectExternalStateAndRecheckResult/after_return
+=== RUN   TestLocalChangesDetectExternalStateAndRecheckResult/unknown
+--- PASS: TestLocalChangesDetectExternalStateAndRecheckResult (4.82s)
+    --- PASS: TestLocalChangesDetectExternalStateAndRecheckResult/working (0.62s)
+    --- PASS: TestLocalChangesDetectExternalStateAndRecheckResult/index (0.66s)
+    --- PASS: TestLocalChangesDetectExternalStateAndRecheckResult/head (0.68s)
+    --- PASS: TestLocalChangesDetectExternalStateAndRecheckResult/untracked (0.64s)
+    --- PASS: TestLocalChangesDetectExternalStateAndRecheckResult/after_return (0.96s)
+    --- PASS: TestLocalChangesDetectExternalStateAndRecheckResult/unknown (0.83s)
+=== RUN   TestMCPVisualToolsDiscoverAndReturnHumanDecision
+--- PASS: TestMCPVisualToolsDiscoverAndReturnHumanDecision (1.79s)
+=== RUN   TestMCPPendingAndStaleSavedContent
+--- PASS: TestMCPPendingAndStaleSavedContent (1.73s)
+=== RUN   TestMCPStdioHelper
+--- PASS: TestMCPStdioHelper (0.00s)
+=== RUN   TestMCPRealStdioHandshake
+--- PASS: TestMCPRealStdioHandshake (2.67s)
+=== RUN   TestDynamicRepositoryRequiresExplicitPath
+--- PASS: TestDynamicRepositoryRequiresExplicitPath (0.03s)
+=== RUN   TestDynamicHistorySessionsKeepTheirRepository
+    repository_scope_test.go:55: history fixture worktree="/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/TestDynamicHistorySessionsKeepTheirRepository3006850172/001/repo 中文 space" head=ccb001826dbbd5536375fd0713d1bfb408c26779 common="/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/TestDynamicHistorySessionsKeepTheirRepository3006850172/001/repo 中文 space/.git"
+    repository_scope_test.go:55: history fixture worktree="/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/TestDynamicHistorySessionsKeepTheirRepository3006850172/002/repo 中文 space" head=1c7a4eb8bc7b975dc3ef11c5916dff33fb50a07f common="/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/TestDynamicHistorySessionsKeepTheirRepository3006850172/002/repo 中文 space/.git"
+    repository_scope_test.go:55: history fixture worktree="/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/TestDynamicHistorySessionsKeepTheirRepository3006850172/003/linked 中文 space" head=ccb001826dbbd5536375fd0713d1bfb408c26779 common="/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/TestDynamicHistorySessionsKeepTheirRepository3006850172/001/repo 中文 space/.git"
+--- PASS: TestDynamicHistorySessionsKeepTheirRepository (2.03s)
+=== RUN   TestDynamicConflictSaveUsesSessionRepositoryAndLock
+    repository_scope_test.go:100: conflict fixtures A="/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/TestDynamicConflictSaveUsesSessionRepositoryAndLock182739772/001/repo 中文 space" head=489fb1f8b35018edf15771464d7480511761e621 B="/private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/TestDynamicConflictSaveUsesSessionRepositoryAndLock182739772/002/repo 中文 space" head=f3c154c8716224ad7cf2aec2e66881b0fa373747
+--- PASS: TestDynamicConflictSaveUsesSessionRepositoryAndLock (3.69s)
+=== RUN   TestVisualConflictsHumanRoundTrip
+--- PASS: TestVisualConflictsHumanRoundTrip (1.71s)
+=== RUN   TestVisualRejectsStaleConflictWithoutOverwriting
+--- PASS: TestVisualRejectsStaleConflictWithoutOverwriting (1.06s)
+=== RUN   TestVisualInvalidPathsAndBinaryCannotWrite
+--- PASS: TestVisualInvalidPathsAndBinaryCannotWrite (1.65s)
+=== RUN   TestVisualModifyDeleteAndCancellation
+--- PASS: TestVisualModifyDeleteAndCancellation (1.66s)
+=== RUN   TestVisualScopeAndListenerLifecycle
+--- PASS: TestVisualScopeAndListenerLifecycle (3.07s)
+=== RUN   TestVisualSnapshotTracksIndexRefsAndOutsideFiles
+--- PASS: TestVisualSnapshotTracksIndexRefsAndOutsideFiles (1.62s)
+=== RUN   TestVisualRebaseSourcesAndSave
+--- PASS: TestVisualRebaseSourcesAndSave (1.77s)
+=== RUN   TestRemovedPanelsAndDecisionsAreRejected
+--- PASS: TestRemovedPanelsAndDecisionsAreRejected (1.75s)
+PASS
+ok  	github.com/liuhui-code/git-intent-spike/cmd/git-intent	62.078s

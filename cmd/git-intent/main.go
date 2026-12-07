@@ -10,7 +10,7 @@ import (
 const usage = `git-intent: temporary Git panels over MCP
   git-intent mcp [--no-open] [-C legacy-repo-scope]
 The AI supplies the target repository as worktree on each panel-opening call.
-Implemented: conflict editor, commit graph, diff and file/line history panels.
+Implemented: conflict editor, commit graph, file/line history and local uncommitted changes panels.
 Windows first, macOS second. Requires Go >=1.25 to build and Git to run.
 `
 

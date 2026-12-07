@@ -23,3 +23,5 @@ ADR 记录影响实现方向的决定、理由和退出条件。这里的 **Acce
 4. 当前文档中的接口和数据字段是设计约定。第三方工具的实际命令、输出和平台行为，必须经过 Spike 探针后才可视为可用集成。
 
 当前仓库定位规则见 [ADR-0010：由 Agent 按调用定位仓库](0010-agent-resolved-repository.md)（Accepted for current spike，2026-12-03），修正启动时绑定单仓库的接入限制。
+
+[ADR-0011：复用历史页面查看本地未提交改动](0011-uncommitted-changes.md)（Accepted for current spike，2026-12-05），只读展示暂存区、工作区和未跟踪文件。

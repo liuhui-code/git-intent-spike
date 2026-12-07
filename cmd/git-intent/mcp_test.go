@@ -51,7 +51,7 @@ func TestMCPVisualToolsDiscoverAndReturnHumanDecision(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	expected := map[string]bool{"git_resolve_conflicts": false, "git_ui_result": false, "git_open_history": false}
+	expected := map[string]bool{"git_resolve_conflicts": false, "git_ui_result": false, "git_open_history": false, "git_open_changes": false}
 	for _, tool := range listed.Tools {
 		if _, ok := expected[tool.Name]; !ok {
 			t.Fatalf("not a visual capability: %s", tool.Name)
@@ -173,7 +173,7 @@ func TestMCPRealStdioHandshake(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(tools.Tools) != 3 {
+	if len(tools.Tools) != 4 {
 		t.Fatal("unexpected tools over real stdio")
 	}
 	for _, repo := range []string{root, other} {
@@ -197,6 +197,14 @@ func TestMCPRealStdioHandshake(t *testing.T) {
 	result := decodeVisualTool(t, response)
 	if len(result.FileVersions) != 1 || result.FileVersions[0].Path != "message.txt" {
 		t.Fatal("dynamic conflict call lost repository scope")
+	}
+	response, err = session.CallTool(ctx, &mcp.CallToolParams{Name: "git_open_changes", Arguments: map[string]any{"worktree": other, "wait_seconds": 0}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	local := decodeVisualTool(t, response)
+	if local.View != "changes" || local.Status != "awaiting_user" || local.SnapshotID == "" {
+		t.Fatal("local changes tool did not open over stdio")
 	}
 	if err = session.Close(); err != nil {
 		t.Fatal(err)

@@ -1,0 +1,52 @@
+{
+  "recorded_at": "2026-12-05T15:14:00.408914+00:00",
+  "base_head": "10faa5fd40acec97d207d9e52871446bb57596db",
+  "source_state": "uncommitted; this UI change retains the earlier local-changes implementation already in the working tree; base_head is not the implementation identity",
+  "platform": "macOS-26.6.2-x86_64-i386-64bit",
+  "go": "go version go1.27.4 darwin/amd64",
+  "git": "git version 2.43.0",
+  "node": "v26.3.0",
+  "playwright": "1.61.0",
+  "mcp_go_sdk": "github.com/modelcontextprotocol/go-sdk v1.9.0 (unchanged)",
+  "source_sha256": {
+    "cmd/git-intent/git.go": "b673943014814c8311e41e445a3a47f70d2fec3b11c282d40023e016919bdfcd",
+    "cmd/git-intent/history.go": "b073786c3dcbbeaa043f6526e250a5c924de7fa3cbf59932905ec825760d9669",
+    "cmd/git-intent/history.html": "ae802b5e5ac0625b53e7bfd6b9f901bc0760991b92c2003af0a1b0905c34f672",
+    "cmd/git-intent/history_comments.go": "207c7c0f3c333b1e7d6be5b716aae9034a948de23e9efe4a4d9e3ba52e945db7",
+    "cmd/git-intent/history_comments_test.go": "52b55144b34f68acd45d7188034f0474dbcfabc1c3478e4c4663eeb23df665d5",
+    "cmd/git-intent/history_graph.js": "d66b185f64c3045d7a9fb96adf3a3483caad1f0cb1b6998846642ff7a00d6de3",
+    "cmd/git-intent/history_page.go": "3ad263191bf175e62df0d819f8a4b7a6b6cbf05a006c3e0795c9ebfb2f33894c",
+    "cmd/git-intent/history_page_test.go": "11f6b6be185c1402634aab1bdc3db06dec344c0a7cf59ff39b5f0b1c68930319",
+    "cmd/git-intent/history_test.go": "54790b810d30f244bb7925107f926325e32652c590d2f2f4d60b97b90ddf0f0e",
+    "cmd/git-intent/local_changes.go": "bcedcf0b78ecf458818aa74d0225a6ca1d0571969eade623044214c5dc25011f",
+    "cmd/git-intent/local_changes_test.go": "49a1827aaa60156b089b1e7096f605c735ca63b364293126a530ca4007f632f1",
+    "cmd/git-intent/main.go": "3b09ada94708dd284446a9497bbcdfe27e90330efb747edea6f3a29664b02491",
+    "cmd/git-intent/mcp.go": "e685c523c1bb5140f7ed5b368daa6c6c49be459a3013b74adc25c7c6a067c835",
+    "cmd/git-intent/mcp_test.go": "5a6712310f7f49c0f0f32848a05030a794dc60fe34df89ba8a6757152f559b4d",
+    "cmd/git-intent/repository_scope_test.go": "24b6478023d20aba82491f4c73aa87661dfd81a22fcab69b88d60a78c5af6d7a",
+    "cmd/git-intent/visual.html": "7b2545d3a88dd939b9cdfd0daeee49abfeeeededa07182d575937c07fcb2a014",
+    "cmd/git-intent/visual_git.go": "715ad0b4e950ee5242b4442e78b80c2f44520048ef32697831f39a2a8bdf2a0e",
+    "cmd/git-intent/visual_session.go": "15e91877b22ee8317af8d6a40ca422acff63f289cf2d6377f3c8e82528994e5b",
+    "cmd/git-intent/visual_test.go": "2c0a0fb42deb68d9191c53424efd7cd3418a567ebcec3929751ace72315cc515",
+    "go.mod": "687883bc9f667a29d90a8b5d9f74a6240399435515277f564f3d8efff1f3d278",
+    "go.sum": "1e6f6d18745bd5b6b0bc9316989a607688eb60e52be72ead8449e361f6c084f5",
+    "demo/history.mjs": "4f15f5947a0d24f617edbf8a0f1c82ee7f930e15c89884784633e9e54950ab32",
+    "demo/mcp-visual.mjs": "83ac28b915665252c418f256f9768b5e94dd55614ae0cc1ddd9e8815571ee597",
+    "demo/package-lock.json": "185cbd5403b4b054767aa1146552ac34cfa117d8e95c3c5c21ddf3f20036396d"
+  },
+  "starting_worktree_sha256": {
+    "cmd/git-intent/history.html": "6141ba6517fd9db386e98453001f9ce4ad1b24eea51877cc1b49e86a876fa0e4",
+    "demo/history.mjs": "472ede47c7ab15c546da07335b390adc494b40e10762fdb7bac888f99cdb0308"
+  },
+  "binary_sha256": {
+    "bin/git-intent": "441e8d3f69814fc124e42b371cac92410a27e9c61e44a27ce83942cb89536dfd",
+    "bin/git-intent-windows-amd64.exe": "78d656b7a2db95e5ca0009fd5740876687a41ccd7e43cc3e39999b5892d49bc3"
+  },
+  "verification_sequence": "Go race/vet passed. Only frontend modifier-key routing and browser assertions were refined afterwards; both platforms were rebuilt, and final macOS binary passed all history/local/navigation and conflict browser checks.",
+  "limits": [
+    "macOS synthetic stdio/Chromium tests; no human AI client or native Windows evidence",
+    "Windows amd64 cross-build only",
+    "No virtualization or performance claim; existing text size/row limits remain",
+    "No new Git interface, MCP schema or runtime dependency"
+  ]
+}

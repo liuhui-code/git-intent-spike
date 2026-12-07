@@ -1,0 +1,172 @@
+{
+  "recorded_at": "2026-12-05T14:35:29.778237+00:00",
+  "events": [
+    {
+      "time": "2026-12-05T14:35:29.533990+00:00",
+      "argv": [
+        "git",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "git version 2.43.0\n",
+      "stderr": ""
+    },
+    {
+      "time": "2026-12-05T14:35:29.572189+00:00",
+      "argv": [
+        "git",
+        "init",
+        "--initial-branch=main"
+      ],
+      "exit_code": 0,
+      "stdout": "Initialized empty Git repository in /private/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-local-probe-r1r1sqfp/repo 中文 space/.git/\n",
+      "stderr": ""
+    },
+    {
+      "time": "2026-12-05T14:35:29.588182+00:00",
+      "argv": [
+        "git",
+        "config",
+        "user.name",
+        "Fixture"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "time": "2026-12-05T14:35:29.604207+00:00",
+      "argv": [
+        "git",
+        "config",
+        "user.email",
+        "fixture@example.invalid"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "time": "2026-12-05T14:35:29.625580+00:00",
+      "argv": [
+        "git",
+        "add",
+        "file.txt"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "time": "2026-12-05T14:35:29.643446+00:00",
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "diff",
+        "--cached",
+        "--name-status",
+        "-z",
+        "--no-ext-diff",
+        "--no-textconv",
+        "-M",
+        "--"
+      ],
+      "exit_code": 0,
+      "stdout": "A\u0000file.txt\u0000",
+      "stderr": ""
+    },
+    {
+      "time": "2026-12-05T14:35:29.687436+00:00",
+      "argv": [
+        "git",
+        "commit",
+        "-m",
+        "base"
+      ],
+      "exit_code": 0,
+      "stdout": "[main (root-commit) a7fd2f8] base\n 1 file changed, 1 insertion(+)\n create mode 100644 file.txt\n",
+      "stderr": ""
+    },
+    {
+      "time": "2026-12-05T14:35:29.707328+00:00",
+      "argv": [
+        "git",
+        "add",
+        "file.txt"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "time": "2026-12-05T14:35:29.725501+00:00",
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "diff",
+        "--cached",
+        "--name-status",
+        "-z",
+        "--no-ext-diff",
+        "--no-textconv",
+        "-M",
+        "--"
+      ],
+      "exit_code": 0,
+      "stdout": "M\u0000file.txt\u0000",
+      "stderr": ""
+    },
+    {
+      "time": "2026-12-05T14:35:29.741881+00:00",
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "diff",
+        "--name-status",
+        "-z",
+        "--no-ext-diff",
+        "--no-textconv",
+        "-M",
+        "--"
+      ],
+      "exit_code": 0,
+      "stdout": "M\u0000file.txt\u0000",
+      "stderr": ""
+    },
+    {
+      "time": "2026-12-05T14:35:29.758110+00:00",
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "ls-files",
+        "--others",
+        "--exclude-standard",
+        "-z"
+      ],
+      "exit_code": 0,
+      "stdout": "new 中文.txt\u0000",
+      "stderr": ""
+    },
+    {
+      "time": "2026-12-05T14:35:29.777956+00:00",
+      "argv": [
+        "git",
+        "--no-pager",
+        "--no-optional-locks",
+        "diff",
+        "--no-index",
+        "--no-ext-diff",
+        "--no-textconv",
+        "--no-color",
+        "--",
+        "/dev/null",
+        "/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-local-probe-r1r1sqfp/repo 中文 space/new 中文.txt"
+      ],
+      "exit_code": 1,
+      "stdout": "diff --git \"a/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-local-probe-r1r1sqfp/repo \\344\\270\\255\\346\\226\\207 space/new \\344\\270\\255\\346\\226\\207.txt\" \"b/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-local-probe-r1r1sqfp/repo \\344\\270\\255\\346\\226\\207 space/new \\344\\270\\255\\346\\226\\207.txt\"\nnew file mode 100644\nindex 0000000..5a72eb2\n--- /dev/null\n+++ \"b/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-local-probe-r1r1sqfp/repo \\344\\270\\255\\346\\226\\207 space/new \\344\\270\\255\\346\\226\\207.txt\"\t\n@@ -0,0 +1 @@\n+untracked\n",
+      "stderr": ""
+    }
+  ],
+  "index_sha256_before_and_after": "c27cb952598908086b501fcdc081ff34d7b6a359742c8b8669060bbefec9a33a",
+  "passed": true
+}

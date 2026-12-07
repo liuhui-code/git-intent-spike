@@ -50,35 +50,40 @@ type HistoryChange struct {
 	OldPath string `json:"old_path,omitempty"`
 }
 type HistoryQuery struct {
-	Offset    int    `json:"offset,omitempty"`
-	Kind      string `json:"kind"`
-	Commit    string `json:"commit,omitempty"`
-	Base      string `json:"base,omitempty"`
-	Path      string `json:"path,omitempty"`
-	Limit     int    `json:"limit,omitempty"`
-	StartLine int    `json:"start_line,omitempty"`
-	EndLine   int    `json:"end_line,omitempty"`
+	Area       string `json:"area,omitempty"`
+	SnapshotID string `json:"snapshot_id,omitempty"`
+	Offset     int    `json:"offset,omitempty"`
+	Kind       string `json:"kind"`
+	Commit     string `json:"commit,omitempty"`
+	Base       string `json:"base,omitempty"`
+	Path       string `json:"path,omitempty"`
+	Limit      int    `json:"limit,omitempty"`
+	StartLine  int    `json:"start_line,omitempty"`
+	EndLine    int    `json:"end_line,omitempty"`
 }
 type HistoryData struct {
-	Offset      int                 `json:"offset"`
-	Revisions   []HistoryRevision   `json:"revisions,omitempty"`
-	OldContent  string              `json:"old_content"`
-	NewContent  string              `json:"new_content"`
-	OldExists   bool                `json:"old_exists"`
-	NewExists   bool                `json:"new_exists"`
-	Kind        string              `json:"kind"`
-	LineAnchors []HistoryLineAnchor `json:"line_anchors,omitempty"`
-	Anchor      string              `json:"anchor"`
-	CurrentHead string              `json:"current_head"`
-	Commits     []HistoryCommit     `json:"commits"`
-	Changes     []HistoryChange     `json:"changes"`
-	Commit      *HistoryCommit      `json:"commit,omitempty"`
-	Base        string              `json:"base,omitempty"`
-	Path        string              `json:"path,omitempty"`
-	Patch       string              `json:"patch"`
-	More        bool                `json:"more"`
-	Limit       int                 `json:"limit"`
-	Note        string              `json:"note"`
+	LocalChanges   []LocalChange       `json:"local_changes,omitempty"`
+	SnapshotID     string              `json:"snapshot_id,omitempty"`
+	LocalSelection *LocalSelection     `json:"local_selection,omitempty"`
+	Offset         int                 `json:"offset"`
+	Revisions      []HistoryRevision   `json:"revisions,omitempty"`
+	OldContent     string              `json:"old_content"`
+	NewContent     string              `json:"new_content"`
+	OldExists      bool                `json:"old_exists"`
+	NewExists      bool                `json:"new_exists"`
+	Kind           string              `json:"kind"`
+	LineAnchors    []HistoryLineAnchor `json:"line_anchors,omitempty"`
+	Anchor         string              `json:"anchor"`
+	CurrentHead    string              `json:"current_head"`
+	Commits        []HistoryCommit     `json:"commits"`
+	Changes        []HistoryChange     `json:"changes"`
+	Commit         *HistoryCommit      `json:"commit,omitempty"`
+	Base           string              `json:"base,omitempty"`
+	Path           string              `json:"path,omitempty"`
+	Patch          string              `json:"patch"`
+	More           bool                `json:"more"`
+	Limit          int                 `json:"limit"`
+	Note           string              `json:"note"`
 }
 type HistorySelection struct {
 	Commit    string `json:"commit"`
@@ -88,15 +93,17 @@ type HistorySelection struct {
 	EndLine   int    `json:"end_line,omitempty"`
 }
 type historyState struct {
+	local   *localState
 	anchor  string
 	initial HistoryQuery
 	data    HistoryData
 }
 type historySubmission struct {
-	Decision     string               `json:"decision"`
-	Selection    *HistorySelection    `json:"selection,omitempty"`
-	Feedback     string               `json:"feedback,omitempty"`
-	LineComments []HistoryLineComment `json:"line_comments,omitempty"`
+	LocalSelection *LocalSelection      `json:"local_selection,omitempty"`
+	Decision       string               `json:"decision"`
+	Selection      *HistorySelection    `json:"selection,omitempty"`
+	Feedback       string               `json:"feedback,omitempty"`
+	LineComments   []HistoryLineComment `json:"line_comments,omitempty"`
 }
 
 func historyGit(ctx context.Context, root string, args ...string) (string, error) {
@@ -146,6 +153,9 @@ func historyChanges(ctx context.Context, root, oid, base string) ([]HistoryChang
 	if err != nil {
 		return nil, err
 	}
+	return parseHistoryChanges(raw)
+}
+func parseHistoryChanges(raw string) ([]HistoryChange, error) {
 	fields := strings.Split(strings.TrimSuffix(raw, "\x00"), "\x00")
 	out := []HistoryChange{}
 	if raw == "" {
@@ -449,9 +459,19 @@ func (s *visualSession) handleHistory(w http.ResponseWriter, r *http.Request) {
 			http.Error(w, err.Error(), 400)
 			return
 		}
-		data, err := readHistory(ctx, s.snapshot.Worktree, s.history.anchor, q)
+		var data HistoryData
+		var err error
+		if s.history.local != nil {
+			data, err = s.localDetail(ctx, q)
+		} else {
+			data, err = readHistory(ctx, s.snapshot.Worktree, s.history.anchor, q)
+		}
 		if err != nil {
-			http.Error(w, err.Error(), 400)
+			code := 400
+			if s.history.local != nil {
+				code = 409
+			}
+			http.Error(w, err.Error(), code)
 			return
 		}
 		_ = json.NewEncoder(w).Encode(data)
@@ -475,6 +495,12 @@ func (s *visualSession) handleHistory(w http.ResponseWriter, r *http.Request) {
 	http.NotFound(w, r)
 }
 func (s *visualSession) submitHistory(ctx context.Context, input historySubmission) error {
+	if s.history.local != nil {
+		return s.submitLocal(ctx, input)
+	}
+	if input.LocalSelection != nil {
+		return fmt.Errorf("local selection does not belong to a history session")
+	}
 	if len(input.Feedback) > 16000 {
 		return fmt.Errorf("feedback too long")
 	}

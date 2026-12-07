@@ -39,10 +39,12 @@
 
 ## MCP 可视化入口
 
-当前产品入口为 `git-intent mcp`，不预先绑定项目；Agent 根据用户描述和工作区上下文定位仓库，每次开面板通过 `worktree` 传入绝对路径，目标含糊时在对话中澄清。显式 `-C <仓库>` 仅保留旧配置的仓库范围限制，见 ADR-0010。接入规则见 [docs/MCP_INTEGRATION.md](docs/MCP_INTEGRATION.md)。目前提供 `git_open_history`、`git_resolve_conflicts` 和 `git_ui_result`，结果返回原 AI，不嵌套调用模型。旧 review/selection 工具及 approved/selected_paths 字段保持删除；history 的 selection 返回明确提交/基线/路径/行范围，不能当批准。冲突保存只写明确确认的工作区文件，不能自动暂存/continue/commit/push；stale/partial/unknown 不可当作完成。
+当前产品入口为 `git-intent mcp`，不预先绑定项目；Agent 根据用户描述和工作区上下文定位仓库，每次开面板通过 `worktree` 传入绝对路径，目标含糊时在对话中澄清。显式 `-C <仓库>` 仅保留旧配置的仓库范围限制，见 ADR-0010。接入规则见 [docs/MCP_INTEGRATION.md](docs/MCP_INTEGRATION.md)。目前提供 `git_open_history`、`git_open_changes`、`git_resolve_conflicts` 和 `git_ui_result`，结果返回原 AI，不嵌套调用模型。旧 review/selection 工具及 approved/selected_paths 字段保持删除；history 的 selection 返回明确提交/基线/路径/行范围，不能当批准。冲突保存只写明确确认的工作区文件，不能自动暂存/continue/commit/push；stale/partial/unknown 不可当作完成。
 
 产品方向以 [ADR-0006](docs/adr/0006-conversational-git-panels.md) 为准。SPIKE-003 按 [ADR-0007](docs/adr/0007-windows-history-spike.md) 参考 MIT SourceGit 实现有界的提交图/差异/文件历史与 Git -L 试验；来源保留在 third_party/sourcegit。纯浏览不需要批准或干净工作区，不写 Git 元数据，关闭不代表授权；页面内连续导航。Windows 优先、macOS 次之，原生 Windows 与交叉构建证据必须区分。新增写操作单独定义与验收。
 
 当前交互形态以 [ADR-0008](docs/adr/0008-focused-temporary-panels.md) 为准：AI 定位后打开独立临时面板，不添加全局导航或路径表单。合并左当前/中结果/右传入；代码范围历史突出 diff。历史行评论必须经服务端重新核对完整比较身份与实际行文本后回传，不是批准。
 
 当前历史页面以 [ADR-0009](docs/adr/0009-native-git-history.md) 为准：上方左右比较，下方分页提交列表与提交详情；只复用 Git 原生历史，不自建 Local History、自动快照采样或版本缓存。不要把 reflog 当作未提交文件编辑快照。
+
+本地未提交改动按 [ADR-0011](docs/adr/0011-uncommitted-changes.md) 复用历史页面，分别显示 HEAD→索引、索引→工作文件和未跟踪文件。只读；结果使用 local_selection 与内容摘要，不伪造提交 OID，不复活旧选择/审批工具。外部变化标 stale，无法核验标 unknown；不自建 Local History。

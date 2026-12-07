@@ -1,0 +1,17 @@
+{
+  "started_at": "2026-12-05T14:49:28.855300+00:00",
+  "finished_at": "2026-12-05T14:49:33.664164+00:00",
+  "argv": [
+    "node",
+    "demo/mcp-visual.mjs",
+    "--cli",
+    "bin/git-intent",
+    "--evidence",
+    "output/local-changes/conflicts",
+    "--playwright-module",
+    "demo/node_modules/playwright/index.mjs"
+  ],
+  "cwd": ".",
+  "exit_code": 0,
+  "platform": "macOS-26.6.2-x86_64-i386-64bit"
+}

@@ -12,9 +12,13 @@ node demo/history.mjs --cli bin/git-intent --evidence /tmp/git-history-evidence 
 
 浏览器回归另需 Node、Playwright 和对应 Chromium。QA 依赖固定在本目录 package-lock.json，使用 npm ci --prefix demo 和 npm --prefix demo run install-browser 安装；传 --playwright-module demo/node_modules/playwright/index.mjs。
 
-冲突脚本创建中文/空格路径的临时 linked worktree、真实 merge 冲突，通过 stdio MCP 采用合成提案、确认和保存，再核对文件、索引及同一 task/session 返回结果。当前发现三个工具；核对桌面三栏同一水平位置，也检查 320px 无水平溢出与浏览器无脚本异常。
+冲突脚本创建中文/空格路径的临时 linked worktree、真实 merge 冲突，通过 stdio MCP 采用合成提案、确认和保存，再核对文件、索引及同一 task/session 返回结果。当前发现四个工具；核对桌面三栏同一水平位置，也检查 320px 无水平溢出与浏览器无脚本异常。
 
 history.mjs 创建分叉、merge、重命名和未提交修改，验证上下双栏布局、分页提交联动与完整提交信息、两个父基线比较、跨页重命名历史、逐提交 Git -L 行范围、行评论跨页保留/编辑及真实历史身份回传、草稿丢弃与关闭收尾、390px 布局以及只读前后文件/索引/refs 不变。
+
+history.mjs 另验证 `git_open_changes` 复用同一页面：已暂存/未暂存同文件切换、未跟踪空文件、桌面与窄屏布局、local_selection 回传、工作文件外部变化拒绝旧比较及干净仓库空状态；核对原始 index SHA-256 不变。
+
+另以独立多处差异 fixture 检查 IDE 式相同代码展开/收起、聚焦/展开全部、差异计数、上下跳转及快捷键焦点、评论输入保护与草稿保留、比较切换重置、纯新增/删除的正确焦点侧及只读 Git 结果。
 
 不调用模型，不读取业务仓库，不推送，不把合成操作当人工验收。运行记录中的 URL 凭据会被删去。fixture 留在系统临时目录，按日志位置检查后自行清理。
 

@@ -121,3 +121,15 @@ pass（macOS fixture/MCP/Chromium），Windows 原生未验证。上方两栏分
 验收范围：不指定 `-C`，从非 Git 目录启动并完成真实 stdio 握手；同一进程按 `worktree` 打开两个独立仓库与 linked worktree，已有面板继续读取自己的内容与完整 OID；缺失/相对/非 Git/不存在路径均拒绝且不创建会话。冲突 A 的锁拒绝 A 的打开/保存，同时 B 可保存；A/B 保存与结果复核各留在自己的仓库，索引不变。纯历史浏览不写文件、索引、refs 或 Git 元数据。旧显式 `-C` 仍拒绝其他仓库。
 
 pass（macOS 合成 fixture、真实 stdio/HTTP）。结果见 [动态仓库证据](evidence/dynamic-repository/README.md)；Windows 原生与真实 AI 客户端人工使用单独计，不由 macOS fixture 或 Windows 交叉编译推定。
+
+## AC-24 / FL-020：复用历史页面查看本地未提交改动
+
+通过条件：真实 stdio 发现并调用 git_open_changes；Agent 逐次传仓库路径，可限定文件；双栏分别展示 HEAD→索引、索引→工作文件、空内容→未跟踪文件，切换文件联动。覆盖同一文件同时已暂存与未暂存、删除、重命名、空文件、二进制说明、干净仓库、尚无首次提交与中文/空格路径。工作文件（包括状态不变的等长编辑）、索引和 HEAD 变化后拒绝旧比较；结果读取重新核验。伪造路径/区域/内容身份、越界文件、符号链接、超限内容或冲突状态明确拒绝。原始文件、Git index、refs、objects 与其他 Git 元数据保持不变；不产生批准、持久快照或假历史提交；历史/冲突回归通过。
+
+pass（macOS 合成 fixture/stdio/Chromium），结果见 [本地改动证据](evidence/local-changes/README.md)；macOS fixture/浏览器、Windows 交叉构建与原生 Windows 分开计证据。
+
+## AC-25 / FL-021：IDE 式差异展开、聚焦与上下导航
+
+在真实 MCP/浏览器 fixture 中，对有三处非连续变更和长相同段的比较验证：默认折叠且保留前后 3 行；逐段展开/收起同步两栏，全部展开/重新聚焦可逆；按钮和 Alt+↑/↓ 更新计数、高亮、滚动位置和真实变更行焦点，首末项禁用且不循环。评论输入框不触发导航；折叠/导航保留草稿、评论、后续行对齐和真实回传行号/文本。切换文件/提交重置当前差异。无文本差异禁用导航；纯删除聚焦旧侧、纯新增聚焦新侧。历史、代码范围和未提交页面共用实现，窄屏无整页水平溢出；文件/索引/refs 保持不变。
+
+pass（macOS 合成 fixture/stdio/Chromium），结果见 [差异导航证据](evidence/diff-navigation/README.md)；macOS 合成交互、Windows 交叉构建与原生 Windows 分开记录。

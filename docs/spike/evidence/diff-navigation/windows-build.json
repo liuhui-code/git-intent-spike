@@ -1,0 +1,19 @@
+{
+  "started_at": "2026-12-05T15:08:06.687920+00:00",
+  "finished_at": "2026-12-05T15:08:08.122755+00:00",
+  "argv": [
+    "go",
+    "build",
+    "-o",
+    "bin/git-intent-windows-amd64.exe",
+    "./cmd/git-intent"
+  ],
+  "cwd": ".",
+  "exit_code": 0,
+  "platform": "macOS-26.6.2-x86_64-i386-64bit",
+  "environment": {
+    "GOOS": "windows",
+    "GOARCH": "amd64",
+    "CGO_ENABLED": "0"
+  }
+}

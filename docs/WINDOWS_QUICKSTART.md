@@ -29,9 +29,12 @@ go build -o bin/git-intent.exe ./cmd/git-intent
 - “打开这个分支的提交图，我想看最近的演变。”
 - “打开 src/validation.go 的文件历史。”
 - “追一下 src/validation.go 第 10 到 25 行的修改历史。”
+- “看看当前项目本地还没提交的改动。”
 - “打开这次 merge 的三方冲突面板，我来合并。”
 
-AI 使用 `git_open_history` 或 `git_resolve_conflicts`；浏览器页面按需启动。AI 先指定提交、文件或代码范围，页面上方左右比较变更前后内容，下方分页展示提交，并显示完整提交信息；点击提交联动刷新，merge 可明确选择另一父基线。支持行评论，最后提交评论、交回所选内容或明确关闭，结果回到原 AI。不提供全局导航或自建 Local History。完整参数见 [MCP 接入](MCP_INTEGRATION.md)。
+AI 使用 `git_open_history`、`git_open_changes` 或 `git_resolve_conflicts`；浏览器页面按需启动。AI 先指定提交、文件或代码范围，页面上方左右比较变更前后内容，下方分页展示提交，并显示完整提交信息；点击提交联动刷新，merge 可明确选择另一父基线。支持行评论，最后提交评论、交回所选内容或明确关闭，结果回到原 AI。不提供全局导航或自建 Local History。完整参数见 [MCP 接入](MCP_INTEGRATION.md)。
+
+未提交改动复用历史双栏比较页面，下方按文件列出已暂存、未暂存、未跟踪项，返回 local_selection；外部改动后需重新打开。这一功能同样没有原生 Windows 运行证据。
 
 默认打开系统浏览器。宿主不在同一台电脑时，loopback 页面无法直接访问；本轮不提供远程转发。初次调用建议 wait_seconds:0，再通过 git_ui_result 等待同一 session_id。
 

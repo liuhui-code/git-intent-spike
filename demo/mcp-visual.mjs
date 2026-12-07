@@ -57,7 +57,7 @@ const browser = await chromium.launch({ headless: true });
 try {
   const page = await browser.newPage({ viewport: { width: 1280, height: 950 } }); page.on('pageerror', error => pageErrors.push(error.message));
   const fixture = await makeFixture('conflicts', true); const client = await connect();
-  const tools = await client.list(); assert.deepEqual(tools.tools.map(t => t.name).sort(), ['git_resolve_conflicts', 'git_ui_result', 'git_open_history'].sort());
+  const tools = await client.list(); assert.deepEqual(tools.tools.map(t => t.name).sort(), ['git_resolve_conflicts', 'git_ui_result', 'git_open_history', 'git_open_changes'].sort());
   const originalIndex = git(fixture.worktree, 'ls-files', '--stage', '-z');
   const interaction = await client.tool('git_resolve_conflicts', { task_id: 'synthetic-conflict-task', worktree: fixture.worktree, wait_seconds: 0, prompt: 'SYNTHETIC: decide how to combine both greetings', suggestions: [{ path: 'message.txt', content: 'local and incoming greeting\n', explanation: 'Synthetic candidate; a model was not invoked.' }] });
   assert.equal(interaction.status, 'awaiting_user');

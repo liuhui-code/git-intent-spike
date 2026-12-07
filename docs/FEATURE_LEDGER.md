@@ -109,3 +109,15 @@ ADR-0008 收缩 UI-001 工作台形态。FL-016 / AC-20 是当时版本的历史
 | ID | 功能与边界 | 状态 | 验收 | 证据 |
 | --- | --- | --- | --- | --- |
 | FL-019 | MCP 默认不绑定项目；Agent 每次传 worktree 绝对路径；同进程多仓库会话的查询、保存锁和结果隔离；无目标拒绝而不隐式使用 cwd；旧显式 -C 范围限制保留 | verified（macOS fixture、真实 stdio/HTTP）；Windows 仅交叉构建 | AC-23 | [ADR-0010](adr/0010-agent-resolved-repository.md)、[运行证据](spike/evidence/dynamic-repository/README.md) |
+
+## 本地未提交改动（2026-12-05）
+
+| ID | 功能与边界 | 状态 | 验收 | 证据 |
+| --- | --- | --- | --- | --- |
+| FL-020 | git_open_changes 复用历史双栏页面和文件列表，区分已暂存/未暂存/未跟踪；空/删除/重命名/初始仓库；内容摘要与 local_selection，外部变化失效；只读无 Local History | verified（macOS fixture/stdio/Chromium）；Windows 仅交叉构建 | AC-24 | [ADR-0011](adr/0011-uncommitted-changes.md)、[本轮证据](spike/evidence/local-changes/README.md) |
+
+## 差异聚焦与导航（2026-12-05）
+
+| ID | 功能与边界 | 状态 | 验收 | 证据 |
+| --- | --- | --- | --- | --- |
+| FL-021 | 历史/未提交比较共用 IDE 式差异聚焦；相同代码前后 3 行与逐段/全部展开收起；上一处/下一处、计数与 Alt+↑/↓ 同步两栏焦点；评论/草稿、行号及回传身份保持 | verified（macOS fixture/stdio/Chromium）；Windows 仅交叉构建 | AC-25 | [UI-004](design/UI-004.md)、[运行证据](spike/evidence/diff-navigation/README.md) |
