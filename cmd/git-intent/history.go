@@ -62,28 +62,29 @@ type HistoryQuery struct {
 	EndLine    int    `json:"end_line,omitempty"`
 }
 type HistoryData struct {
-	LocalChanges   []LocalChange       `json:"local_changes,omitempty"`
-	SnapshotID     string              `json:"snapshot_id,omitempty"`
-	LocalSelection *LocalSelection     `json:"local_selection,omitempty"`
-	Offset         int                 `json:"offset"`
-	Revisions      []HistoryRevision   `json:"revisions,omitempty"`
-	OldContent     string              `json:"old_content"`
-	NewContent     string              `json:"new_content"`
-	OldExists      bool                `json:"old_exists"`
-	NewExists      bool                `json:"new_exists"`
-	Kind           string              `json:"kind"`
-	LineAnchors    []HistoryLineAnchor `json:"line_anchors,omitempty"`
-	Anchor         string              `json:"anchor"`
-	CurrentHead    string              `json:"current_head"`
-	Commits        []HistoryCommit     `json:"commits"`
-	Changes        []HistoryChange     `json:"changes"`
-	Commit         *HistoryCommit      `json:"commit,omitempty"`
-	Base           string              `json:"base,omitempty"`
-	Path           string              `json:"path,omitempty"`
-	Patch          string              `json:"patch"`
-	More           bool                `json:"more"`
-	Limit          int                 `json:"limit"`
-	Note           string              `json:"note"`
+	LocalChanges     []LocalChange       `json:"local_changes,omitempty"`
+	SnapshotID       string              `json:"snapshot_id,omitempty"`
+	LocalSelection   *LocalSelection     `json:"local_selection,omitempty"`
+	Offset           int                 `json:"offset"`
+	Revisions        []HistoryRevision   `json:"revisions,omitempty"`
+	OldContent       string              `json:"old_content"`
+	NewContent       string              `json:"new_content"`
+	OldExists        bool                `json:"old_exists"`
+	NewExists        bool                `json:"new_exists"`
+	Kind             string              `json:"kind"`
+	LineAnchors      []HistoryLineAnchor `json:"line_anchors,omitempty"`
+	LocalLineAnchors []LocalLineAnchor   `json:"local_line_anchors,omitempty"`
+	Anchor           string              `json:"anchor"`
+	CurrentHead      string              `json:"current_head"`
+	Commits          []HistoryCommit     `json:"commits"`
+	Changes          []HistoryChange     `json:"changes"`
+	Commit           *HistoryCommit      `json:"commit,omitempty"`
+	Base             string              `json:"base,omitempty"`
+	Path             string              `json:"path,omitempty"`
+	Patch            string              `json:"patch"`
+	More             bool                `json:"more"`
+	Limit            int                 `json:"limit"`
+	Note             string              `json:"note"`
 }
 type HistorySelection struct {
 	Commit    string `json:"commit"`
@@ -99,11 +100,12 @@ type historyState struct {
 	data    HistoryData
 }
 type historySubmission struct {
-	LocalSelection *LocalSelection      `json:"local_selection,omitempty"`
-	Decision       string               `json:"decision"`
-	Selection      *HistorySelection    `json:"selection,omitempty"`
-	Feedback       string               `json:"feedback,omitempty"`
-	LineComments   []HistoryLineComment `json:"line_comments,omitempty"`
+	LocalSelection    *LocalSelection      `json:"local_selection,omitempty"`
+	Decision          string               `json:"decision"`
+	Selection         *HistorySelection    `json:"selection,omitempty"`
+	Feedback          string               `json:"feedback,omitempty"`
+	LineComments      []HistoryLineComment `json:"line_comments,omitempty"`
+	LocalLineComments []LocalLineComment   `json:"local_line_comments,omitempty"`
 }
 
 func historyGit(ctx context.Context, root string, args ...string) (string, error) {
@@ -497,6 +499,9 @@ func (s *visualSession) handleHistory(w http.ResponseWriter, r *http.Request) {
 func (s *visualSession) submitHistory(ctx context.Context, input historySubmission) error {
 	if s.history.local != nil {
 		return s.submitLocal(ctx, input)
+	}
+	if len(input.LocalLineComments) > 0 {
+		return fmt.Errorf("local comments do not belong to a history session")
 	}
 	if input.LocalSelection != nil {
 		return fmt.Errorf("local selection does not belong to a history session")

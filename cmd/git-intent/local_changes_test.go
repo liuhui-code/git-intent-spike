@@ -97,10 +97,10 @@ func TestLocalChangesComparisonsAndReadOnly(t *testing.T) {
 		if want, ok := expected[k]; ok && (d.OldContent != want[0] || d.NewContent != want[1]) {
 			t.Fatalf("%s got %q -> %q", k, d.OldContent, d.NewContent)
 		}
-		if c.Path == "binary.dat" && (!strings.Contains(d.Note, "二进制") || strings.Contains(string(body), "a\\u0000b")) {
+		if c.Path == "binary.dat" && (!strings.Contains(d.Note, "二进制") || strings.Contains(string(body), "a\\u0000b") || len(d.LocalLineAnchors) > 0) {
 			t.Fatal("binary data treated as source text")
 		}
-		if c.Path == "empty.txt" && (d.OldExists || !d.NewExists) {
+		if c.Path == "empty.txt" && (d.OldExists || !d.NewExists || len(d.LocalLineAnchors) > 0) {
 			t.Fatal("empty new file lost its existence")
 		}
 		if c.Path == "delete.txt" && (!d.OldExists || d.NewExists) {

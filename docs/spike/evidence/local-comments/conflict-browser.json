@@ -1,0 +1,17 @@
+{
+  "started_at": "2026-12-12T14:48:55.375449+00:00",
+  "finished_at": "2026-12-12T14:49:00.914922+00:00",
+  "argv": [
+    "node",
+    "demo/mcp-visual.mjs",
+    "--cli",
+    "/tmp/git-intent-local-comments",
+    "--evidence",
+    "docs/spike/evidence/local-comments/conflicts",
+    "--playwright-module",
+    "demo/node_modules/playwright/index.mjs"
+  ],
+  "exit_code": 0,
+  "platform": "macOS-26.6.2-x86_64-i386-64bit",
+  "synthetic_only": true
+}

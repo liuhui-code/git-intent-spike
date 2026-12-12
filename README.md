@@ -34,7 +34,7 @@ go build -o bin/git-intent ./cmd/git-intent
 
 对 AI 说“打开这个分支的提交图”，调用 `git_open_history`；说“看 src/validation.go 的历史”时传 `path`，加 `start_line` / `end_line` 可试验局部代码行历史，`page_size` 控制每页条数（默认 20，1–100）。只复用 Git 原生历史（包含尚未 push 的本地提交），不自建 IDE 式 Local History，也不提供 `git_show_local_history` 工具。每种调用直接打开对应面板；页面只保留本次内容的局部选择、行评论和关闭/返回操作；`git_ui_result` 把结果送回原会话。浏览不需要批准，支持脏工作区，不写文件/索引/refs。
 
-对 AI 说“看看本地还没提交的改动”，调用 `git_open_changes`，传入 `worktree`，也可通过 `path` 限定文件。复用历史页面的上方双栏比较、下方文件列表，分别展示已暂存、未暂存和未跟踪文件。选择通过 `local_selection` 返回真实比较身份；外部编辑、暂存或 HEAD 变化后需重新打开。只读查看，不创建 Local History。
+对 AI 说“看看本地还没提交的改动”，调用 `git_open_changes`，传入 `worktree`，也可通过 `path` 限定文件。复用历史页面的上方双栏比较、下方文件列表，分别展示已暂存、未暂存和未跟踪文件。支持逐行评论并跨文件/暂存区域保留草稿；评论通过 `local_line_comments` 回传，选择通过 `local_selection` 返回真实比较身份；外部编辑、暂存或 HEAD 变化后需重新打开。只读查看，不创建 Local History。
 
 双栏比较支持 IDE 式“聚焦差异 / 展开全部”、逐段展开或收起相同代码，以及上一处/下一处跳转（`Alt+↑ / Alt+↓`）。默认保留差异前后 3 行；折叠不改变原始行号或评论。
 

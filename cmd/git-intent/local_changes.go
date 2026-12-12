@@ -335,6 +335,9 @@ func (s *visualSession) localDetail(ctx context.Context, q HistoryQuery) (Histor
 			return d, err
 		}
 		d.Note = "只读比较；文件内容按本次查看核验。"
+		for _, row := range historyDiffLines(d.Patch) {
+			d.LocalLineAnchors = append(d.LocalLineAnchors, LocalLineAnchor{PatchLine: row.index, Comparison: *v, OldLine: row.old, NewLine: row.new, LineText: row.text})
+		}
 	} else {
 		d.OldContent = ""
 		d.NewContent = ""
@@ -348,10 +351,17 @@ func (s *visualSession) localDetail(ctx context.Context, q HistoryQuery) (Histor
 }
 func (s *visualSession) submitLocal(ctx context.Context, input historySubmission) error {
 	if len(input.Feedback) > 16000 || input.Selection != nil || len(input.LineComments) > 0 {
-		return fmt.Errorf("local viewing returns local_selection only, not historical selections or comments")
+		return fmt.Errorf("local viewing cannot return historical selections or comments")
 	}
-	if input.Decision != "close" && input.Decision != "cancel" && input.Decision != "select" {
-		return fmt.Errorf("choose close, cancel or select")
+	if input.Decision != "close" && input.Decision != "cancel" && input.Decision != "select" && input.Decision != "comment" {
+		return fmt.Errorf("choose close, cancel, select or comment")
+	}
+	if (input.Decision == "comment") != (len(input.LocalLineComments) > 0) {
+		return fmt.Errorf("only comment submissions may contain local line comments; comments required")
+	}
+	comments, err := s.validateLocalComments(ctx, input.LocalLineComments)
+	if err != nil {
+		return err
 	}
 	var selected *LocalSelection
 	if input.Decision == "select" {
@@ -365,7 +375,12 @@ func (s *visualSession) submitLocal(ctx context.Context, input historySubmission
 		}
 		selected = data.LocalSelection
 	} else if input.LocalSelection != nil {
-		return fmt.Errorf("closing does not return a selection")
+		return fmt.Errorf("only select returns a local_selection")
+	}
+	if selected != nil || len(comments) > 0 {
+		if err := s.checkLocal(ctx); err != nil {
+			return err
+		}
 	}
 	s.mu.Lock()
 	defer s.mu.Unlock()
@@ -378,10 +393,11 @@ func (s *visualSession) submitLocal(ctx context.Context, input historySubmission
 	}
 	s.result.UserAction = input.Decision
 	s.result.LocalSelection = selected
+	s.result.LocalLineComments = comments
 	s.result.Feedback = input.Feedback
-	s.result.ContentCurrent = selected != nil
-	if selected != nil {
-		s.result.AfterSnapshotID = selected.SnapshotID
+	s.result.ContentCurrent = selected != nil || len(comments) > 0
+	if s.result.ContentCurrent {
+		s.result.AfterSnapshotID = s.history.local.id
 	}
 	s.result.Message = "本地改动查看已返回原 AI；未修改文件、索引或 refs。"
 	s.completeLocked()

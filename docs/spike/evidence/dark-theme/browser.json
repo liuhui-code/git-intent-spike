@@ -1,0 +1,17 @@
+{
+  "started_at": "2026-12-12T16:02:39.116221+00:00",
+  "finished_at": "2026-12-12T16:03:16.761979+00:00",
+  "argv": [
+    "node",
+    "demo/history.mjs",
+    "--cli",
+    "bin/git-intent",
+    "--evidence",
+    "docs/spike/evidence/dark-theme/history",
+    "--playwright-module",
+    "demo/node_modules/playwright/index.mjs"
+  ],
+  "exit_code": 0,
+  "platform": "macOS-26.6.2-x86_64-i386-64bit",
+  "synthetic_only": true
+}

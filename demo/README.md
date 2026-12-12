@@ -23,3 +23,5 @@ history.mjs 另验证 `git_open_changes` 复用同一页面：已暂存/未暂�
 不调用模型，不读取业务仓库，不推送，不把合成操作当人工验收。运行记录中的 URL 凭据会被删去。fixture 留在系统临时目录，按日志位置检查后自行清理。
 
 证据：[SPIKE-003](../docs/spike/evidence/history-panel/README.md)；[旧双工具清理](../docs/spike/evidence/panel-cleanup/README.md)；[旧四工具版本](../docs/spike/evidence/mcp-visual/README.md)。
+
+本地评论回归另覆盖已暂存/未暂存同文件同一行、未跟踪文本、左右侧评论、切换时保存草稿、编辑后提交、明确丢弃和外部修改后拒绝旧评论；通过真实 stdio MCP 读取 `local_line_comments` 并核对内容身份与索引不变。

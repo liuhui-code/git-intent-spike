@@ -1,0 +1,12 @@
+{
+  "started_at": "2026-12-12T14:49:37.792888+00:00",
+  "finished_at": "2026-12-12T14:49:44.348824+00:00",
+  "argv": [
+    "/private/tmp/asd-v2-format-native-20261212/toolchain/go/bin/go",
+    "vet",
+    "./..."
+  ],
+  "exit_code": 0,
+  "platform": "macOS-26.6.2-x86_64-i386-64bit",
+  "environment": {}
+}

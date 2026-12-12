@@ -133,3 +133,15 @@ pass（macOS 合成 fixture/stdio/Chromium），结果见 [本地改动证据](e
 在真实 MCP/浏览器 fixture 中，对有三处非连续变更和长相同段的比较验证：默认折叠且保留前后 3 行；逐段展开/收起同步两栏，全部展开/重新聚焦可逆；按钮和 Alt+↑/↓ 更新计数、高亮、滚动位置和真实变更行焦点，首末项禁用且不循环。评论输入框不触发导航；折叠/导航保留草稿、评论、后续行对齐和真实回传行号/文本。切换文件/提交重置当前差异。无文本差异禁用导航；纯删除聚焦旧侧、纯新增聚焦新侧。历史、代码范围和未提交页面共用实现，窄屏无整页水平溢出；文件/索引/refs 保持不变。
 
 pass（macOS 合成 fixture/stdio/Chromium），结果见 [差异导航证据](evidence/diff-navigation/README.md)；macOS 合成交互、Windows 交叉构建与原生 Windows 分开记录。
+
+## AC-26 / FL-022：本地未提交改动逐行评论
+
+已暂存、未暂存、未跟踪文本可添加左右侧行评论，跨文件/区域保留草稿并编辑；同文件同一行不同区域不混淆。提交经服务端核对完整本地比较身份及实际行文本后，通过同一 MCP task/session 的 local_line_comments 回传；不冒充历史提交或批准，不写文件/索引/refs/结果元数据。伪造身份/文本、重复、超限和错误动作拒绝；关闭明确丢弃。工作文件/索引/HEAD 外部变化在提交与结果读取时拒绝为 stale，无法核验为 unknown。
+
+运行证据见 [本地评论](evidence/local-comments/README.md)；macOS 合成 fixture/stdio/Chromium、Windows 交叉构建和 Windows 原生分别记录。
+
+## AC-27 / FL-023：暗色 Git 面板
+
+历史、代码范围、本地改动/行评论与冲突页默认暗色；内容区、表单、提示、加载/结束状态无遗留白底；新增/删除、选中/禁用与键盘焦点保持可辨认。桌面与窄屏布局、既有评论回传和冲突保存保持可用。
+
+pass（macOS 合成 fixture/stdio/Chromium）；[运行记录、对比度计算与截图](evidence/dark-theme/README.md)。Windows 只有交叉构建，未取得原生或人工可访问性验收。

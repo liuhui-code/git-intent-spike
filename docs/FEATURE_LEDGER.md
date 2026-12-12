@@ -121,3 +121,15 @@ ADR-0008 收缩 UI-001 工作台形态。FL-016 / AC-20 是当时版本的历史
 | ID | 功能与边界 | 状态 | 验收 | 证据 |
 | --- | --- | --- | --- | --- |
 | FL-021 | 历史/未提交比较共用 IDE 式差异聚焦；相同代码前后 3 行与逐段/全部展开收起；上一处/下一处、计数与 Alt+↑/↓ 同步两栏焦点；评论/草稿、行号及回传身份保持 | verified（macOS fixture/stdio/Chromium）；Windows 仅交叉构建 | AC-25 | [UI-004](design/UI-004.md)、[运行证据](spike/evidence/diff-navigation/README.md) |
+
+## 本地逐行评论（2026-12-12）
+
+| ID | 功能与边界 | 状态 | 验收 | 证据 |
+| --- | --- | --- | --- | --- |
+| FL-022 | 已暂存/未暂存/未跟踪文本逐行评论；草稿跨文件/区域保留；独立 local_line_comments 绑定真实比较身份与侧/行/文本；提交失败可编辑重试；提交及结果读取复核 stale/unknown；关闭明确丢弃，只读 | verified（macOS fixture/stdio/Chromium）；Windows 仅交叉构建 | AC-26 | [ADR-0011 补充](adr/0011-uncommitted-changes.md)、[本地评论证据](spike/evidence/local-comments/README.md)；无真实 AI 客户端人工或 Windows 原生验收 |
+
+## 暗色面板（2026-12-13）
+
+| ID | 功能与边界 | 状态 | 验收 | 证据 |
+| --- | --- | --- | --- | --- |
+| FL-023 | 历史/本地改动/评论与冲突面板统一石墨灰暗色；差异、选择、焦点、禁用、提示与原生输入框同步配色；保留现有布局与操作 | verified（macOS fixture/stdio/Chromium）；Windows 仅交叉构建 | AC-27 | [UI-005](design/UI-005.md)、[暗色证据](spike/evidence/dark-theme/README.md)；无 Windows 原生或人工可访问性验收 |

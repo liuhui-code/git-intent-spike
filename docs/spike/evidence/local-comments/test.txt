@@ -1,0 +1,2 @@
+go: downloading github.com/segmentio/encoding v0.5.4
+ok  	github.com/liuhui-code/git-intent-spike/cmd/git-intent	118.663s

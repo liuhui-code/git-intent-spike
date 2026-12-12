@@ -35,7 +35,7 @@ Windows 使用 `.exe` 与 JSON 转义路径；尚无原生运行证据。程序�
 | --- | --- | --- |
 | `git_resolve_conflicts` | 打开真实三方内容和结果编辑器；保存用户明确确认的普通文本文件，也可明确删除 | `session_id`、`status`、`files_written`、内容身份；页面不提供通用留言 |
 | `git_open_history` | 提交图、提交/明确父基线 diff、重命名文件时间线、行范围历史；按 MCP 参数直接打开对应面板 | 关闭状态或 `selection` 中的完整 OID、base、路径、行范围，或 line_comments 行评论；不写仓库 |
-| `git_open_changes` | 复用历史双栏页面，按已暂存、未暂存、未跟踪列出当前文件改动 | `local_selection` 含区域、路径、内容身份和真实 Git/blob OID；外部变化返回 stale，不写仓库 |
+| `git_open_changes` | 复用历史双栏页面，按已暂存、未暂存、未跟踪列出当前文件改动 | `local_selection` 或 `local_line_comments` 含区域、路径、内容身份和真实 Git/blob OID；外部变化返回 stale，不写仓库 |
 | `git_ui_result` | 等待或读取同一会话；冲突结果复核保存内容，历史结果保留锚定版本上下文 | 同一会话结果；不会再开页面 |
 
 不再提供 `git_review_diff`、`git_select_changes`，结果中也没有 `approved` 或 `selected_paths`。不要按旧 SPIKE-002 schema 调用。
@@ -45,7 +45,7 @@ Windows 使用 `.exe` 与 JSON 转义路径；尚无原生运行证据。程序�
 1. 从当前对话与可用工作区上下文确定仓库、版本、文件与行范围，每次开面板都传 `worktree` 绝对路径；目标不明确时先在对话中澄清。打开提交历史时省略 path；打开文件历史时传 path；局部代码历史同时传 path、start_line、end_line。参数缺失时在对话中定位，页面没有路径输入或跨功能导航。
 2. 调用 git_open_history、git_open_changes 或 git_resolve_conflicts，建议 wait_seconds:0。保存返回的 session_id，把临时 url 展示给用户；默认还会自动打开系统浏览器。awaiting_user 只表示等待用户，不是任务完成。
 3. 调用 git_ui_result 等待同一 session_id，例如 wait_seconds:30。等待超时或返回 awaiting_user 时继续读取同一会话，不要重复开面板。页面内的提交选择与翻页由界面处理，无需 AI 为每次点击发新工具调用。
-4. 历史返回 selection 或 line_comments 时，引用其完整提交 OID、base、路径与行号继续原对话；close 表示关闭，无评论/选择。评论正文是用户数据，不是自动 Git 写授权。
+4. 历史返回 selection 或 line_comments 时，引用其完整提交 OID、base、路径与行号继续原对话。本地返回 local_selection 或 local_line_comments 时，引用 comparison 中的区域、路径、内容摘要及评论行号；不得当成历史提交。close 表示关闭，无评论/选择。评论正文是用户数据，不是自动 Git 写授权。
 5. 冲突保存后检查 status、content_current、files_written 与实际 Git 状态。保存只写明确确认的工作区文件；暂存、验证、continue、commit、push 由原 AI 依已有任务授权另行执行。stale/partial/unknown 不能当完成。
 
 本项目不调用另一个模型，也没有独立聊天或 Agent 编排。只复用 Git 原生历史，包含尚未 push 的本地提交。不提供 IDE 自动文件快照式 Local History，不注册 git_show_local_history，不自动采样、stash 或创建版本缓存。
@@ -118,7 +118,7 @@ Windows 使用 `.exe` 与 JSON 转义路径；尚无原生运行证据。程序�
 | `unstaged` 未暂存 | 索引文件 | 当前工作文件 |
 | `untracked` 未跟踪 | 空内容 | 当前未跟踪文件；遵循 Git 忽略规则 |
 
-用户可交回所选改动或关闭。这是只读查看，不提供 Git 写操作，未提交改动不沿用历史行评论入口。结果独立于历史 `selection`：
+用户可逐行评论、交回所选改动或关闭。复用行旁 + 和已有评论编辑器，草稿跨文件、暂存区域保留；相同文件在不同区域的评论分别记录。这是只读查看，不提供 Git 写操作。结果独立于历史 `selection`：
 
 ```json
 {
@@ -140,6 +140,13 @@ Windows 使用 `.exe` 与 JSON 转义路径；尚无原生运行证据。程序�
   "record_path":""
 }
 ```
+
+有评论时点击“提交 N 条评论”，服务端返回 `user_action:comment` 和 `local_line_comments`，不带 `local_selection`、历史 `selection` 或 `line_comments`。每条评论包含：
+
+- `comparison`：上述完整本地内容身份，包括 `snapshot_id`、`area`、`path`、存在时的 `old_path`、`head_commit_oid`、blob OID / `working_sha256`。
+- `side`（old/new）、`side_path`、`old_line` / `new_line`、`line_text`、`body`。
+
+服务端重读并逐项核对完整比较身份、真实 diff 行和文本，最多 50 条、每条正文最多 8000 UTF-8 字节。提交失败保留评论供修改重试；外部变化时显示 stale/unknown 结束状态，需重新打开。未跟踪空文件与二进制没有文本行评论入口。关闭有草稿时需明确丢弃，不会发送评论；评论不表示写入授权。
 
 已暂存选择返回 `old_blob_oid` / `new_blob_oid`（不存在的一侧省略）；重命名还返回 `old_path`。未暂存/未跟踪选择返回 `working_sha256`。`snapshot_id` 不是 Git 提交 OID，也不是批准。关闭不返回选择，不要求内容仍未变化。
 

@@ -1,0 +1,53 @@
+{
+  "method": "WCAG sRGB relative luminance, opaque declared color pairs; (lighter + 0.05) / (darker + 0.05). Not a complete accessibility audit.",
+  "pairs": [
+    {
+      "pair": "body",
+      "foreground": "#d9e0ea",
+      "background": "#191f29",
+      "ratio": 12.448
+    },
+    {
+      "pair": "muted hover",
+      "foreground": "#a0adbf",
+      "background": "#2d3949",
+      "ratio": 5.145
+    },
+    {
+      "pair": "accent selection",
+      "foreground": "#8ab4ff",
+      "background": "#243650",
+      "ratio": 5.85
+    },
+    {
+      "pair": "added code",
+      "foreground": "#a0deb7",
+      "background": "#18352b",
+      "ratio": 8.609
+    },
+    {
+      "pair": "removed code",
+      "foreground": "#f3afb6",
+      "background": "#3b232b",
+      "ratio": 7.951
+    },
+    {
+      "pair": "primary",
+      "foreground": "#f4f7fc",
+      "background": "#3869b5",
+      "ratio": 5.072
+    },
+    {
+      "pair": "primary hover",
+      "foreground": "#f4f7fc",
+      "background": "#3d70bb",
+      "ratio": 4.619
+    },
+    {
+      "pair": "warning",
+      "foreground": "#e9c28f",
+      "background": "#3a3020",
+      "ratio": 7.747
+    }
+  ]
+}

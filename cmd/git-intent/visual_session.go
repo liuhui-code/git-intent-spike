@@ -50,6 +50,7 @@ type VisualResult struct {
 	ContentCurrent    bool                 `json:"content_current"`
 	Selection         *HistorySelection    `json:"selection,omitempty"`
 	LineComments      []HistoryLineComment `json:"line_comments,omitempty"`
+	LocalLineComments []LocalLineComment   `json:"local_line_comments,omitempty"`
 	FilesWritten      []string             `json:"files_written"`
 	Comments          []VisualComment      `json:"comments"`
 	Feedback          string               `json:"feedback"`
@@ -563,7 +564,7 @@ func (m *visualManager) result(ctx context.Context, sid string, wait int) (Visua
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	result := s.result
-	if result.Status == "completed" && s.history != nil && s.history.local != nil && result.LocalSelection != nil {
+	if result.Status == "completed" && s.history != nil && s.history.local != nil && (result.LocalSelection != nil || len(result.LocalLineComments) > 0) {
 		current, err := captureLocal(ctx, s.snapshot.Worktree, s.history.local.path)
 		if err != nil || current.id != s.history.local.id {
 			result.Status = "stale"

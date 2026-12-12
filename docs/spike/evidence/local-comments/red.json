@@ -1,0 +1,21 @@
+{
+  "recorded_at": "2026-12-12T14:36:53.635Z",
+  "base_head": "23bf6b9e4aabf6a35ae2d0612ee8c1da06636c16",
+  "platform": "darwin/x64",
+  "argv": [
+    "node",
+    "demo/history.mjs",
+    "--cli",
+    "bin/git-intent",
+    "--evidence",
+    "/tmp/git-intent-local-comments-red",
+    "--playwright-module",
+    "demo/node_modules/playwright/index.mjs"
+  ],
+  "exit_code": 1,
+  "binary_sha256": "441e8d3f69814fc124e42b371cac92410a27e9c61e44a27ce83942cb89536dfd",
+  "failure": "AssertionError: local text comparisons must support line comments",
+  "actual": false,
+  "expected": true,
+  "model_invoked": false
+}

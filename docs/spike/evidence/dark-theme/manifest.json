@@ -1,0 +1,88 @@
+{
+  "recorded_at": "2026-12-12T16:04:14.620230+00:00",
+  "base_head": "23bf6b9e4aabf6a35ae2d0612ee8c1da06636c16",
+  "source_state": "Uncommitted; prior local-comments implementation is present. This task changes only CSS in the two HTML pages plus design/evidence documents. Source hashes identify the implementation.",
+  "platform": "macOS-26.6.2-x86_64-i386-64bit",
+  "go": "go version go1.27.4 darwin/amd64",
+  "git": "git version 2.43.0",
+  "node": "v26.3.0",
+  "playwright": "1.61.0",
+  "mcp_go_sdk": "github.com/modelcontextprotocol/go-sdk v1.9.0 (unchanged)",
+  "source_sha256": {
+    "cmd/git-intent/git.go": "b673943014814c8311e41e445a3a47f70d2fec3b11c282d40023e016919bdfcd",
+    "cmd/git-intent/history.go": "7353647a38be85704a58ae5dbb955bdd7fa18cca4bec819014e790969f0d3acf",
+    "cmd/git-intent/history.html": "6c2f9ffa428c5d7cbb3822717be5045e13f883195610f72153819f61ce968f3d",
+    "cmd/git-intent/history_comments.go": "207c7c0f3c333b1e7d6be5b716aae9034a948de23e9efe4a4d9e3ba52e945db7",
+    "cmd/git-intent/history_comments_test.go": "52b55144b34f68acd45d7188034f0474dbcfabc1c3478e4c4663eeb23df665d5",
+    "cmd/git-intent/history_graph.js": "d66b185f64c3045d7a9fb96adf3a3483caad1f0cb1b6998846642ff7a00d6de3",
+    "cmd/git-intent/history_page.go": "3ad263191bf175e62df0d819f8a4b7a6b6cbf05a006c3e0795c9ebfb2f33894c",
+    "cmd/git-intent/history_page_test.go": "11f6b6be185c1402634aab1bdc3db06dec344c0a7cf59ff39b5f0b1c68930319",
+    "cmd/git-intent/history_test.go": "54790b810d30f244bb7925107f926325e32652c590d2f2f4d60b97b90ddf0f0e",
+    "cmd/git-intent/local_changes.go": "72074b7630f2b009f4213766190e3e2901a48166b694d06b2331b724c1b2816b",
+    "cmd/git-intent/local_changes_test.go": "8b7401438b0ba78549fa9c351acbd9c087536856fce73f158d01943c6bf1b3be",
+    "cmd/git-intent/local_comments.go": "8e4577b4bd45de9de9be6c8a74f6d831be617ae6f1b45ab14a2f91bce41ba887",
+    "cmd/git-intent/local_comments_test.go": "0bb9e3b5d999fc1a4c8eb01681e10b3150513ff7ce49cc3206fdd462150992d3",
+    "cmd/git-intent/main.go": "3b09ada94708dd284446a9497bbcdfe27e90330efb747edea6f3a29664b02491",
+    "cmd/git-intent/mcp.go": "be43887aae9aaadeeee48a2a0f56946d72e88c8f1552c27e2cdaa2a9b2589fb6",
+    "cmd/git-intent/mcp_test.go": "5a6712310f7f49c0f0f32848a05030a794dc60fe34df89ba8a6757152f559b4d",
+    "cmd/git-intent/repository_scope_test.go": "24b6478023d20aba82491f4c73aa87661dfd81a22fcab69b88d60a78c5af6d7a",
+    "cmd/git-intent/visual.html": "af4169aa28b109813c68471c861b8288238d757f22b7fc6b052521d6be8dee90",
+    "cmd/git-intent/visual_git.go": "715ad0b4e950ee5242b4442e78b80c2f44520048ef32697831f39a2a8bdf2a0e",
+    "cmd/git-intent/visual_session.go": "0f5f866148803631b2c2a3f80e8067824013b4d0e89ebcad3f44c2651b8f78cc",
+    "cmd/git-intent/visual_test.go": "2c0a0fb42deb68d9191c53424efd7cd3418a567ebcec3929751ace72315cc515",
+    "demo/history.mjs": "76efc0384501817731bb10fca4b447e2ede57aed6b3d0eec413c9dfbd8391d93",
+    "demo/mcp-visual.mjs": "83ac28b915665252c418f256f9768b5e94dd55614ae0cc1ddd9e8815571ee597",
+    "demo/package-lock.json": "185cbd5403b4b054767aa1146552ac34cfa117d8e95c3c5c21ddf3f20036396d",
+    "go.mod": "687883bc9f667a29d90a8b5d9f74a6240399435515277f564f3d8efff1f3d278",
+    "go.sum": "1e6f6d18745bd5b6b0bc9316989a607688eb60e52be72ead8449e361f6c084f5"
+  },
+  "binary_sha256": {
+    "bin/git-intent": "01f5f273bd413dc5ef97bc374137e0939ce2367ae46224bcd00072fab23618f7",
+    "bin/git-intent-windows-amd64.exe": "1c14a21cd4d104c65fae581d0bd4584038075a2051cee0a97acae23ffd0ef693"
+  },
+  "verified_unchanged_from_local_comments": [
+    "cmd/git-intent/git.go",
+    "cmd/git-intent/history.go",
+    "cmd/git-intent/history_comments.go",
+    "cmd/git-intent/history_comments_test.go",
+    "cmd/git-intent/history_graph.js",
+    "cmd/git-intent/history_page.go",
+    "cmd/git-intent/history_page_test.go",
+    "cmd/git-intent/history_test.go",
+    "cmd/git-intent/local_changes.go",
+    "cmd/git-intent/local_changes_test.go",
+    "cmd/git-intent/local_comments.go",
+    "cmd/git-intent/local_comments_test.go",
+    "cmd/git-intent/main.go",
+    "cmd/git-intent/mcp.go",
+    "cmd/git-intent/mcp_test.go",
+    "cmd/git-intent/repository_scope_test.go",
+    "cmd/git-intent/visual_git.go",
+    "cmd/git-intent/visual_session.go",
+    "cmd/git-intent/visual_test.go",
+    "demo/history.mjs",
+    "demo/mcp-visual.mjs",
+    "demo/package-lock.json",
+    "go.mod",
+    "go.sum"
+  ],
+  "checks": {
+    "macos_build": 0,
+    "windows_cross_build": 0,
+    "history_local_comment_browser": {
+      "exit_code": 0,
+      "checks": 11
+    },
+    "conflict_browser": {
+      "exit_code": 0,
+      "checks": 1
+    },
+    "screenshots": "History desktop, local comments desktop/mobile and conflicts desktop/mobile inspected"
+  },
+  "delegation": "DeepSeek read-only CSS audit completed. No worker modifications. Codex implemented and verified.",
+  "limits": [
+    "Synthetic macOS fixture/stdio/Chromium validation; no real client manual or accessibility audit",
+    "Windows cross-build only, no native Windows execution",
+    "Existing interaction regressions reused; no new tests or repeated Go logic tests for CSS-only changes"
+  ]
+}
