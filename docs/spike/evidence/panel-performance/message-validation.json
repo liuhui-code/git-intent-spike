@@ -1,0 +1,248 @@
+{
+  "time": "2026-12-16T08:53:15.842Z",
+  "base": "cfb58c04c3262bbafc07e19ca0660d0893b04379",
+  "binary_sha256": "9ce6e895df8f55d77efa4d857c17772e40120a3e9463610e7c3b0cdeaf7e20bb",
+  "environment": {
+    "os": "darwin",
+    "release": "25.6.0",
+    "arch": "x64",
+    "cpu": "Intel(R) Core(TM) i7-9750H CPU @ 2.60GHz",
+    "node": "v26.3.0",
+    "playwright": "1.61.0",
+    "git": "git version 2.43.0",
+    "chromium": "149.0.7827.55"
+  },
+  "fixture": {
+    "root": "/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-performance-7xJKrL",
+    "lines": 18000,
+    "view": "history",
+    "head": "57312a36617fc979d3b0daf668bcc2f7519f13c3"
+  },
+  "commands": [
+    {
+      "argv": [
+        "init",
+        "--initial-branch=main"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "config",
+        "user.name",
+        "Performance Fixture"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "config",
+        "user.email",
+        "fixture@example.invalid"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "add",
+        "--",
+        "."
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "commit",
+        "-m",
+        "base"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "commit",
+        "-am",
+        "three sparse changes"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "ls-files",
+        "--stage",
+        "-z"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "show-ref"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "diff",
+        "--binary",
+        "HEAD",
+        "--"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "ls-files",
+        "--stage",
+        "-z"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "show-ref"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "diff",
+        "--binary",
+        "HEAD",
+        "--"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "runs": [
+    {
+      "sample": 0,
+      "mcp_open_ms": 98.5504249999999,
+      "navigation_to_interactive_ms": 432.989787,
+      "requests": [
+        {
+          "route": "",
+          "timing": {
+            "startTime": 1797411197641.7542,
+            "domainLookupStart": 0.425,
+            "domainLookupEnd": 0.657,
+            "connectStart": 0.657,
+            "secureConnectionStart": -1,
+            "connectEnd": 0.87,
+            "requestStart": 1.054,
+            "responseStart": 1.641,
+            "responseEnd": 3.219
+          }
+        },
+        {
+          "route": "api",
+          "timing": {
+            "startTime": 1797411197655.683,
+            "domainLookupStart": -1,
+            "domainLookupEnd": -1,
+            "connectStart": -1,
+            "secureConnectionStart": -1,
+            "connectEnd": -1,
+            "requestStart": 0.185,
+            "responseStart": 0.759,
+            "responseEnd": 1.76
+          }
+        },
+        {
+          "route": "browse",
+          "timing": {
+            "startTime": 1797411197676.475,
+            "domainLookupStart": -1,
+            "domainLookupEnd": -1,
+            "connectStart": -1,
+            "secureConnectionStart": -1,
+            "connectEnd": -1,
+            "requestStart": 0.145,
+            "responseStart": 208.177,
+            "responseEnd": 209.887
+          }
+        }
+      ],
+      "diagnostics": {
+        "longTasks": [
+          {
+            "start": 360.80000001192093,
+            "duration": 65
+          }
+        ],
+        "functions": [
+          {
+            "name": "patchPairs",
+            "ms": 8.900000035762787
+          },
+          {
+            "name": "renderDiff",
+            "ms": 13.699999988079071
+          },
+          {
+            "name": "contextVisibility",
+            "ms": 5.100000023841858
+          },
+          {
+            "name": "alignThreads",
+            "ms": 0.09999996423721313
+          },
+          {
+            "name": "renderAllThreads",
+            "ms": 5.5
+          }
+        ],
+        "beats": 4,
+        "maxBeatGap": 114
+      },
+      "metrics": {
+        "Documents": 3,
+        "JSEventListeners": 111,
+        "Nodes": 533,
+        "LayoutDuration": 0.029511,
+        "ScriptDuration": 0.004327,
+        "TaskDuration": 0.187632,
+        "JSHeapUsedSize": 7757568,
+        "JSHeapTotalSize": 10739712
+      },
+      "retained_after_gc": {
+        "Documents": 1,
+        "JSEventListeners": 107,
+        "Nodes": 512,
+        "LayoutDuration": 0.029511,
+        "ScriptDuration": 0.004327,
+        "TaskDuration": 0.195934,
+        "JSHeapUsedSize": 4844728,
+        "JSHeapTotalSize": 5758976
+      }
+    }
+  ],
+  "soak": [],
+  "errors": [
+    {
+      "route": "status",
+      "failure": {
+        "errorText": "net::ERR_INTERNET_DISCONNECTED"
+      }
+    },
+    {
+      "route": "status",
+      "failure": {
+        "errorText": "net::ERR_ABORTED"
+      }
+    }
+  ],
+  "regressions": [
+    "large expansion yields to file navigation and cancels obsolete rows",
+    "connection loss is reported without freezing main thread or losing draft; reconnect restores actions",
+    "stalled status response times out after five seconds and recovers",
+    "expired status disables server actions and preserves unsent text without submitting it"
+  ],
+  "read_only": true
+}

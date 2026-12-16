@@ -1,0 +1,1 @@
+go: writing stat cache: open /Users/liuhui/go/pkg/mod/cache/download/github.com/liuhui-code/git-intent-spike/@v/v0.0.0-20261212161159-cfb58c04c326.info199193790.tmp: operation not permitted

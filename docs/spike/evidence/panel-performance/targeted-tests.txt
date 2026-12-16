@@ -1,0 +1,10 @@
+=== RUN   TestHistoryHTTPAuthCloseAndExpiry
+--- PASS: TestHistoryHTTPAuthCloseAndExpiry (0.85s)
+=== RUN   TestPanelActivityRenewsIdleLeaseButStatusDoesNot
+--- PASS: TestPanelActivityRenewsIdleLeaseButStatusDoesNot (0.28s)
+=== RUN   TestFirstDetailReturnsOneFileAndFullChangeList
+--- PASS: TestFirstDetailReturnsOneFileAndFullChangeList (0.61s)
+=== RUN   TestVisualScopeAndListenerLifecycle
+--- PASS: TestVisualScopeAndListenerLifecycle (2.95s)
+PASS
+ok  	github.com/liuhui-code/git-intent-spike/cmd/git-intent	5.914s

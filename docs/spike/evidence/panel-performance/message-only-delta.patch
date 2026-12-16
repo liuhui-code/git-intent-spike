@@ -1,0 +1,22 @@
+--- cmd/git-intent/history.html (long-run)
++++ cmd/git-intent/history.html (final)
+@@ -28,7 +28,7 @@
+ function browseSignal(){browseController?.abort();browseController=new AbortController();return browseController.signal}
+ async function api(route,body,signal){const r=await fetch(endpoint+route,{signal:signal?AbortSignal.any([signal,AbortSignal.timeout(35000)]):AbortSignal.timeout(35000),method:body===undefined?'GET':'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:body===undefined?undefined:JSON.stringify(body)});if(!r.ok){const e=Error(await r.text());e.status=r.status;throw e}return r.json()}
+ function span(cls,text){const n=document.createElement('span');n.className=cls;n.textContent=text;return n}
+-window.addEventListener('panel-connection',event=>{disconnected=event.detail.unavailable;const box=el('error');if(disconnected){box.dataset.connection='true';fail(event.detail.text+' 草稿仍保留在此页，尚未提交。')}else if(box.dataset.connection){delete box.dataset.connection;box.hidden=true}el('close').disabled=disconnected;el('parent').disabled=disconnected;busy(loading)});
++window.addEventListener('panel-connection',event=>{disconnected=event.detail.unavailable;const box=el('error');if(disconnected){box.dataset.connection='true';fail(event.detail.text+' 本页草稿仍保留；请让原 AI 核查会话结果。')}else if(box.dataset.connection){delete box.dataset.connection;box.hidden=true}el('close').disabled=disconnected;el('parent').disabled=disconnected;busy(loading)});
+ function fail(error){el('error').hidden=false;el('error').textContent=error.message||String(error)}
+ function identity(c){return c.oid}
+ function commentPath(a){return a.comparison?.path||a.path}
+--- cmd/git-intent/visual.html (long-run)
++++ cmd/git-intent/visual.html (final)
+@@ -26,7 +26,7 @@
+ let payload,active=0,busy=false,disconnected=false;
+ const drafts=new Map();
+ async function api(path,body){const response=await fetch(endpoint+path,{signal:AbortSignal.timeout(35000),method:body===undefined?'GET':'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:body===undefined?undefined:JSON.stringify(body)});if(!response.ok)throw Error(await response.text());return response.json()}
+-window.addEventListener('panel-connection',event=>{disconnected=event.detail.unavailable;const box=el('error');if(disconnected){box.dataset.connection='true';fail(event.detail.text+' 合并草稿仍保留在此页，尚未保存。')}else if(box.dataset.connection){delete box.dataset.connection;box.hidden=true}count()});
++window.addEventListener('panel-connection',event=>{disconnected=event.detail.unavailable;const box=el('error');if(disconnected){box.dataset.connection='true';fail(event.detail.text+' 合并草稿仍保留在此页；请让原 AI 核查保存结果，勿重复保存。')}else if(box.dataset.connection){delete box.dataset.connection;box.hidden=true}count()});
+ function fail(error){el('error').hidden=false;el('error').textContent=String(error.message||error)}
+ function terminal(result){panelLifecycle.stop();el('app').hidden=true;el('loading').hidden=true;el('finished').hidden=false;el('finished-title').textContent=result.status==='completed'?'你的结果已交回 AI':result.status==='cancelled'?'本次交互已取消':result.status==='stale'?'内容已变化，需要重新打开':'这次交互已结束';el('finished-message').textContent=result.status==='completed'?'已保存你确认的工作区文件。接下来由 AI 检查、暂存并继续原来的 Git 操作。':result.status==='cancelled'?'没有修改工作区、暂存区或 Git 引用，可以关闭此窗口。':result.message;el('finished-meta').textContent='会话 '+result.session_id+' · 快照 '+result.snapshot_id.slice(0,12)}
+ function count(){if(!payload)return;el('count').textContent='已确认 '+[...drafts.values()].filter(d=>d.confirmed).length+' / '+payload.snapshot.files.length;el('submit').disabled=disconnected||busy||![...drafts.values()].some(d=>d.confirmed);el('cancel').disabled=disconnected||busy}

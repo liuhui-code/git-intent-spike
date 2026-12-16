@@ -19,6 +19,9 @@ import (
 //go:embed visual.html
 var visualHTML string
 
+//go:embed panel_lifecycle.js
+var panelLifecycleJS string
+
 type VisualComment struct {
 	Path string `json:"path"`
 	Body string `json:"body"`
@@ -85,6 +88,7 @@ type visualSession struct {
 	token, origin, prefix string
 	server                *http.Server
 	timer                 *time.Timer
+	expires               time.Time
 	done                  chan struct{}
 	mu                    sync.Mutex
 	result                VisualResult
@@ -215,7 +219,9 @@ func (m *visualManager) startSession(ctx context.Context, common string, snapsho
 	m.sessions[sid] = s
 	m.mu.Unlock()
 	s.mu.Lock()
-	s.timer = time.AfterFunc(m.ttl, func() { s.end("expired", "Human interaction timed out; no automatic Git action was performed") })
+	s.expires = time.Now().Add(m.ttl)
+	s.result.ExpiresAt = s.expires.UTC().Format(time.RFC3339Nano)
+	s.timer = time.AfterFunc(m.ttl, s.expire)
 	s.mu.Unlock()
 	go func() { _ = s.server.Serve(listener) }()
 	if !m.noOpen {
@@ -226,6 +232,27 @@ func (m *visualManager) startSession(ctx context.Context, common string, snapsho
 		}
 	}
 	return s, nil
+}
+
+// The lease is idle time, not a fixed lifetime. Only explicit browser activity
+// renews it; status polling and MCP result reads must not keep abandoned views alive.
+func (s *visualSession) expire() {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	if s.result.Status != "awaiting_user" {
+		return
+	}
+	if remaining := time.Until(s.expires); remaining > 0 {
+		s.timer.Reset(remaining)
+		return
+	}
+	s.expireLocked()
+}
+func (s *visualSession) expireLocked() {
+	s.result.Status = "expired"
+	s.result.UserAction = "cancelled"
+	s.result.Message = "面板空闲超时，请让原 AI 重新打开；没有自动保存、提交评论或执行 Git 操作。"
+	s.completeLocked()
 }
 func openVisualBrowser(url string) error {
 	var args []string
@@ -260,6 +287,7 @@ func (s *visualSession) handle(w http.ResponseWriter, r *http.Request) {
 		if s.history != nil {
 			page = strings.Replace(historyHTML, "/* GRAPH_LAYOUT */", historyGraphJS, 1)
 		}
+		page = strings.Replace(page, "/* PANEL_LIFECYCLE */", panelLifecycleJS, 1)
 		io.WriteString(w, page)
 		return
 	}
@@ -272,6 +300,21 @@ func (s *visualSession) handle(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	w.Header().Set("Content-Type", "application/json")
+	if r.URL.Path == s.prefix+"status" && r.Method == http.MethodGet || r.URL.Path == s.prefix+"activity" && r.Method == http.MethodPost {
+		s.mu.Lock()
+		defer s.mu.Unlock()
+		if s.result.Status == "awaiting_user" {
+			if !time.Now().Before(s.expires) {
+				s.expireLocked()
+			} else if r.Method == http.MethodPost {
+				s.expires = time.Now().Add(s.manager.ttl)
+				s.result.ExpiresAt = s.expires.UTC().Format(time.RFC3339Nano)
+				s.timer.Reset(s.manager.ttl)
+			}
+		}
+		json.NewEncoder(w).Encode(s.result)
+		return
+	}
 	if s.history != nil {
 		s.handleHistory(w, r)
 		return

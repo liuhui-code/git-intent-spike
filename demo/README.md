@@ -25,3 +25,13 @@ history.mjs 另验证 `git_open_changes` 复用同一页面：已暂存/未暂�
 证据：[SPIKE-003](../docs/spike/evidence/history-panel/README.md)；[旧双工具清理](../docs/spike/evidence/panel-cleanup/README.md)；[旧四工具版本](../docs/spike/evidence/mcp-visual/README.md)。
 
 本地评论回归另覆盖已暂存/未暂存同文件同一行、未跟踪文本、左右侧评论、切换时保存草稿、编辑后提交、明确丢弃和外部修改后拒绝旧评论；通过真实 stdio MCP 读取 `local_line_comments` 并核对内容身份与索引不变。
+
+`panel-performance.mjs` 使用一次真实“下一处差异”点击定义导航到可交互，另计 MCP 打开耗时，采集 HTTP timing、主线程心跳/长任务、Chromium DOM/JS 堆和后端 Go 进程读数。`--seconds 960` 持续导航超过原固定 15 分钟期限；`--regressions yes` 注入断网、响应延迟和过期状态，核对草稿与重连。诊断缓冲有界，每 12 轮在计时后强制 GC 观察保留资源；不把 GC 前的节点数增长直接当作泄漏。长跑当前用于历史模式；`--view changes` 可单独测量本地改动首屏，文件仍受 1 MiB 上限。
+
+```sh
+node demo/panel-performance.mjs --cli bin/git-intent --evidence output/playwright/performance --seconds 960 --regressions yes
+node demo/panel-performance.mjs --cli bin/git-intent --evidence output/playwright/large-history --lines 100000
+node demo/panel-performance.mjs --cli bin/git-intent --evidence output/playwright/local-performance --view changes
+```
+
+默认 18,000 行、3 处稀疏变化、3 次导航；通过 `demo/node_modules` 中锁定的 Playwright 运行。Windows 没有 `ps` 时后端读数为空，应另用系统工具采集；跨平台构建不能替代当地性能测量。冲突演示另覆盖断连时合并草稿保留及显式恢复保存。[AC-28 证据](../docs/spike/evidence/panel-performance/README.md)。

@@ -1,0 +1,48 @@
+{
+  "verified_at": "2026-12-16T09:00:50.971943+00:00",
+  "method": "Assertions against completed raw measurements; not another browser run. Same resource criteria are now in demo/panel-performance.mjs.",
+  "longrun_configured_seconds": 960,
+  "longrun_exit_code": 0,
+  "cycles": 172,
+  "last_successful_interaction_started_s": 958.6102526960001,
+  "all_http_200": true,
+  "all_mcp_awaiting_user": true,
+  "all_browser_interactions_succeeded": true,
+  "read_only": true,
+  "retained_first": {
+    "Documents": 1,
+    "JSEventListeners": 107,
+    "Nodes": 528,
+    "LayoutDuration": 2.091906,
+    "ScriptDuration": 0.348767,
+    "TaskDuration": 5.020989,
+    "JSHeapUsedSize": 5401596,
+    "JSHeapTotalSize": 6283264
+  },
+  "retained_last": {
+    "Documents": 1,
+    "JSEventListeners": 107,
+    "Nodes": 528,
+    "LayoutDuration": 2.73384,
+    "ScriptDuration": 0.947942,
+    "TaskDuration": 15.35904,
+    "JSHeapUsedSize": 5644600,
+    "JSHeapTotalSize": 6545408
+  },
+  "retained_nodes_range": [
+    528,
+    528
+  ],
+  "retained_event_listeners_range": [
+    107,
+    107
+  ],
+  "backend_rss_kib_range": [
+    19188,
+    21048
+  ],
+  "interaction_cycle_median_ms": 589.7984265000196,
+  "baseline_expiry_main_thread_alive": true,
+  "history_browser_checks": 11,
+  "conflict_browser_checks": 2
+}

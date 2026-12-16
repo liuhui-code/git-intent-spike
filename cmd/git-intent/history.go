@@ -50,6 +50,7 @@ type HistoryChange struct {
 	OldPath string `json:"old_path,omitempty"`
 }
 type HistoryQuery struct {
+	FirstPath  bool   `json:"first_path,omitempty"`
 	Area       string `json:"area,omitempty"`
 	SnapshotID string `json:"snapshot_id,omitempty"`
 	Offset     int    `json:"offset,omitempty"`
@@ -319,6 +320,15 @@ func readHistory(ctx context.Context, root, anchor string, q HistoryQuery) (Hist
 		d.Changes, err = historyChanges(ctx, root, oid, base)
 		if err != nil {
 			return d, err
+		}
+		// The panel needs the list and one comparison, not an all-files patch
+		// followed by the same metadata and a second patch request.
+		if q.FirstPath && q.Path == "" && len(d.Changes) > 0 {
+			q.Path, err = historyPath(d.Changes[0].Path)
+			if err != nil {
+				return d, err
+			}
+			d.Path = q.Path
 		}
 		args := []string{"diff-tree", "--root", "--no-commit-id", "-r", "-p", "--no-ext-diff", "--no-textconv", "--no-color", "-M"}
 		if base == "" {

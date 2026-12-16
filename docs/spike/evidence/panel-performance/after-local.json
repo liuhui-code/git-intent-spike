@@ -1,0 +1,434 @@
+{
+  "time": "2026-12-16T08:48:29.216Z",
+  "base": "cfb58c04c3262bbafc07e19ca0660d0893b04379",
+  "binary_sha256": "d5ac3ba561cd8cf1a220102d14f98477b68c8059eec85e2138a69ddf3587a2d3",
+  "environment": {
+    "os": "darwin",
+    "release": "25.6.0",
+    "arch": "x64",
+    "cpu": "Intel(R) Core(TM) i7-9750H CPU @ 2.60GHz",
+    "node": "v26.3.0",
+    "playwright": "1.61.0",
+    "git": "git version 2.43.0",
+    "chromium": "149.0.7827.55"
+  },
+  "fixture": {
+    "root": "/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-performance-0OqR6y",
+    "lines": 18000,
+    "view": "changes",
+    "head": "75519a97cc94af081f043146840fa17919101bcb"
+  },
+  "commands": [
+    {
+      "argv": [
+        "init",
+        "--initial-branch=main"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "config",
+        "user.name",
+        "Performance Fixture"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "config",
+        "user.email",
+        "fixture@example.invalid"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "add",
+        "--",
+        "."
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "commit",
+        "-m",
+        "base"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "commit",
+        "-am",
+        "three sparse changes"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "ls-files",
+        "--stage",
+        "-z"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "show-ref"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "diff",
+        "--binary",
+        "HEAD",
+        "--"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "ls-files",
+        "--stage",
+        "-z"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "show-ref"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "diff",
+        "--binary",
+        "HEAD",
+        "--"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "runs": [
+    {
+      "sample": 0,
+      "mcp_open_ms": 243.50708699999996,
+      "navigation_to_interactive_ms": 513.3673840000001,
+      "requests": [
+        {
+          "route": "",
+          "timing": {
+            "startTime": 1797410910024.915,
+            "domainLookupStart": 0.391,
+            "domainLookupEnd": 0.637,
+            "connectStart": 0.637,
+            "secureConnectionStart": -1,
+            "connectEnd": 0.874,
+            "requestStart": 1.035,
+            "responseStart": 1.522,
+            "responseEnd": 2.976
+          }
+        },
+        {
+          "route": "api",
+          "timing": {
+            "startTime": 1797410910038.74,
+            "domainLookupStart": -1,
+            "domainLookupEnd": -1,
+            "connectStart": -1,
+            "secureConnectionStart": -1,
+            "connectEnd": -1,
+            "requestStart": 0.2,
+            "responseStart": 0.871,
+            "responseEnd": 1.825
+          }
+        },
+        {
+          "route": "browse",
+          "timing": {
+            "startTime": 1797410910068.882,
+            "domainLookupStart": -1,
+            "domainLookupEnd": -1,
+            "connectStart": -1,
+            "secureConnectionStart": -1,
+            "connectEnd": -1,
+            "requestStart": 0.189,
+            "responseStart": 275.77,
+            "responseEnd": 277.063
+          }
+        }
+      ],
+      "diagnostics": {
+        "longTasks": [
+          {
+            "start": 436.89999997615814,
+            "duration": 70
+          }
+        ],
+        "functions": [
+          {
+            "name": "patchPairs",
+            "ms": 9
+          },
+          {
+            "name": "renderDiff",
+            "ms": 13.699999988079071
+          },
+          {
+            "name": "contextVisibility",
+            "ms": 4.300000011920929
+          },
+          {
+            "name": "alignThreads",
+            "ms": 0.19999998807907104
+          },
+          {
+            "name": "renderAllThreads",
+            "ms": 4.899999976158142
+          }
+        ],
+        "beats": 5,
+        "maxBeatGap": 102
+      },
+      "metrics": {
+        "Documents": 3,
+        "JSEventListeners": 109,
+        "Nodes": 522,
+        "LayoutDuration": 0.029544,
+        "ScriptDuration": 0.004604,
+        "TaskDuration": 0.189676,
+        "JSHeapUsedSize": 7568360,
+        "JSHeapTotalSize": 11001856
+      },
+      "retained_after_gc": {
+        "Documents": 1,
+        "JSEventListeners": 105,
+        "Nodes": 493,
+        "LayoutDuration": 0.029544,
+        "ScriptDuration": 0.004604,
+        "TaskDuration": 0.200555,
+        "JSHeapUsedSize": 4725764,
+        "JSHeapTotalSize": 5496832
+      }
+    },
+    {
+      "sample": 1,
+      "mcp_open_ms": 254.75358299999994,
+      "navigation_to_interactive_ms": 380.464375,
+      "requests": [
+        {
+          "route": "",
+          "timing": {
+            "startTime": 1797410910808.656,
+            "domainLookupStart": 0.105,
+            "domainLookupEnd": 0.115,
+            "connectStart": 0.115,
+            "secureConnectionStart": -1,
+            "connectEnd": 0.298,
+            "requestStart": 0.364,
+            "responseStart": 0.682,
+            "responseEnd": 1.401
+          }
+        },
+        {
+          "route": "api",
+          "timing": {
+            "startTime": 1797410910819.996,
+            "domainLookupStart": -1,
+            "domainLookupEnd": -1,
+            "connectStart": -1,
+            "secureConnectionStart": -1,
+            "connectEnd": -1,
+            "requestStart": 0.168,
+            "responseStart": 0.522,
+            "responseEnd": 1.206
+          }
+        },
+        {
+          "route": "browse",
+          "timing": {
+            "startTime": 1797410910823.4539,
+            "domainLookupStart": -1,
+            "domainLookupEnd": -1,
+            "connectStart": -1,
+            "secureConnectionStart": -1,
+            "connectEnd": -1,
+            "requestStart": 0.15,
+            "responseStart": 287.742,
+            "responseEnd": 289.325
+          }
+        }
+      ],
+      "diagnostics": {
+        "longTasks": [],
+        "functions": [
+          {
+            "name": "patchPairs",
+            "ms": 6.199999988079071
+          },
+          {
+            "name": "renderDiff",
+            "ms": 10.5
+          },
+          {
+            "name": "contextVisibility",
+            "ms": 6.300000011920929
+          },
+          {
+            "name": "alignThreads",
+            "ms": 0.09999996423721313
+          },
+          {
+            "name": "renderAllThreads",
+            "ms": 6.699999988079071
+          }
+        ],
+        "beats": 3,
+        "maxBeatGap": 107.39999997615814
+      },
+      "metrics": {
+        "Documents": 2,
+        "JSEventListeners": 218,
+        "Nodes": 1005,
+        "LayoutDuration": 0.034296,
+        "ScriptDuration": 0.008411,
+        "TaskDuration": 0.281017,
+        "JSHeapUsedSize": 10455560,
+        "JSHeapTotalSize": 16760832
+      },
+      "retained_after_gc": {
+        "Documents": 1,
+        "JSEventListeners": 105,
+        "Nodes": 493,
+        "LayoutDuration": 0.034296,
+        "ScriptDuration": 0.008505,
+        "TaskDuration": 0.293768,
+        "JSHeapUsedSize": 4808720,
+        "JSHeapTotalSize": 6283264
+      }
+    },
+    {
+      "sample": 2,
+      "mcp_open_ms": 251.43087699999978,
+      "navigation_to_interactive_ms": 367.2883810000003,
+      "requests": [
+        {
+          "route": "",
+          "timing": {
+            "startTime": 1797410911456.2012,
+            "domainLookupStart": 0.088,
+            "domainLookupEnd": 0.097,
+            "connectStart": 0.097,
+            "secureConnectionStart": -1,
+            "connectEnd": 0.304,
+            "requestStart": 0.366,
+            "responseStart": 0.705,
+            "responseEnd": 1.342
+          }
+        },
+        {
+          "route": "api",
+          "timing": {
+            "startTime": 1797410911466.196,
+            "domainLookupStart": -1,
+            "domainLookupEnd": -1,
+            "connectStart": -1,
+            "secureConnectionStart": -1,
+            "connectEnd": -1,
+            "requestStart": 0.154,
+            "responseStart": 0.589,
+            "responseEnd": 1.235
+          }
+        },
+        {
+          "route": "browse",
+          "timing": {
+            "startTime": 1797410911469.744,
+            "domainLookupStart": -1,
+            "domainLookupEnd": -1,
+            "connectStart": -1,
+            "secureConnectionStart": -1,
+            "connectEnd": -1,
+            "requestStart": 0.154,
+            "responseStart": 272.732,
+            "responseEnd": 273.989
+          }
+        }
+      ],
+      "diagnostics": {
+        "longTasks": [],
+        "functions": [
+          {
+            "name": "patchPairs",
+            "ms": 5.800000011920929
+          },
+          {
+            "name": "renderDiff",
+            "ms": 10
+          },
+          {
+            "name": "contextVisibility",
+            "ms": 6
+          },
+          {
+            "name": "alignThreads",
+            "ms": 0.10000002384185791
+          },
+          {
+            "name": "renderAllThreads",
+            "ms": 6.5
+          }
+        ],
+        "beats": 3,
+        "maxBeatGap": 113.69999998807907
+      },
+      "metrics": {
+        "Documents": 2,
+        "JSEventListeners": 218,
+        "Nodes": 1005,
+        "LayoutDuration": 0.038656,
+        "ScriptDuration": 0.012096,
+        "TaskDuration": 0.37027,
+        "JSHeapUsedSize": 10432596,
+        "JSHeapTotalSize": 16760832
+      },
+      "retained_after_gc": {
+        "Documents": 1,
+        "JSEventListeners": 105,
+        "Nodes": 493,
+        "LayoutDuration": 0.038656,
+        "ScriptDuration": 0.012199,
+        "TaskDuration": 0.383935,
+        "JSHeapUsedSize": 4808720,
+        "JSHeapTotalSize": 6283264
+      }
+    }
+  ],
+  "soak": [],
+  "errors": [
+    {
+      "route": "submit",
+      "failure": {
+        "errorText": "net::ERR_ABORTED"
+      }
+    },
+    {
+      "route": "submit",
+      "failure": {
+        "errorText": "net::ERR_ABORTED"
+      }
+    }
+  ],
+  "read_only": true
+}

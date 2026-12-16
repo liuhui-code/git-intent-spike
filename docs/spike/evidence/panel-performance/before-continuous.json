@@ -1,0 +1,6224 @@
+{
+  "time": "2026-12-16T08:32:40.246Z",
+  "base": "cfb58c04c3262bbafc07e19ca0660d0893b04379",
+  "binary_sha256": "fbefddf497a43cf734e02321a1dbb546c6c01fb50ebe93fbc440d7e13093c234",
+  "environment": {
+    "os": "darwin",
+    "release": "25.6.0",
+    "arch": "x64",
+    "cpu": "Intel(R) Core(TM) i7-9750H CPU @ 2.60GHz",
+    "node": "v26.3.0",
+    "playwright": "1.61.0",
+    "git": "git version 2.43.0",
+    "chromium": "149.0.7827.55"
+  },
+  "fixture": {
+    "root": "/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-performance-2CcsOE",
+    "lines": 18000,
+    "head": "6ca64fda89a739eedee259dd6ffab82747008a29"
+  },
+  "commands": [
+    {
+      "argv": [
+        "init",
+        "--initial-branch=main"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "config",
+        "user.name",
+        "Performance Fixture"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "config",
+        "user.email",
+        "fixture@example.invalid"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "add",
+        "--",
+        "."
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "commit",
+        "-m",
+        "base"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "commit",
+        "-am",
+        "three sparse changes"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "ls-files",
+        "--stage",
+        "-z"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "show-ref"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "diff",
+        "--binary",
+        "HEAD",
+        "--"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "ls-files",
+        "--stage",
+        "-z"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "show-ref"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "diff",
+        "--binary",
+        "HEAD",
+        "--"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "runs": [
+    {
+      "sample": 0,
+      "mcp_open_ms": 88.51654200000007,
+      "navigation_to_interactive_ms": 2753.6022780000003,
+      "requests": [
+        {
+          "route": "",
+          "timing": {
+            "startTime": 1797409961205.16,
+            "domainLookupStart": 2.837,
+            "domainLookupEnd": 3.43,
+            "connectStart": 3.43,
+            "secureConnectionStart": -1,
+            "connectEnd": 3.951,
+            "requestStart": 4.45,
+            "responseStart": 5.606,
+            "responseEnd": 33.694
+          }
+        },
+        {
+          "route": "api",
+          "timing": {
+            "startTime": 1797409961249.8892,
+            "domainLookupStart": -1,
+            "domainLookupEnd": -1,
+            "connectStart": -1,
+            "secureConnectionStart": -1,
+            "connectEnd": -1,
+            "requestStart": 0.161,
+            "responseStart": 0.735,
+            "responseEnd": 3.107
+          }
+        },
+        {
+          "route": "browse",
+          "timing": {
+            "startTime": 1797409961305.022,
+            "domainLookupStart": -1,
+            "domainLookupEnd": -1,
+            "connectStart": -1,
+            "secureConnectionStart": -1,
+            "connectEnd": -1,
+            "requestStart": 0.562,
+            "responseStart": 144.598,
+            "responseEnd": 145.947
+          }
+        },
+        {
+          "route": "browse",
+          "timing": {
+            "startTime": 1797409961450.257,
+            "domainLookupStart": -1,
+            "domainLookupEnd": -1,
+            "connectStart": -1,
+            "secureConnectionStart": -1,
+            "connectEnd": -1,
+            "requestStart": 0.136,
+            "responseStart": 259.821,
+            "responseEnd": 261.69
+          }
+        }
+      ],
+      "diagnostics": {
+        "longTasks": [
+          {
+            "start": 524.5999999642372,
+            "duration": 1838
+          },
+          {
+            "start": 2362.800000011921,
+            "duration": 141
+          },
+          {
+            "start": 2677.199999988079,
+            "duration": 70
+          }
+        ],
+        "functions": [
+          {
+            "name": "patchPairs",
+            "ms": 8
+          },
+          {
+            "name": "contextVisibility",
+            "ms": 35.299999952316284
+          },
+          {
+            "name": "alignThreads",
+            "ms": 43.30000001192093
+          },
+          {
+            "name": "renderAllThreads",
+            "ms": 107.30000001192093
+          },
+          {
+            "name": "renderDiff",
+            "ms": 1837.6000000238419
+          }
+        ],
+        "beats": 8,
+        "maxBeatGap": 2075.399999976158
+      },
+      "metrics": {
+        "Documents": 1,
+        "JSEventListeners": 101,
+        "Nodes": 216263,
+        "LayoutDuration": 1.345474,
+        "ScriptDuration": 0.01228,
+        "TaskDuration": 2.388541,
+        "JSHeapUsedSize": 12982648,
+        "JSHeapTotalSize": 22798336
+      }
+    },
+    {
+      "sample": 1,
+      "mcp_open_ms": 99.76557400000002,
+      "navigation_to_interactive_ms": 2364.4139000000005,
+      "requests": [
+        {
+          "route": "",
+          "timing": {
+            "startTime": 1797409964057.359,
+            "domainLookupStart": 0.097,
+            "domainLookupEnd": 0.279,
+            "connectStart": 0.279,
+            "secureConnectionStart": -1,
+            "connectEnd": 0.457,
+            "requestStart": 0.519,
+            "responseStart": 0.784,
+            "responseEnd": 1.47
+          }
+        },
+        {
+          "route": "api",
+          "timing": {
+            "startTime": 1797409964080.792,
+            "domainLookupStart": -1,
+            "domainLookupEnd": -1,
+            "connectStart": -1,
+            "secureConnectionStart": -1,
+            "connectEnd": -1,
+            "requestStart": 0.159,
+            "responseStart": 0.528,
+            "responseEnd": 1.22
+          }
+        },
+        {
+          "route": "browse",
+          "timing": {
+            "startTime": 1797409964084.9043,
+            "domainLookupStart": -1,
+            "domainLookupEnd": -1,
+            "connectStart": -1,
+            "secureConnectionStart": -1,
+            "connectEnd": -1,
+            "requestStart": 0.17,
+            "responseStart": 155.618,
+            "responseEnd": 156.18
+          }
+        },
+        {
+          "route": "browse",
+          "timing": {
+            "startTime": 1797409964241.622,
+            "domainLookupStart": -1,
+            "domainLookupEnd": -1,
+            "connectStart": -1,
+            "secureConnectionStart": -1,
+            "connectEnd": -1,
+            "requestStart": 0.13,
+            "responseStart": 211.058,
+            "responseEnd": 212.367
+          }
+        }
+      ],
+      "diagnostics": {
+        "longTasks": [
+          {
+            "start": 409.30000001192093,
+            "duration": 1653
+          },
+          {
+            "start": 2062.7000000476837,
+            "duration": 157
+          }
+        ],
+        "functions": [
+          {
+            "name": "patchPairs",
+            "ms": 4.199999988079071
+          },
+          {
+            "name": "contextVisibility",
+            "ms": 35.19999998807907
+          },
+          {
+            "name": "alignThreads",
+            "ms": 49.5
+          },
+          {
+            "name": "renderAllThreads",
+            "ms": 118.5
+          },
+          {
+            "name": "renderDiff",
+            "ms": 1652.7999999523163
+          }
+        ],
+        "beats": 5,
+        "maxBeatGap": 1899.699999988079
+      },
+      "metrics": {
+        "Documents": 1,
+        "JSEventListeners": 101,
+        "Nodes": 216263,
+        "LayoutDuration": 2.399928,
+        "ScriptDuration": 0.017169,
+        "TaskDuration": 4.367747,
+        "JSHeapUsedSize": 23015492,
+        "JSHeapTotalSize": 30363648
+      }
+    },
+    {
+      "sample": 2,
+      "mcp_open_ms": 106.65204399999948,
+      "navigation_to_interactive_ms": 2524.608927,
+      "requests": [
+        {
+          "route": "",
+          "timing": {
+            "startTime": 1797409966530.7668,
+            "domainLookupStart": 0.145,
+            "domainLookupEnd": 0.313,
+            "connectStart": 0.313,
+            "secureConnectionStart": -1,
+            "connectEnd": 0.459,
+            "requestStart": 0.523,
+            "responseStart": 0.849,
+            "responseEnd": 1.492
+          }
+        },
+        {
+          "route": "api",
+          "timing": {
+            "startTime": 1797409966550.545,
+            "domainLookupStart": -1,
+            "domainLookupEnd": -1,
+            "connectStart": -1,
+            "secureConnectionStart": -1,
+            "connectEnd": -1,
+            "requestStart": 0.163,
+            "responseStart": 0.608,
+            "responseEnd": 1.287
+          }
+        },
+        {
+          "route": "browse",
+          "timing": {
+            "startTime": 1797409966554.2488,
+            "domainLookupStart": -1,
+            "domainLookupEnd": -1,
+            "connectStart": -1,
+            "secureConnectionStart": -1,
+            "connectEnd": -1,
+            "requestStart": 0.142,
+            "responseStart": 152.646,
+            "responseEnd": 153.278
+          }
+        },
+        {
+          "route": "browse",
+          "timing": {
+            "startTime": 1797409966708.0378,
+            "domainLookupStart": -1,
+            "domainLookupEnd": -1,
+            "connectStart": -1,
+            "secureConnectionStart": -1,
+            "connectEnd": -1,
+            "requestStart": 0.139,
+            "responseStart": 208.827,
+            "responseEnd": 210.199
+          }
+        }
+      ],
+      "diagnostics": {
+        "longTasks": [
+          {
+            "start": 400.4000000357628,
+            "duration": 1809
+          },
+          {
+            "start": 2210.2000000476837,
+            "duration": 158
+          }
+        ],
+        "functions": [
+          {
+            "name": "patchPairs",
+            "ms": 4
+          },
+          {
+            "name": "contextVisibility",
+            "ms": 36.09999996423721
+          },
+          {
+            "name": "alignThreads",
+            "ms": 47.40000003576279
+          },
+          {
+            "name": "renderAllThreads",
+            "ms": 115.5
+          },
+          {
+            "name": "renderDiff",
+            "ms": 1809.4000000357628
+          }
+        ],
+        "beats": 5,
+        "maxBeatGap": 2050.899999976158
+      },
+      "metrics": {
+        "Documents": 2,
+        "JSEventListeners": 101,
+        "Nodes": 432512,
+        "LayoutDuration": 3.601201,
+        "ScriptDuration": 0.022349,
+        "TaskDuration": 6.522879,
+        "JSHeapUsedSize": 27436660,
+        "JSHeapTotalSize": 44257280
+      }
+    }
+  ],
+  "soak": [
+    {
+      "elapsed_s": 0.0000014530000007653143,
+      "cycle": 0,
+      "http": {
+        "status": 200,
+        "ms": 40.53398500000003
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2855.8705929999996,
+        "diagnostics": {
+          "beats": 15,
+          "maxBeatGap": 2104.900000035763,
+          "longTasks": [
+            {
+              "start": 400.4000000357628,
+              "duration": 1809
+            },
+            {
+              "start": 2210.2000000476837,
+              "duration": 158
+            },
+            {
+              "start": 3383.100000023842,
+              "duration": 1871
+            },
+            {
+              "start": 5254.900000035763,
+              "duration": 167
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 2,
+          "JSEventListeners": 157,
+          "Nodes": 648666,
+          "LayoutDuration": 4.882863,
+          "ScriptDuration": 0.028296,
+          "TaskDuration": 8.848294,
+          "JSHeapUsedSize": 25748396,
+          "JSHeapTotalSize": 52740096
+        }
+      },
+      "backend_process": "34274  18272   0.0"
+    },
+    {
+      "elapsed_s": 7.867159449000001,
+      "cycle": 1,
+      "http": {
+        "status": 200,
+        "ms": 2.937702999999601
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2906.517606999998,
+        "diagnostics": {
+          "beats": 74,
+          "maxBeatGap": 2122.399999976158,
+          "longTasks": [
+            {
+              "start": 2210.2000000476837,
+              "duration": 158
+            },
+            {
+              "start": 3383.100000023842,
+              "duration": 1871
+            },
+            {
+              "start": 5254.900000035763,
+              "duration": 167
+            },
+            {
+              "start": 11323.300000011921,
+              "duration": 1858
+            },
+            {
+              "start": 13181.900000035763,
+              "duration": 158
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 2,
+          "JSEventListeners": 105,
+          "Nodes": 432550,
+          "LayoutDuration": 6.086606,
+          "ScriptDuration": 0.035521,
+          "TaskDuration": 11.251823,
+          "JSHeapUsedSize": 23390140,
+          "JSHeapTotalSize": 45252608
+        }
+      },
+      "backend_process": "34274  18304   0.0"
+    },
+    {
+      "elapsed_s": 15.793867443000002,
+      "cycle": 2,
+      "http": {
+        "status": 200,
+        "ms": 1.9224890000004962
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2429.171677999999,
+        "diagnostics": {
+          "beats": 133,
+          "maxBeatGap": 2122.399999976158,
+          "longTasks": [
+            {
+              "start": 5254.900000035763,
+              "duration": 167
+            },
+            {
+              "start": 11323.300000011921,
+              "duration": 1858
+            },
+            {
+              "start": 13181.900000035763,
+              "duration": 158
+            },
+            {
+              "start": 19168.30000001192,
+              "duration": 1444
+            },
+            {
+              "start": 20612.400000035763,
+              "duration": 176
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 2,
+          "JSEventListeners": 161,
+          "Nodes": 648693,
+          "LayoutDuration": 6.980237,
+          "ScriptDuration": 0.041909,
+          "TaskDuration": 13.213086,
+          "JSHeapUsedSize": 21051692,
+          "JSHeapTotalSize": 65937408
+        }
+      },
+      "backend_process": "34274  18372   0.0"
+    },
+    {
+      "elapsed_s": 23.255692016,
+      "cycle": 3,
+      "http": {
+        "status": 200,
+        "ms": 2.2293549999994866
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2987.7903810000025,
+        "diagnostics": {
+          "beats": 193,
+          "maxBeatGap": 2191.199999988079,
+          "longTasks": [
+            {
+              "start": 13181.900000035763,
+              "duration": 158
+            },
+            {
+              "start": 19168.30000001192,
+              "duration": 1444
+            },
+            {
+              "start": 20612.400000035763,
+              "duration": 176
+            },
+            {
+              "start": 26690,
+              "duration": 1957
+            },
+            {
+              "start": 28647.30000001192,
+              "duration": 162
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 105,
+          "Nodes": 216302,
+          "LayoutDuration": 8.315947,
+          "ScriptDuration": 0.048516,
+          "TaskDuration": 16.149474,
+          "JSHeapUsedSize": 15553276,
+          "JSHeapTotalSize": 21135360
+        }
+      },
+      "backend_process": "34274  18396   0.0"
+    },
+    {
+      "elapsed_s": 31.256927532000002,
+      "cycle": 4,
+      "http": {
+        "status": 200,
+        "ms": 1.6625100000019302
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 3404.2182489999977,
+        "diagnostics": {
+          "beats": 254,
+          "maxBeatGap": 2593.399999976158,
+          "longTasks": [
+            {
+              "start": 20612.400000035763,
+              "duration": 176
+            },
+            {
+              "start": 26690,
+              "duration": 1957
+            },
+            {
+              "start": 28647.30000001192,
+              "duration": 162
+            },
+            {
+              "start": 34723.30000001192,
+              "duration": 2302
+            },
+            {
+              "start": 37025.5,
+              "duration": 183
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 161,
+          "Nodes": 432444,
+          "LayoutDuration": 9.932886,
+          "ScriptDuration": 0.065532,
+          "TaskDuration": 19.042079,
+          "JSHeapUsedSize": 18513572,
+          "JSHeapTotalSize": 29933568
+        }
+      },
+      "backend_process": "34274   8740   0.0"
+    },
+    {
+      "elapsed_s": 39.694427356,
+      "cycle": 5,
+      "http": {
+        "status": 200,
+        "ms": 4.521671999995306
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 3705.136706999998,
+        "diagnostics": {
+          "beats": 315,
+          "maxBeatGap": 2749.199999988079,
+          "longTasks": [
+            {
+              "start": 28647.30000001192,
+              "duration": 162
+            },
+            {
+              "start": 34723.30000001192,
+              "duration": 2302
+            },
+            {
+              "start": 37025.5,
+              "duration": 183
+            },
+            {
+              "start": 43281,
+              "duration": 2510
+            },
+            {
+              "start": 45791.60000002384,
+              "duration": 173
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 217,
+          "Nodes": 639526,
+          "LayoutDuration": 11.68686,
+          "ScriptDuration": 0.081973,
+          "TaskDuration": 22.138399,
+          "JSHeapUsedSize": 13609680,
+          "JSHeapTotalSize": 37650432
+        }
+      },
+      "backend_process": "34274  14192   0.0"
+    },
+    {
+      "elapsed_s": 48.430557519000004,
+      "cycle": 6,
+      "http": {
+        "status": 200,
+        "ms": 1.6692800000018906
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2871.948185999994,
+        "diagnostics": {
+          "beats": 375,
+          "maxBeatGap": 2749.199999988079,
+          "longTasks": [
+            {
+              "start": 37025.5,
+              "duration": 183
+            },
+            {
+              "start": 43281,
+              "duration": 2510
+            },
+            {
+              "start": 45791.60000002384,
+              "duration": 173
+            },
+            {
+              "start": 51860.40000003576,
+              "duration": 1837
+            },
+            {
+              "start": 53697.90000003576,
+              "duration": 170
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 153,
+          "Nodes": 432450,
+          "LayoutDuration": 12.92908,
+          "ScriptDuration": 0.089216,
+          "TaskDuration": 25.115044,
+          "JSHeapUsedSize": 12963232,
+          "JSHeapTotalSize": 31621120
+        }
+      },
+      "backend_process": "34274  16252   0.0"
+    },
+    {
+      "elapsed_s": 56.328407346999995,
+      "cycle": 7,
+      "http": {
+        "status": 200,
+        "ms": 2.939731999998912
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2551.3910570000007,
+        "diagnostics": {
+          "beats": 435,
+          "maxBeatGap": 2749.199999988079,
+          "longTasks": [
+            {
+              "start": 45791.60000002384,
+              "duration": 173
+            },
+            {
+              "start": 51860.40000003576,
+              "duration": 1837
+            },
+            {
+              "start": 53697.90000003576,
+              "duration": 170
+            },
+            {
+              "start": 59724.200000047684,
+              "duration": 1549
+            },
+            {
+              "start": 61274,
+              "duration": 172
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 153,
+          "Nodes": 432450,
+          "LayoutDuration": 13.958218,
+          "ScriptDuration": 0.097125,
+          "TaskDuration": 27.275403,
+          "JSHeapUsedSize": 12964492,
+          "JSHeapTotalSize": 31358976
+        }
+      },
+      "backend_process": "34274  17592   0.0"
+    },
+    {
+      "elapsed_s": 63.892841983,
+      "cycle": 8,
+      "http": {
+        "status": 200,
+        "ms": 2.4969609999971
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2317.128018000003,
+        "diagnostics": {
+          "beats": 493,
+          "maxBeatGap": 2749.199999988079,
+          "longTasks": [
+            {
+              "start": 53697.90000003576,
+              "duration": 170
+            },
+            {
+              "start": 59724.200000047684,
+              "duration": 1549
+            },
+            {
+              "start": 61274,
+              "duration": 172
+            },
+            {
+              "start": 67135.60000002384,
+              "duration": 1460
+            },
+            {
+              "start": 68596,
+              "duration": 180
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 161,
+          "Nodes": 432450,
+          "LayoutDuration": 14.928884,
+          "ScriptDuration": 0.103183,
+          "TaskDuration": 29.275995,
+          "JSHeapUsedSize": 38161660,
+          "JSHeapTotalSize": 43737088
+        }
+      },
+      "backend_process": "34274  17844   0.0"
+    },
+    {
+      "elapsed_s": 71.218761633,
+      "cycle": 9,
+      "http": {
+        "status": 200,
+        "ms": 2.0549429999955464
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2795.7596510000003,
+        "diagnostics": {
+          "beats": 555,
+          "maxBeatGap": 2749.199999988079,
+          "longTasks": [
+            {
+              "start": 61274,
+              "duration": 172
+            },
+            {
+              "start": 67135.60000002384,
+              "duration": 1460
+            },
+            {
+              "start": 68596,
+              "duration": 180
+            },
+            {
+              "start": 74840.5,
+              "duration": 1583
+            },
+            {
+              "start": 76424.40000003576,
+              "duration": 156
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 105,
+          "Nodes": 225791,
+          "LayoutDuration": 15.990455,
+          "ScriptDuration": 0.110071,
+          "TaskDuration": 31.718536,
+          "JSHeapUsedSize": 12965536,
+          "JSHeapTotalSize": 41058304
+        }
+      },
+      "backend_process": "34274  18020   0.0"
+    },
+    {
+      "elapsed_s": 79.029789612,
+      "cycle": 10,
+      "http": {
+        "status": 200,
+        "ms": 1.7931209999951534
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2838.539137999993,
+        "diagnostics": {
+          "beats": 615,
+          "maxBeatGap": 2749.199999988079,
+          "longTasks": [
+            {
+              "start": 68596,
+              "duration": 180
+            },
+            {
+              "start": 74840.5,
+              "duration": 1583
+            },
+            {
+              "start": 76424.40000003576,
+              "duration": 156
+            },
+            {
+              "start": 82508.20000004768,
+              "duration": 1563
+            },
+            {
+              "start": 84072.10000002384,
+              "duration": 338
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 161,
+          "Nodes": 225448,
+          "LayoutDuration": 16.994231,
+          "ScriptDuration": 0.166695,
+          "TaskDuration": 34.006542,
+          "JSHeapUsedSize": 8803864,
+          "JSHeapTotalSize": 59236352
+        }
+      },
+      "backend_process": "34274  18088   0.0"
+    },
+    {
+      "elapsed_s": 86.932513803,
+      "cycle": 11,
+      "http": {
+        "status": 200,
+        "ms": 1.391695999991498
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2632.63184799999,
+        "diagnostics": {
+          "beats": 673,
+          "maxBeatGap": 2749.199999988079,
+          "longTasks": [
+            {
+              "start": 76424.40000003576,
+              "duration": 156
+            },
+            {
+              "start": 82508.20000004768,
+              "duration": 1563
+            },
+            {
+              "start": 84072.10000002384,
+              "duration": 338
+            },
+            {
+              "start": 90303.90000003576,
+              "duration": 1650
+            },
+            {
+              "start": 91954.10000002384,
+              "duration": 177
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 158,
+          "Nodes": 432422,
+          "LayoutDuration": 18.112236,
+          "ScriptDuration": 0.172843,
+          "TaskDuration": 36.331355,
+          "JSHeapUsedSize": 34341088,
+          "JSHeapTotalSize": 60866560
+        }
+      },
+      "backend_process": "34274  18196   0.0"
+    },
+    {
+      "elapsed_s": 94.579741219,
+      "cycle": 12,
+      "http": {
+        "status": 200,
+        "ms": 1.104369000007864
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2975.9106160000083,
+        "diagnostics": {
+          "beats": 733,
+          "maxBeatGap": 2749.199999988079,
+          "longTasks": [
+            {
+              "start": 84072.10000002384,
+              "duration": 338
+            },
+            {
+              "start": 90303.90000003576,
+              "duration": 1650
+            },
+            {
+              "start": 91954.10000002384,
+              "duration": 177
+            },
+            {
+              "start": 98071.80000001192,
+              "duration": 1883
+            },
+            {
+              "start": 99955.30000001192,
+              "duration": 166
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 196,
+          "Nodes": 642526,
+          "LayoutDuration": 19.450457,
+          "ScriptDuration": 0.198589,
+          "TaskDuration": 38.809556,
+          "JSHeapUsedSize": 12973424,
+          "JSHeapTotalSize": 55738368
+        }
+      },
+      "backend_process": "34274  17008   0.0"
+    },
+    {
+      "elapsed_s": 102.573496664,
+      "cycle": 13,
+      "http": {
+        "status": 200,
+        "ms": 2.5419660000043223
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 3318.9821939999965,
+        "diagnostics": {
+          "beats": 793,
+          "maxBeatGap": 2749.199999988079,
+          "longTasks": [
+            {
+              "start": 98071.80000001192,
+              "duration": 1883
+            },
+            {
+              "start": 99955.30000001192,
+              "duration": 166
+            },
+            {
+              "start": 105754,
+              "duration": 57
+            },
+            {
+              "start": 106094,
+              "duration": 2195
+            },
+            {
+              "start": 108289.40000003576,
+              "duration": 169
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 161,
+          "Nodes": 432444,
+          "LayoutDuration": 20.981896,
+          "ScriptDuration": 0.205668,
+          "TaskDuration": 41.775264,
+          "JSHeapUsedSize": 38152220,
+          "JSHeapTotalSize": 57368576
+        }
+      },
+      "backend_process": "34274  12588   0.0"
+    },
+    {
+      "elapsed_s": 110.908215268,
+      "cycle": 14,
+      "http": {
+        "status": 200,
+        "ms": 1.8163650000060443
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 3100.241510000007,
+        "diagnostics": {
+          "beats": 852,
+          "maxBeatGap": 2749.199999988079,
+          "longTasks": [
+            {
+              "start": 105754,
+              "duration": 57
+            },
+            {
+              "start": 106094,
+              "duration": 2195
+            },
+            {
+              "start": 108289.40000003576,
+              "duration": 169
+            },
+            {
+              "start": 114295.20000004768,
+              "duration": 2130
+            },
+            {
+              "start": 116426.10000002384,
+              "duration": 148
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 217,
+          "Nodes": 644059,
+          "LayoutDuration": 22.420151,
+          "ScriptDuration": 0.226495,
+          "TaskDuration": 44.442532,
+          "JSHeapUsedSize": 12974572,
+          "JSHeapTotalSize": 59408384
+        }
+      },
+      "backend_process": "34274  16792   0.0"
+    },
+    {
+      "elapsed_s": 119.032585179,
+      "cycle": 15,
+      "http": {
+        "status": 200,
+        "ms": 3.6648779999959515
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2361.6371990000043,
+        "diagnostics": {
+          "beats": 910,
+          "maxBeatGap": 2749.199999988079,
+          "longTasks": [
+            {
+              "start": 108289.40000003576,
+              "duration": 169
+            },
+            {
+              "start": 114295.20000004768,
+              "duration": 2130
+            },
+            {
+              "start": 116426.10000002384,
+              "duration": 148
+            },
+            {
+              "start": 122416.70000004768,
+              "duration": 1382
+            },
+            {
+              "start": 123798.90000003576,
+              "duration": 161
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 161,
+          "Nodes": 432444,
+          "LayoutDuration": 23.294939,
+          "ScriptDuration": 0.232651,
+          "TaskDuration": 47.060555,
+          "JSHeapUsedSize": 38156084,
+          "JSHeapTotalSize": 61038592
+        }
+      },
+      "backend_process": "34274  17536   0.0"
+    },
+    {
+      "elapsed_s": 126.40692317900002,
+      "cycle": 16,
+      "http": {
+        "status": 200,
+        "ms": 1.3707460000005085
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2788.868398999999,
+        "diagnostics": {
+          "beats": 970,
+          "maxBeatGap": 2749.199999988079,
+          "longTasks": [
+            {
+              "start": 116426.10000002384,
+              "duration": 148
+            },
+            {
+              "start": 122416.70000004768,
+              "duration": 1382
+            },
+            {
+              "start": 123798.90000003576,
+              "duration": 161
+            },
+            {
+              "start": 129870.20000004768,
+              "duration": 1714
+            },
+            {
+              "start": 131584.30000001192,
+              "duration": 177
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 209,
+          "Nodes": 644059,
+          "LayoutDuration": 24.410783,
+          "ScriptDuration": 0.256528,
+          "TaskDuration": 49.355724,
+          "JSHeapUsedSize": 12977596,
+          "JSHeapTotalSize": 57835520
+        }
+      },
+      "backend_process": "34274  17716   0.0"
+    },
+    {
+      "elapsed_s": 134.210477702,
+      "cycle": 17,
+      "http": {
+        "status": 200,
+        "ms": 1.3102340000041295
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2385.950490999996,
+        "diagnostics": {
+          "beats": 1029,
+          "maxBeatGap": 2749.199999988079,
+          "longTasks": [
+            {
+              "start": 123798.90000003576,
+              "duration": 161
+            },
+            {
+              "start": 129870.20000004768,
+              "duration": 1714
+            },
+            {
+              "start": 131584.30000001192,
+              "duration": 177
+            },
+            {
+              "start": 137603.40000003576,
+              "duration": 1396
+            },
+            {
+              "start": 139000,
+              "duration": 162
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 161,
+          "Nodes": 432444,
+          "LayoutDuration": 25.305274,
+          "ScriptDuration": 0.2634,
+          "TaskDuration": 51.453896,
+          "JSHeapUsedSize": 38181208,
+          "JSHeapTotalSize": 59465728
+        }
+      },
+      "backend_process": "34274  17972   0.0"
+    },
+    {
+      "elapsed_s": 141.605306625,
+      "cycle": 18,
+      "http": {
+        "status": 200,
+        "ms": 1.2531759999983478
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2733.512851000007,
+        "diagnostics": {
+          "beats": 1089,
+          "maxBeatGap": 2749.199999988079,
+          "longTasks": [
+            {
+              "start": 131584.30000001192,
+              "duration": 177
+            },
+            {
+              "start": 137603.40000003576,
+              "duration": 1396
+            },
+            {
+              "start": 139000,
+              "duration": 162
+            },
+            {
+              "start": 145053.60000002384,
+              "duration": 1674
+            },
+            {
+              "start": 146728.40000003576,
+              "duration": 176
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 209,
+          "Nodes": 644059,
+          "LayoutDuration": 26.391058,
+          "ScriptDuration": 0.289151,
+          "TaskDuration": 53.71519,
+          "JSHeapUsedSize": 13000496,
+          "JSHeapTotalSize": 58884096
+        }
+      },
+      "backend_process": "34274  18032   0.0"
+    },
+    {
+      "elapsed_s": 149.353480553,
+      "cycle": 19,
+      "http": {
+        "status": 200,
+        "ms": 2.0785909999976866
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2102.680072999996,
+        "diagnostics": {
+          "beats": 1148,
+          "maxBeatGap": 2749.199999988079,
+          "longTasks": [
+            {
+              "start": 139000,
+              "duration": 162
+            },
+            {
+              "start": 145053.60000002384,
+              "duration": 1674
+            },
+            {
+              "start": 146728.40000003576,
+              "duration": 176
+            },
+            {
+              "start": 152647.60000002384,
+              "duration": 1241
+            },
+            {
+              "start": 153889.10000002384,
+              "duration": 133
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 161,
+          "Nodes": 432444,
+          "LayoutDuration": 27.201768,
+          "ScriptDuration": 0.295172,
+          "TaskDuration": 55.621987,
+          "JSHeapUsedSize": 38180188,
+          "JSHeapTotalSize": 60514304
+        }
+      },
+      "backend_process": "34274  18064   0.0"
+    },
+    {
+      "elapsed_s": 156.46437727199998,
+      "cycle": 20,
+      "http": {
+        "status": 200,
+        "ms": 2.0722419999947306
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2784.8483790000028,
+        "diagnostics": {
+          "beats": 1207,
+          "maxBeatGap": 2749.199999988079,
+          "longTasks": [
+            {
+              "start": 146728.40000003576,
+              "duration": 176
+            },
+            {
+              "start": 152647.60000002384,
+              "duration": 1241
+            },
+            {
+              "start": 153889.10000002384,
+              "duration": 133
+            },
+            {
+              "start": 159936.30000001192,
+              "duration": 1699
+            },
+            {
+              "start": 161636.10000002384,
+              "duration": 179
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 217,
+          "Nodes": 642548,
+          "LayoutDuration": 28.295622,
+          "ScriptDuration": 0.321161,
+          "TaskDuration": 57.911803,
+          "JSHeapUsedSize": 13001640,
+          "JSHeapTotalSize": 57311232
+        }
+      },
+      "backend_process": "34274  18960   0.0"
+    },
+    {
+      "elapsed_s": 164.26203339399999,
+      "cycle": 21,
+      "http": {
+        "status": 200,
+        "ms": 1.723786000016844
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2386.5856839999906,
+        "diagnostics": {
+          "beats": 1266,
+          "maxBeatGap": 2749.199999988079,
+          "longTasks": [
+            {
+              "start": 153889.10000002384,
+              "duration": 133
+            },
+            {
+              "start": 159936.30000001192,
+              "duration": 1699
+            },
+            {
+              "start": 161636.10000002384,
+              "duration": 179
+            },
+            {
+              "start": 167653.5,
+              "duration": 1395
+            },
+            {
+              "start": 169049.30000001192,
+              "duration": 165
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 161,
+          "Nodes": 432444,
+          "LayoutDuration": 29.194338,
+          "ScriptDuration": 0.327447,
+          "TaskDuration": 60.008905,
+          "JSHeapUsedSize": 38183668,
+          "JSHeapTotalSize": 59203584
+        }
+      },
+      "backend_process": "34274  18984   0.0"
+    },
+    {
+      "elapsed_s": 171.65757803099999,
+      "cycle": 22,
+      "http": {
+        "status": 200,
+        "ms": 1.1707579999929294
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2757.515446000005,
+        "diagnostics": {
+          "beats": 1325,
+          "maxBeatGap": 2749.199999988079,
+          "longTasks": [
+            {
+              "start": 161636.10000002384,
+              "duration": 179
+            },
+            {
+              "start": 167653.5,
+              "duration": 1395
+            },
+            {
+              "start": 169049.30000001192,
+              "duration": 165
+            },
+            {
+              "start": 175112.80000001192,
+              "duration": 1688
+            },
+            {
+              "start": 176801.5,
+              "duration": 180
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 181,
+          "Nodes": 644059,
+          "LayoutDuration": 30.282,
+          "ScriptDuration": 0.352341,
+          "TaskDuration": 62.285966,
+          "JSHeapUsedSize": 13032420,
+          "JSHeapTotalSize": 58097664
+        }
+      },
+      "backend_process": "34274  19016   0.0"
+    },
+    {
+      "elapsed_s": 179.433905153,
+      "cycle": 23,
+      "http": {
+        "status": 200,
+        "ms": 1.547829000017373
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2369.8820499999856,
+        "diagnostics": {
+          "beats": 1384,
+          "maxBeatGap": 2749.199999988079,
+          "longTasks": [
+            {
+              "start": 169049.30000001192,
+              "duration": 165
+            },
+            {
+              "start": 175112.80000001192,
+              "duration": 1688
+            },
+            {
+              "start": 176801.5,
+              "duration": 180
+            },
+            {
+              "start": 182812.30000001192,
+              "duration": 1385
+            },
+            {
+              "start": 184197.60000002384,
+              "duration": 172
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 161,
+          "Nodes": 432444,
+          "LayoutDuration": 31.167104,
+          "ScriptDuration": 0.359576,
+          "TaskDuration": 64.385894,
+          "JSHeapUsedSize": 38211612,
+          "JSHeapTotalSize": 59727872
+        }
+      },
+      "backend_process": "34274  19016   0.0"
+    },
+    {
+      "elapsed_s": 186.81410428499998,
+      "cycle": 24,
+      "http": {
+        "status": 200,
+        "ms": 1.061409999994794
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2824.645258000004,
+        "diagnostics": {
+          "beats": 1446,
+          "maxBeatGap": 2749.199999988079,
+          "longTasks": [
+            {
+              "start": 176801.5,
+              "duration": 180
+            },
+            {
+              "start": 182812.30000001192,
+              "duration": 1385
+            },
+            {
+              "start": 184197.60000002384,
+              "duration": 172
+            },
+            {
+              "start": 190432,
+              "duration": 1611
+            },
+            {
+              "start": 192043.80000001192,
+              "duration": 161
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 105,
+          "Nodes": 222402,
+          "LayoutDuration": 32.283663,
+          "ScriptDuration": 0.383568,
+          "TaskDuration": 66.840209,
+          "JSHeapUsedSize": 13034176,
+          "JSHeapTotalSize": 50495488
+        }
+      },
+      "backend_process": "34274  19040   0.0"
+    },
+    {
+      "elapsed_s": 194.65349131099998,
+      "cycle": 25,
+      "http": {
+        "status": 200,
+        "ms": 1.951191000000108
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2557.3817569999956,
+        "diagnostics": {
+          "beats": 1505,
+          "maxBeatGap": 2749.199999988079,
+          "longTasks": [
+            {
+              "start": 184197.60000002384,
+              "duration": 172
+            },
+            {
+              "start": 190432,
+              "duration": 1611
+            },
+            {
+              "start": 192043.80000001192,
+              "duration": 161
+            },
+            {
+              "start": 198018.90000003576,
+              "duration": 1594
+            },
+            {
+              "start": 199613.40000003576,
+              "duration": 163
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 145,
+          "Nodes": 432444,
+          "LayoutDuration": 33.316209,
+          "ScriptDuration": 0.39009,
+          "TaskDuration": 68.921878,
+          "JSHeapUsedSize": 13037472,
+          "JSHeapTotalSize": 56786944
+        }
+      },
+      "backend_process": "34274  19076   0.0"
+    },
+    {
+      "elapsed_s": 202.23071115699997,
+      "cycle": 26,
+      "http": {
+        "status": 200,
+        "ms": 1.4626350000035018
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2445.3548620000074,
+        "diagnostics": {
+          "beats": 1564,
+          "maxBeatGap": 2749.199999988079,
+          "longTasks": [
+            {
+              "start": 192043.80000001192,
+              "duration": 161
+            },
+            {
+              "start": 198018.90000003576,
+              "duration": 1594
+            },
+            {
+              "start": 199613.40000003576,
+              "duration": 163
+            },
+            {
+              "start": 205599.70000004768,
+              "duration": 1470
+            },
+            {
+              "start": 207069.90000003576,
+              "duration": 172
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 161,
+          "Nodes": 432444,
+          "LayoutDuration": 34.269688,
+          "ScriptDuration": 0.396443,
+          "TaskDuration": 70.994472,
+          "JSHeapUsedSize": 38046280,
+          "JSHeapTotalSize": 58417152
+        }
+      },
+      "backend_process": "34274  19084   0.0"
+    },
+    {
+      "elapsed_s": 209.687047277,
+      "cycle": 27,
+      "http": {
+        "status": 200,
+        "ms": 2.6546150000067428
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2531.739366999973,
+        "diagnostics": {
+          "beats": 1624,
+          "maxBeatGap": 2749.199999988079,
+          "longTasks": [
+            {
+              "start": 199613.40000003576,
+              "duration": 163
+            },
+            {
+              "start": 205599.70000004768,
+              "duration": 1470
+            },
+            {
+              "start": 207069.90000003576,
+              "duration": 172
+            },
+            {
+              "start": 213131,
+              "duration": 1489
+            },
+            {
+              "start": 214620.60000002384,
+              "duration": 164
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 209,
+          "Nodes": 642548,
+          "LayoutDuration": 35.198296,
+          "ScriptDuration": 0.422768,
+          "TaskDuration": 73.060673,
+          "JSHeapUsedSize": 13038240,
+          "JSHeapTotalSize": 58359808
+        }
+      },
+      "backend_process": "34274  19096   0.0"
+    },
+    {
+      "elapsed_s": 217.233872024,
+      "cycle": 28,
+      "http": {
+        "status": 200,
+        "ms": 1.7155229999916628
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2412.568330000009,
+        "diagnostics": {
+          "beats": 1683,
+          "maxBeatGap": 2749.199999988079,
+          "longTasks": [
+            {
+              "start": 207069.90000003576,
+              "duration": 172
+            },
+            {
+              "start": 213131,
+              "duration": 1489
+            },
+            {
+              "start": 214620.60000002384,
+              "duration": 164
+            },
+            {
+              "start": 220600,
+              "duration": 1448
+            },
+            {
+              "start": 222048.90000003576,
+              "duration": 163
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 161,
+          "Nodes": 432444,
+          "LayoutDuration": 36.157327,
+          "ScriptDuration": 0.429275,
+          "TaskDuration": 75.201829,
+          "JSHeapUsedSize": 38217048,
+          "JSHeapTotalSize": 59990016
+        }
+      },
+      "backend_process": "34274  19172   0.0"
+    },
+    {
+      "elapsed_s": 224.657094339,
+      "cycle": 29,
+      "http": {
+        "status": 200,
+        "ms": 2.077088999998523
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2678.924826000002,
+        "diagnostics": {
+          "beats": 1742,
+          "maxBeatGap": 2749.199999988079,
+          "longTasks": [
+            {
+              "start": 214620.60000002384,
+              "duration": 164
+            },
+            {
+              "start": 220600,
+              "duration": 1448
+            },
+            {
+              "start": 222048.90000003576,
+              "duration": 163
+            },
+            {
+              "start": 228111.5,
+              "duration": 1616
+            },
+            {
+              "start": 229728.40000003576,
+              "duration": 174
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 195,
+          "Nodes": 644059,
+          "LayoutDuration": 37.165131,
+          "ScriptDuration": 0.454492,
+          "TaskDuration": 77.394857,
+          "JSHeapUsedSize": 13041836,
+          "JSHeapTotalSize": 57049088
+        }
+      },
+      "backend_process": "34274  19184   0.0"
+    },
+    {
+      "elapsed_s": 232.350568437,
+      "cycle": 30,
+      "http": {
+        "status": 200,
+        "ms": 1.4265840000007302
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2288.537313000008,
+        "diagnostics": {
+          "beats": 1801,
+          "maxBeatGap": 2749.199999988079,
+          "longTasks": [
+            {
+              "start": 222048.90000003576,
+              "duration": 163
+            },
+            {
+              "start": 228111.5,
+              "duration": 1616
+            },
+            {
+              "start": 229728.40000003576,
+              "duration": 174
+            },
+            {
+              "start": 235707.40000003576,
+              "duration": 1332
+            },
+            {
+              "start": 237040.30000001192,
+              "duration": 165
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 161,
+          "Nodes": 432444,
+          "LayoutDuration": 38.038489,
+          "ScriptDuration": 0.460714,
+          "TaskDuration": 79.399597,
+          "JSHeapUsedSize": 38248580,
+          "JSHeapTotalSize": 59203584
+        }
+      },
+      "backend_process": "34274  19208   0.0"
+    },
+    {
+      "elapsed_s": 239.64798156799998,
+      "cycle": 31,
+      "http": {
+        "status": 200,
+        "ms": 1.2270039999857545
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 3019.341501000017,
+        "diagnostics": {
+          "beats": 1862,
+          "maxBeatGap": 2749.199999988079,
+          "longTasks": [
+            {
+              "start": 229728.40000003576,
+              "duration": 174
+            },
+            {
+              "start": 235707.40000003576,
+              "duration": 1332
+            },
+            {
+              "start": 237040.30000001192,
+              "duration": 165
+            },
+            {
+              "start": 243384.10000002384,
+              "duration": 1672
+            },
+            {
+              "start": 245056.5,
+              "duration": 177
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 187,
+          "Nodes": 644059,
+          "LayoutDuration": 39.106662,
+          "ScriptDuration": 0.498072,
+          "TaskDuration": 81.880609,
+          "JSHeapUsedSize": 13043512,
+          "JSHeapTotalSize": 56524800
+        }
+      },
+      "backend_process": "34274  19212   0.0"
+    },
+    {
+      "elapsed_s": 247.68805242999997,
+      "cycle": 32,
+      "http": {
+        "status": 200,
+        "ms": 1.1127470000064932
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2411.792060000007,
+        "diagnostics": {
+          "beats": 1921,
+          "maxBeatGap": 2749.199999988079,
+          "longTasks": [
+            {
+              "start": 237040.30000001192,
+              "duration": 165
+            },
+            {
+              "start": 243384.10000002384,
+              "duration": 1672
+            },
+            {
+              "start": 245056.5,
+              "duration": 177
+            },
+            {
+              "start": 251040.60000002384,
+              "duration": 1461
+            },
+            {
+              "start": 252502.20000004768,
+              "duration": 163
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 161,
+          "Nodes": 432444,
+          "LayoutDuration": 40.066889,
+          "ScriptDuration": 0.50426,
+          "TaskDuration": 84.039154,
+          "JSHeapUsedSize": 38222332,
+          "JSHeapTotalSize": 58155008
+        }
+      },
+      "backend_process": "34274  19212   0.0"
+    },
+    {
+      "elapsed_s": 255.109998702,
+      "cycle": 33,
+      "http": {
+        "status": 200,
+        "ms": 1.0970080000115559
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2771.8871539999964,
+        "diagnostics": {
+          "beats": 1981,
+          "maxBeatGap": 2749.199999988079,
+          "longTasks": [
+            {
+              "start": 245056.5,
+              "duration": 177
+            },
+            {
+              "start": 251040.60000002384,
+              "duration": 1461
+            },
+            {
+              "start": 252502.20000004768,
+              "duration": 163
+            },
+            {
+              "start": 258544.80000001192,
+              "duration": 1718
+            },
+            {
+              "start": 260263.60000002384,
+              "duration": 184
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 209,
+          "Nodes": 642548,
+          "LayoutDuration": 41.182034,
+          "ScriptDuration": 0.528686,
+          "TaskDuration": 86.350479,
+          "JSHeapUsedSize": 13060940,
+          "JSHeapTotalSize": 57573376
+        }
+      },
+      "backend_process": "34274  19236   0.0"
+    },
+    {
+      "elapsed_s": 262.897038413,
+      "cycle": 34,
+      "http": {
+        "status": 200,
+        "ms": 1.2112319999723695
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2339.6043479999644,
+        "diagnostics": {
+          "beats": 2040,
+          "maxBeatGap": 2749.199999988079,
+          "longTasks": [
+            {
+              "start": 252502.20000004768,
+              "duration": 163
+            },
+            {
+              "start": 258544.80000001192,
+              "duration": 1718
+            },
+            {
+              "start": 260263.60000002384,
+              "duration": 184
+            },
+            {
+              "start": 266280.5,
+              "duration": 1358
+            },
+            {
+              "start": 267639.2000000477,
+              "duration": 163
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 161,
+          "Nodes": 432444,
+          "LayoutDuration": 42.068426,
+          "ScriptDuration": 0.535778,
+          "TaskDuration": 88.424976,
+          "JSHeapUsedSize": 38271788,
+          "JSHeapTotalSize": 59203584
+        }
+      },
+      "backend_process": "34274  19240   0.0"
+    },
+    {
+      "elapsed_s": 270.245284381,
+      "cycle": 35,
+      "http": {
+        "status": 200,
+        "ms": 1.091073999996297
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2772.5172840000014,
+        "diagnostics": {
+          "beats": 2100,
+          "maxBeatGap": 2749.199999988079,
+          "longTasks": [
+            {
+              "start": 260263.60000002384,
+              "duration": 184
+            },
+            {
+              "start": 266280.5,
+              "duration": 1358
+            },
+            {
+              "start": 267639.2000000477,
+              "duration": 163
+            },
+            {
+              "start": 273692.2000000477,
+              "duration": 1710
+            },
+            {
+              "start": 275402.40000003576,
+              "duration": 181
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 171,
+          "Nodes": 644059,
+          "LayoutDuration": 43.17851,
+          "ScriptDuration": 0.560781,
+          "TaskDuration": 90.730829,
+          "JSHeapUsedSize": 13065960,
+          "JSHeapTotalSize": 57049088
+        }
+      },
+      "backend_process": "34274  19252   0.0"
+    },
+    {
+      "elapsed_s": 278.039175517,
+      "cycle": 36,
+      "http": {
+        "status": 200,
+        "ms": 1.9769930000184104
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2453.882851000002,
+        "diagnostics": {
+          "beats": 2159,
+          "maxBeatGap": 2749.199999988079,
+          "longTasks": [
+            {
+              "start": 267639.2000000477,
+              "duration": 163
+            },
+            {
+              "start": 273692.2000000477,
+              "duration": 1710
+            },
+            {
+              "start": 275402.40000003576,
+              "duration": 181
+            },
+            {
+              "start": 281432.2000000477,
+              "duration": 1462
+            },
+            {
+              "start": 282894.60000002384,
+              "duration": 164
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 161,
+          "Nodes": 432444,
+          "LayoutDuration": 44.147698,
+          "ScriptDuration": 0.567798,
+          "TaskDuration": 92.91345,
+          "JSHeapUsedSize": 38120480,
+          "JSHeapTotalSize": 58679296
+        }
+      },
+      "backend_process": "34274  19252   0.0"
+    },
+    {
+      "elapsed_s": 285.50329167399997,
+      "cycle": 37,
+      "http": {
+        "status": 200,
+        "ms": 1.0665420000441372
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2762.45469600003,
+        "diagnostics": {
+          "beats": 2220,
+          "maxBeatGap": 2749.199999988079,
+          "longTasks": [
+            {
+              "start": 275402.40000003576,
+              "duration": 181
+            },
+            {
+              "start": 281432.2000000477,
+              "duration": 1462
+            },
+            {
+              "start": 282894.60000002384,
+              "duration": 164
+            },
+            {
+              "start": 289127.3000000119,
+              "duration": 1541
+            },
+            {
+              "start": 290668.7000000477,
+              "duration": 163
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 105,
+          "Nodes": 222402,
+          "LayoutDuration": 45.171721,
+          "ScriptDuration": 0.592086,
+          "TaskDuration": 95.308863,
+          "JSHeapUsedSize": 13076316,
+          "JSHeapTotalSize": 49446912
+        }
+      },
+      "backend_process": "34274  19260   0.0"
+    },
+    {
+      "elapsed_s": 293.279422459,
+      "cycle": 38,
+      "http": {
+        "status": 200,
+        "ms": 1.2527530000079423
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2412.650132000039,
+        "diagnostics": {
+          "beats": 2279,
+          "maxBeatGap": 2749.199999988079,
+          "longTasks": [
+            {
+              "start": 282894.60000002384,
+              "duration": 164
+            },
+            {
+              "start": 289127.3000000119,
+              "duration": 1541
+            },
+            {
+              "start": 290668.7000000477,
+              "duration": 163
+            },
+            {
+              "start": 296654.7000000477,
+              "duration": 1446
+            },
+            {
+              "start": 298100.7000000477,
+              "duration": 157
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 143,
+          "Nodes": 432444,
+          "LayoutDuration": 46.1022,
+          "ScriptDuration": 0.598709,
+          "TaskDuration": 97.239021,
+          "JSHeapUsedSize": 13076676,
+          "JSHeapTotalSize": 56000512
+        }
+      },
+      "backend_process": "34274  19268   0.0"
+    },
+    {
+      "elapsed_s": 300.711501078,
+      "cycle": 39,
+      "http": {
+        "status": 200,
+        "ms": 1.8410789999761619
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2493.415556999971,
+        "diagnostics": {
+          "beats": 2338,
+          "maxBeatGap": 2749.199999988079,
+          "longTasks": [
+            {
+              "start": 290668.7000000477,
+              "duration": 163
+            },
+            {
+              "start": 296654.7000000477,
+              "duration": 1446
+            },
+            {
+              "start": 298100.7000000477,
+              "duration": 157
+            },
+            {
+              "start": 304096.3000000119,
+              "duration": 1499
+            },
+            {
+              "start": 305595.60000002384,
+              "duration": 175
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 161,
+          "Nodes": 432444,
+          "LayoutDuration": 47.080239,
+          "ScriptDuration": 0.605644,
+          "TaskDuration": 99.343562,
+          "JSHeapUsedSize": 38122284,
+          "JSHeapTotalSize": 57892864
+        }
+      },
+      "backend_process": "34274  19268   0.0"
+    },
+    {
+      "elapsed_s": 308.21550891699997,
+      "cycle": 40,
+      "http": {
+        "status": 200,
+        "ms": 1.4428530000150204
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2605.030143000011,
+        "diagnostics": {
+          "beats": 2398,
+          "maxBeatGap": 2749.199999988079,
+          "longTasks": [
+            {
+              "start": 298100.7000000477,
+              "duration": 157
+            },
+            {
+              "start": 304096.3000000119,
+              "duration": 1499
+            },
+            {
+              "start": 305595.60000002384,
+              "duration": 175
+            },
+            {
+              "start": 311679.2000000477,
+              "duration": 1542
+            },
+            {
+              "start": 313222.10000002384,
+              "duration": 164
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 173,
+          "Nodes": 644059,
+          "LayoutDuration": 48.041224,
+          "ScriptDuration": 0.63102,
+          "TaskDuration": 101.472126,
+          "JSHeapUsedSize": 13077660,
+          "JSHeapTotalSize": 57835520
+        }
+      },
+      "backend_process": "34274  19284   0.0"
+    },
+    {
+      "elapsed_s": 315.839789385,
+      "cycle": 41,
+      "http": {
+        "status": 200,
+        "ms": 2.034019000013359
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2366.734429999953,
+        "diagnostics": {
+          "beats": 2456,
+          "maxBeatGap": 2749.199999988079,
+          "longTasks": [
+            {
+              "start": 305595.60000002384,
+              "duration": 175
+            },
+            {
+              "start": 311679.2000000477,
+              "duration": 1542
+            },
+            {
+              "start": 313222.10000002384,
+              "duration": 164
+            },
+            {
+              "start": 319215.2000000477,
+              "duration": 1393
+            },
+            {
+              "start": 320608.2000000477,
+              "duration": 164
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 161,
+          "Nodes": 432444,
+          "LayoutDuration": 48.936214,
+          "ScriptDuration": 0.637328,
+          "TaskDuration": 103.561229,
+          "JSHeapUsedSize": 38125292,
+          "JSHeapTotalSize": 59465728
+        }
+      },
+      "backend_process": "34274  19284   0.0"
+    },
+    {
+      "elapsed_s": 323.217278857,
+      "cycle": 42,
+      "http": {
+        "status": 200,
+        "ms": 2.1161399999982677
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2718.7440959999803,
+        "diagnostics": {
+          "beats": 2516,
+          "maxBeatGap": 2749.199999988079,
+          "longTasks": [
+            {
+              "start": 313222.10000002384,
+              "duration": 164
+            },
+            {
+              "start": 319215.2000000477,
+              "duration": 1393
+            },
+            {
+              "start": 320608.2000000477,
+              "duration": 164
+            },
+            {
+              "start": 326676.3000000119,
+              "duration": 1651
+            },
+            {
+              "start": 328328.2000000477,
+              "duration": 174
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 209,
+          "Nodes": 644059,
+          "LayoutDuration": 49.97584,
+          "ScriptDuration": 0.662805,
+          "TaskDuration": 105.799962,
+          "JSHeapUsedSize": 13080576,
+          "JSHeapTotalSize": 57573376
+        }
+      },
+      "backend_process": "34274  19296   0.0"
+    },
+    {
+      "elapsed_s": 330.950628452,
+      "cycle": 43,
+      "http": {
+        "status": 200,
+        "ms": 2.0023960000253282
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2361.459765000036,
+        "diagnostics": {
+          "beats": 2576,
+          "maxBeatGap": 2749.199999988079,
+          "longTasks": [
+            {
+              "start": 320608.2000000477,
+              "duration": 164
+            },
+            {
+              "start": 326676.3000000119,
+              "duration": 1651
+            },
+            {
+              "start": 328328.2000000477,
+              "duration": 174
+            },
+            {
+              "start": 334341.7000000477,
+              "duration": 1372
+            },
+            {
+              "start": 335714.3000000119,
+              "duration": 164
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 161,
+          "Nodes": 432444,
+          "LayoutDuration": 50.854059,
+          "ScriptDuration": 0.669302,
+          "TaskDuration": 107.868191,
+          "JSHeapUsedSize": 38125604,
+          "JSHeapTotalSize": 59203584
+        }
+      },
+      "backend_process": "34274  19296   0.0"
+    },
+    {
+      "elapsed_s": 338.322195947,
+      "cycle": 44,
+      "http": {
+        "status": 200,
+        "ms": 1.9889989999937825
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2704.264632000006,
+        "diagnostics": {
+          "beats": 2636,
+          "maxBeatGap": 2749.199999988079,
+          "longTasks": [
+            {
+              "start": 328328.2000000477,
+              "duration": 174
+            },
+            {
+              "start": 334341.7000000477,
+              "duration": 1372
+            },
+            {
+              "start": 335714.3000000119,
+              "duration": 164
+            },
+            {
+              "start": 341756.10000002384,
+              "duration": 1658
+            },
+            {
+              "start": 343414.5,
+              "duration": 178
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 174,
+          "Nodes": 644059,
+          "LayoutDuration": 51.907796,
+          "ScriptDuration": 0.694847,
+          "TaskDuration": 110.117684,
+          "JSHeapUsedSize": 13081344,
+          "JSHeapTotalSize": 57835520
+        }
+      },
+      "backend_process": "34274  19296   0.0"
+    },
+    {
+      "elapsed_s": 346.04730603400003,
+      "cycle": 45,
+      "http": {
+        "status": 200,
+        "ms": 2.0398829999612644
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2434.7481639999896,
+        "diagnostics": {
+          "beats": 2695,
+          "maxBeatGap": 2749.199999988079,
+          "longTasks": [
+            {
+              "start": 335714.3000000119,
+              "duration": 164
+            },
+            {
+              "start": 341756.10000002384,
+              "duration": 1658
+            },
+            {
+              "start": 343414.5,
+              "duration": 178
+            },
+            {
+              "start": 349448.5,
+              "duration": 1435
+            },
+            {
+              "start": 350884.40000003576,
+              "duration": 164
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 161,
+          "Nodes": 432444,
+          "LayoutDuration": 52.836858,
+          "ScriptDuration": 0.701746,
+          "TaskDuration": 112.248752,
+          "JSHeapUsedSize": 38126372,
+          "JSHeapTotalSize": 59465728
+        }
+      },
+      "backend_process": "34274  19304   0.0"
+    },
+    {
+      "elapsed_s": 353.490808886,
+      "cycle": 46,
+      "http": {
+        "status": 200,
+        "ms": 1.362874999991618
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2727.4651819999563,
+        "diagnostics": {
+          "beats": 2754,
+          "maxBeatGap": 2749.199999988079,
+          "longTasks": [
+            {
+              "start": 343414.5,
+              "duration": 178
+            },
+            {
+              "start": 349448.5,
+              "duration": 1435
+            },
+            {
+              "start": 350884.40000003576,
+              "duration": 164
+            },
+            {
+              "start": 356924.3000000119,
+              "duration": 1684
+            },
+            {
+              "start": 358608.8000000119,
+              "duration": 175
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 186,
+          "Nodes": 644059,
+          "LayoutDuration": 53.935689,
+          "ScriptDuration": 0.72698,
+          "TaskDuration": 114.519532,
+          "JSHeapUsedSize": 13082820,
+          "JSHeapTotalSize": 58621952
+        }
+      },
+      "backend_process": "34274  19304   0.0"
+    },
+    {
+      "elapsed_s": 361.237423095,
+      "cycle": 47,
+      "http": {
+        "status": 200,
+        "ms": 1.7820099999662489
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2436.5193769999896,
+        "diagnostics": {
+          "beats": 2813,
+          "maxBeatGap": 2749.199999988079,
+          "longTasks": [
+            {
+              "start": 350884.40000003576,
+              "duration": 164
+            },
+            {
+              "start": 356924.3000000119,
+              "duration": 1684
+            },
+            {
+              "start": 358608.8000000119,
+              "duration": 175
+            },
+            {
+              "start": 364643.2000000477,
+              "duration": 1430
+            },
+            {
+              "start": 366073.3000000119,
+              "duration": 167
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 161,
+          "Nodes": 432444,
+          "LayoutDuration": 54.871498,
+          "ScriptDuration": 0.733349,
+          "TaskDuration": 116.644272,
+          "JSHeapUsedSize": 38127848,
+          "JSHeapTotalSize": 60252160
+        }
+      },
+      "backend_process": "34274  19368   0.0"
+    },
+    {
+      "elapsed_s": 368.68385278,
+      "cycle": 48,
+      "http": {
+        "status": 200,
+        "ms": 1.1743199999909848
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2797.2337869999465,
+        "diagnostics": {
+          "beats": 2873,
+          "maxBeatGap": 2749.199999988079,
+          "longTasks": [
+            {
+              "start": 358608.8000000119,
+              "duration": 175
+            },
+            {
+              "start": 364643.2000000477,
+              "duration": 1430
+            },
+            {
+              "start": 366073.3000000119,
+              "duration": 167
+            },
+            {
+              "start": 372165.90000003576,
+              "duration": 1695
+            },
+            {
+              "start": 373861.3000000119,
+              "duration": 186
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 217,
+          "Nodes": 641037,
+          "LayoutDuration": 55.95282,
+          "ScriptDuration": 0.758236,
+          "TaskDuration": 118.933261,
+          "JSHeapUsedSize": 13083588,
+          "JSHeapTotalSize": 57049088
+        }
+      },
+      "backend_process": "34274  19368   0.0"
+    },
+    {
+      "elapsed_s": 376.49703622,
+      "cycle": 49,
+      "http": {
+        "status": 200,
+        "ms": 1.327551000053063
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2982.8192109999945,
+        "diagnostics": {
+          "beats": 2936,
+          "maxBeatGap": 2749.199999988079,
+          "longTasks": [
+            {
+              "start": 366073.3000000119,
+              "duration": 167
+            },
+            {
+              "start": 372165.90000003576,
+              "duration": 1695
+            },
+            {
+              "start": 373861.3000000119,
+              "duration": 186
+            },
+            {
+              "start": 380244.2000000477,
+              "duration": 1624
+            },
+            {
+              "start": 381869.10000002384,
+              "duration": 177
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 161,
+          "Nodes": 432444,
+          "LayoutDuration": 56.968744,
+          "ScriptDuration": 0.771737,
+          "TaskDuration": 121.409011,
+          "JSHeapUsedSize": 38128616,
+          "JSHeapTotalSize": 58941440
+        }
+      },
+      "backend_process": "34274  19376   0.0"
+    },
+    {
+      "elapsed_s": 384.50304363,
+      "cycle": 50,
+      "http": {
+        "status": 200,
+        "ms": 1.1746360000106506
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 3195.5280229999917,
+        "diagnostics": {
+          "beats": 2997,
+          "maxBeatGap": 2749.199999988079,
+          "longTasks": [
+            {
+              "start": 373861.3000000119,
+              "duration": 186
+            },
+            {
+              "start": 380244.2000000477,
+              "duration": 1624
+            },
+            {
+              "start": 381869.10000002384,
+              "duration": 177
+            },
+            {
+              "start": 388118.8000000119,
+              "duration": 1946
+            },
+            {
+              "start": 390065.10000002384,
+              "duration": 199
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 191,
+          "Nodes": 642559,
+          "LayoutDuration": 58.238718,
+          "ScriptDuration": 0.797679,
+          "TaskDuration": 124.011053,
+          "JSHeapUsedSize": 13084344,
+          "JSHeapTotalSize": 57835520
+        }
+      },
+      "backend_process": "34274  19376   0.0"
+    },
+    {
+      "elapsed_s": 392.719738619,
+      "cycle": 51,
+      "http": {
+        "status": 200,
+        "ms": 2.1209469999885187
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2538.4883569999947,
+        "diagnostics": {
+          "beats": 3056,
+          "maxBeatGap": 2749.199999988079,
+          "longTasks": [
+            {
+              "start": 381869.10000002384,
+              "duration": 177
+            },
+            {
+              "start": 388118.8000000119,
+              "duration": 1946
+            },
+            {
+              "start": 390065.10000002384,
+              "duration": 199
+            },
+            {
+              "start": 396119.8000000119,
+              "duration": 1538
+            },
+            {
+              "start": 397658.2000000477,
+              "duration": 166
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 161,
+          "Nodes": 432444,
+          "LayoutDuration": 59.224677,
+          "ScriptDuration": 0.803984,
+          "TaskDuration": 126.28121,
+          "JSHeapUsedSize": 38129384,
+          "JSHeapTotalSize": 59465728
+        }
+      },
+      "backend_process": "34274  19376   0.0"
+    },
+    {
+      "elapsed_s": 400.269586122,
+      "cycle": 52,
+      "http": {
+        "status": 200,
+        "ms": 1.1619150000042282
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2888.7459159999853,
+        "diagnostics": {
+          "beats": 3116,
+          "maxBeatGap": 2749.199999988079,
+          "longTasks": [
+            {
+              "start": 390065.10000002384,
+              "duration": 199
+            },
+            {
+              "start": 396119.8000000119,
+              "duration": 1538
+            },
+            {
+              "start": 397658.2000000477,
+              "duration": 166
+            },
+            {
+              "start": 403909.60000002384,
+              "duration": 1650
+            },
+            {
+              "start": 405559.60000002384,
+              "duration": 165
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 105,
+          "Nodes": 222401,
+          "LayoutDuration": 60.339148,
+          "ScriptDuration": 0.829129,
+          "TaskDuration": 128.786454,
+          "JSHeapUsedSize": 13085160,
+          "JSHeapTotalSize": 49446912
+        }
+      },
+      "backend_process": "34274  19376   0.0"
+    },
+    {
+      "elapsed_s": 408.172123598,
+      "cycle": 53,
+      "http": {
+        "status": 200,
+        "ms": 1.0208160000038333
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2687.415314999991,
+        "diagnostics": {
+          "beats": 3175,
+          "maxBeatGap": 2749.199999988079,
+          "longTasks": [
+            {
+              "start": 397658.2000000477,
+              "duration": 166
+            },
+            {
+              "start": 403909.60000002384,
+              "duration": 1650
+            },
+            {
+              "start": 405559.60000002384,
+              "duration": 165
+            },
+            {
+              "start": 411563,
+              "duration": 1688
+            },
+            {
+              "start": 413251.7000000477,
+              "duration": 174
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 145,
+          "Nodes": 432444,
+          "LayoutDuration": 61.419267,
+          "ScriptDuration": 0.836433,
+          "TaskDuration": 130.988243,
+          "JSHeapUsedSize": 13085704,
+          "JSHeapTotalSize": 55738368
+        }
+      },
+      "backend_process": "34274  19376   0.0"
+    },
+    {
+      "elapsed_s": 415.88055527899996,
+      "cycle": 54,
+      "http": {
+        "status": 200,
+        "ms": 1.1140989999985322
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2540.395833000017,
+        "diagnostics": {
+          "beats": 3234,
+          "maxBeatGap": 2749.199999988079,
+          "longTasks": [
+            {
+              "start": 405559.60000002384,
+              "duration": 165
+            },
+            {
+              "start": 411563,
+              "duration": 1688
+            },
+            {
+              "start": 413251.7000000477,
+              "duration": 174
+            },
+            {
+              "start": 419276,
+              "duration": 1532
+            },
+            {
+              "start": 420808.2000000477,
+              "duration": 179
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 161,
+          "Nodes": 432450,
+          "LayoutDuration": 62.420123,
+          "ScriptDuration": 0.843028,
+          "TaskDuration": 133.151809,
+          "JSHeapUsedSize": 38107400,
+          "JSHeapTotalSize": 57892864
+        }
+      },
+      "backend_process": "34274  19380   0.0"
+    },
+    {
+      "elapsed_s": 423.43082078199996,
+      "cycle": 55,
+      "http": {
+        "status": 200,
+        "ms": 1.0657960000098683
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2872.951211000036,
+        "diagnostics": {
+          "beats": 3296,
+          "maxBeatGap": 2749.199999988079,
+          "longTasks": [
+            {
+              "start": 413251.7000000477,
+              "duration": 174
+            },
+            {
+              "start": 419276,
+              "duration": 1532
+            },
+            {
+              "start": 420808.2000000477,
+              "duration": 179
+            },
+            {
+              "start": 427054.3000000119,
+              "duration": 1647
+            },
+            {
+              "start": 428701.5,
+              "duration": 168
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 105,
+          "Nodes": 223909,
+          "LayoutDuration": 63.535977,
+          "ScriptDuration": 0.867637,
+          "TaskDuration": 135.635474,
+          "JSHeapUsedSize": 13087544,
+          "JSHeapTotalSize": 53116928
+        }
+      },
+      "backend_process": "34274  19384   0.0"
+    },
+    {
+      "elapsed_s": 431.317707545,
+      "cycle": 56,
+      "http": {
+        "status": 200,
+        "ms": 1.1764390000025742
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 3984.3404969999683,
+        "diagnostics": {
+          "beats": 3355,
+          "maxBeatGap": 3356.699999988079,
+          "longTasks": [
+            {
+              "start": 420808.2000000477,
+              "duration": 179
+            },
+            {
+              "start": 427054.3000000119,
+              "duration": 1647
+            },
+            {
+              "start": 428701.5,
+              "duration": 168
+            },
+            {
+              "start": 434722.90000003576,
+              "duration": 2465
+            },
+            {
+              "start": 437188.3000000119,
+              "duration": 785
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 159,
+          "Nodes": 432444,
+          "LayoutDuration": 65.036072,
+          "ScriptDuration": 0.873948,
+          "TaskDuration": 139.212064,
+          "JSHeapUsedSize": 13101240,
+          "JSHeapTotalSize": 57049088
+        }
+      },
+      "backend_process": "34274  19384   0.0"
+    },
+    {
+      "elapsed_s": 440.44021250099996,
+      "cycle": 57,
+      "http": {
+        "status": 200,
+        "ms": 1.1013610000372864
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2462.687567999994,
+        "diagnostics": {
+          "beats": 3413,
+          "maxBeatGap": 3356.699999988079,
+          "longTasks": [
+            {
+              "start": 428701.5,
+              "duration": 168
+            },
+            {
+              "start": 434722.90000003576,
+              "duration": 2465
+            },
+            {
+              "start": 437188.3000000119,
+              "duration": 785
+            },
+            {
+              "start": 443803.40000003576,
+              "duration": 1491
+            },
+            {
+              "start": 445294.60000002384,
+              "duration": 174
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 161,
+          "Nodes": 432450,
+          "LayoutDuration": 66.037152,
+          "ScriptDuration": 0.880145,
+          "TaskDuration": 141.494841,
+          "JSHeapUsedSize": 38146268,
+          "JSHeapTotalSize": 58941440
+        }
+      },
+      "backend_process": "34274  19384   0.0"
+    },
+    {
+      "elapsed_s": 447.913031821,
+      "cycle": 58,
+      "http": {
+        "status": 200,
+        "ms": 1.0542580000474118
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2706.562375999987,
+        "diagnostics": {
+          "beats": 3473,
+          "maxBeatGap": 3356.699999988079,
+          "longTasks": [
+            {
+              "start": 437188.3000000119,
+              "duration": 785
+            },
+            {
+              "start": 443803.40000003576,
+              "duration": 1491
+            },
+            {
+              "start": 445294.60000002384,
+              "duration": 174
+            },
+            {
+              "start": 451370.3000000119,
+              "duration": 1640
+            },
+            {
+              "start": 453011,
+              "duration": 175
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 166,
+          "Nodes": 644065,
+          "LayoutDuration": 67.081069,
+          "ScriptDuration": 0.905272,
+          "TaskDuration": 143.739389,
+          "JSHeapUsedSize": 13101968,
+          "JSHeapTotalSize": 57311232
+        }
+      },
+      "backend_process": "34274  19392   0.0"
+    },
+    {
+      "elapsed_s": 455.6395826,
+      "cycle": 59,
+      "http": {
+        "status": 200,
+        "ms": 1.7107730000279844
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2494.111261000042,
+        "diagnostics": {
+          "beats": 3532,
+          "maxBeatGap": 3356.699999988079,
+          "longTasks": [
+            {
+              "start": 445294.60000002384,
+              "duration": 174
+            },
+            {
+              "start": 451370.3000000119,
+              "duration": 1640
+            },
+            {
+              "start": 453011,
+              "duration": 175
+            },
+            {
+              "start": 459032.7000000477,
+              "duration": 1495
+            },
+            {
+              "start": 460527.7000000477,
+              "duration": 172
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 161,
+          "Nodes": 432450,
+          "LayoutDuration": 68.065033,
+          "ScriptDuration": 0.911786,
+          "TaskDuration": 145.95885,
+          "JSHeapUsedSize": 38147020,
+          "JSHeapTotalSize": 58941440
+        }
+      },
+      "backend_process": "34274  19396   0.0"
+    },
+    {
+      "elapsed_s": 463.14655112199995,
+      "cycle": 60,
+      "http": {
+        "status": 200,
+        "ms": 1.9404649999924004
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2588.9352720000315,
+        "diagnostics": {
+          "beats": 3591,
+          "maxBeatGap": 3356.699999988079,
+          "longTasks": [
+            {
+              "start": 453011,
+              "duration": 175
+            },
+            {
+              "start": 459032.7000000477,
+              "duration": 1495
+            },
+            {
+              "start": 460527.7000000477,
+              "duration": 172
+            },
+            {
+              "start": 466606.60000002384,
+              "duration": 1528
+            },
+            {
+              "start": 468134.90000003576,
+              "duration": 166
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 217,
+          "Nodes": 644065,
+          "LayoutDuration": 68.993843,
+          "ScriptDuration": 0.937137,
+          "TaskDuration": 148.066348,
+          "JSHeapUsedSize": 13102760,
+          "JSHeapTotalSize": 59146240
+        }
+      },
+      "backend_process": "34274  19400   0.0"
+    },
+    {
+      "elapsed_s": 470.75056582099995,
+      "cycle": 61,
+      "http": {
+        "status": 200,
+        "ms": 1.983315000019502
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2340.4469490000047,
+        "diagnostics": {
+          "beats": 3651,
+          "maxBeatGap": 3356.699999988079,
+          "longTasks": [
+            {
+              "start": 460527.7000000477,
+              "duration": 172
+            },
+            {
+              "start": 466606.60000002384,
+              "duration": 1528
+            },
+            {
+              "start": 468134.90000003576,
+              "duration": 166
+            },
+            {
+              "start": 474126.5,
+              "duration": 1362
+            },
+            {
+              "start": 475488.7000000477,
+              "duration": 168
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 161,
+          "Nodes": 432450,
+          "LayoutDuration": 69.896641,
+          "ScriptDuration": 0.945018,
+          "TaskDuration": 150.128543,
+          "JSHeapUsedSize": 38147788,
+          "JSHeapTotalSize": 60776448
+        }
+      },
+      "backend_process": "34274  19400   0.0"
+    },
+    {
+      "elapsed_s": 478.101667223,
+      "cycle": 62,
+      "http": {
+        "status": 200,
+        "ms": 1.5481399999698624
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2685.1310640000156,
+        "diagnostics": {
+          "beats": 3711,
+          "maxBeatGap": 3356.699999988079,
+          "longTasks": [
+            {
+              "start": 468134.90000003576,
+              "duration": 166
+            },
+            {
+              "start": 474126.5,
+              "duration": 1362
+            },
+            {
+              "start": 475488.7000000477,
+              "duration": 168
+            },
+            {
+              "start": 481575.3000000119,
+              "duration": 1606
+            },
+            {
+              "start": 483181.8000000119,
+              "duration": 171
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 209,
+          "Nodes": 642573,
+          "LayoutDuration": 70.889258,
+          "ScriptDuration": 0.97094,
+          "TaskDuration": 152.328763,
+          "JSHeapUsedSize": 13108760,
+          "JSHeapTotalSize": 56786944
+        }
+      },
+      "backend_process": "34274  19404   0.0"
+    },
+    {
+      "elapsed_s": 485.80196192,
+      "cycle": 63,
+      "http": {
+        "status": 200,
+        "ms": 1.1637340000015683
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2479.1584659999935,
+        "diagnostics": {
+          "beats": 3771,
+          "maxBeatGap": 3356.699999988079,
+          "longTasks": [
+            {
+              "start": 475488.7000000477,
+              "duration": 168
+            },
+            {
+              "start": 481575.3000000119,
+              "duration": 1606
+            },
+            {
+              "start": 483181.8000000119,
+              "duration": 171
+            },
+            {
+              "start": 489227.40000003576,
+              "duration": 1458
+            },
+            {
+              "start": 490685.60000002384,
+              "duration": 161
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 161,
+          "Nodes": 432450,
+          "LayoutDuration": 71.840337,
+          "ScriptDuration": 0.977216,
+          "TaskDuration": 154.4723,
+          "JSHeapUsedSize": 38158232,
+          "JSHeapTotalSize": 58679296
+        }
+      },
+      "backend_process": "34274  19404   0.0"
+    },
+    {
+      "elapsed_s": 493.291460657,
+      "cycle": 64,
+      "http": {
+        "status": 200,
+        "ms": 1.428643999970518
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2772.4860529999714,
+        "diagnostics": {
+          "beats": 3831,
+          "maxBeatGap": 3356.699999988079,
+          "longTasks": [
+            {
+              "start": 483181.8000000119,
+              "duration": 171
+            },
+            {
+              "start": 489227.40000003576,
+              "duration": 1458
+            },
+            {
+              "start": 490685.60000002384,
+              "duration": 161
+            },
+            {
+              "start": 496752.5,
+              "duration": 1703
+            },
+            {
+              "start": 498455.7000000477,
+              "duration": 174
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 173,
+          "Nodes": 644065,
+          "LayoutDuration": 72.921463,
+          "ScriptDuration": 1.002458,
+          "TaskDuration": 156.760372,
+          "JSHeapUsedSize": 13114760,
+          "JSHeapTotalSize": 58097664
+        }
+      },
+      "backend_process": "34274  19404   0.0"
+    },
+    {
+      "elapsed_s": 501.083892117,
+      "cycle": 65,
+      "http": {
+        "status": 200,
+        "ms": 1.2627659999998286
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2357.278193999955,
+        "diagnostics": {
+          "beats": 3890,
+          "maxBeatGap": 3356.699999988079,
+          "longTasks": [
+            {
+              "start": 490685.60000002384,
+              "duration": 161
+            },
+            {
+              "start": 496752.5,
+              "duration": 1703
+            },
+            {
+              "start": 498455.7000000477,
+              "duration": 174
+            },
+            {
+              "start": 504468.3000000119,
+              "duration": 1372
+            },
+            {
+              "start": 505840.5,
+              "duration": 167
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 161,
+          "Nodes": 432450,
+          "LayoutDuration": 73.816138,
+          "ScriptDuration": 1.008898,
+          "TaskDuration": 158.833416,
+          "JSHeapUsedSize": 38159780,
+          "JSHeapTotalSize": 59727872
+        }
+      },
+      "backend_process": "34274  19404   0.0"
+    },
+    {
+      "elapsed_s": 508.45056443799996,
+      "cycle": 66,
+      "http": {
+        "status": 200,
+        "ms": 1.3557889999938197
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2726.055655000033,
+        "diagnostics": {
+          "beats": 3950,
+          "maxBeatGap": 3356.699999988079,
+          "longTasks": [
+            {
+              "start": 498455.7000000477,
+              "duration": 174
+            },
+            {
+              "start": 504468.3000000119,
+              "duration": 1372
+            },
+            {
+              "start": 505840.5,
+              "duration": 167
+            },
+            {
+              "start": 511887.40000003576,
+              "duration": 1678
+            },
+            {
+              "start": 513565.40000003576,
+              "duration": 177
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 203,
+          "Nodes": 644065,
+          "LayoutDuration": 74.904405,
+          "ScriptDuration": 1.0338,
+          "TaskDuration": 161.091023,
+          "JSHeapUsedSize": 13123964,
+          "JSHeapTotalSize": 57835520
+        }
+      },
+      "backend_process": "34274  19404   0.0"
+    },
+    {
+      "elapsed_s": 516.190060477,
+      "cycle": 67,
+      "http": {
+        "status": 200,
+        "ms": 1.1709170000394806
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2732.4441240000306,
+        "diagnostics": {
+          "beats": 4009,
+          "maxBeatGap": 3356.699999988079,
+          "longTasks": [
+            {
+              "start": 505840.5,
+              "duration": 167
+            },
+            {
+              "start": 511887.40000003576,
+              "duration": 1678
+            },
+            {
+              "start": 513565.40000003576,
+              "duration": 177
+            },
+            {
+              "start": 519573.90000003576,
+              "duration": 1711
+            },
+            {
+              "start": 521285.8000000119,
+              "duration": 201
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 161,
+          "Nodes": 432450,
+          "LayoutDuration": 75.911139,
+          "ScriptDuration": 1.040807,
+          "TaskDuration": 163.533318,
+          "JSHeapUsedSize": 38168996,
+          "JSHeapTotalSize": 59465728
+        }
+      },
+      "backend_process": "34274  19408   0.0"
+    },
+    {
+      "elapsed_s": 523.9346271750001,
+      "cycle": 68,
+      "http": {
+        "status": 200,
+        "ms": 1.6527070000302047
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 4493.932395000011,
+        "diagnostics": {
+          "beats": 4075,
+          "maxBeatGap": 3356.699999988079,
+          "longTasks": [
+            {
+              "start": 526888.5,
+              "duration": 91
+            },
+            {
+              "start": 526992.7000000477,
+              "duration": 119
+            },
+            {
+              "start": 528143.4000000358,
+              "duration": 56
+            },
+            {
+              "start": 528824.7000000477,
+              "duration": 2000
+            },
+            {
+              "start": 530825.5,
+              "duration": 169
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 105,
+          "Nodes": 222775,
+          "LayoutDuration": 77.376439,
+          "ScriptDuration": 1.310653,
+          "TaskDuration": 167.634552,
+          "JSHeapUsedSize": 13125308,
+          "JSHeapTotalSize": 49971200
+        }
+      },
+      "backend_process": "34274  19408   0.0"
+    },
+    {
+      "elapsed_s": 533.450524175,
+      "cycle": 69,
+      "http": {
+        "status": 200,
+        "ms": 1.5232489999616519
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2564.0379899999825,
+        "diagnostics": {
+          "beats": 4134,
+          "maxBeatGap": 3356.699999988079,
+          "longTasks": [
+            {
+              "start": 528143.4000000358,
+              "duration": 56
+            },
+            {
+              "start": 528824.7000000477,
+              "duration": 2000
+            },
+            {
+              "start": 530825.5,
+              "duration": 169
+            },
+            {
+              "start": 536814.8000000119,
+              "duration": 1582
+            },
+            {
+              "start": 538397.1000000238,
+              "duration": 183
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 159,
+          "Nodes": 432450,
+          "LayoutDuration": 78.372245,
+          "ScriptDuration": 1.316743,
+          "TaskDuration": 169.716051,
+          "JSHeapUsedSize": 13125704,
+          "JSHeapTotalSize": 55476224
+        }
+      },
+      "backend_process": "34274  19408   0.0"
+    },
+    {
+      "elapsed_s": 541.033897942,
+      "cycle": 70,
+      "http": {
+        "status": 200,
+        "ms": 1.0490119999740273
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2475.143155000056,
+        "diagnostics": {
+          "beats": 4193,
+          "maxBeatGap": 3356.699999988079,
+          "longTasks": [
+            {
+              "start": 530825.5,
+              "duration": 169
+            },
+            {
+              "start": 536814.8000000119,
+              "duration": 1582
+            },
+            {
+              "start": 538397.1000000238,
+              "duration": 183
+            },
+            {
+              "start": 544419.5,
+              "duration": 1485
+            },
+            {
+              "start": 545905.4000000358,
+              "duration": 170
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 161,
+          "Nodes": 432450,
+          "LayoutDuration": 79.365789,
+          "ScriptDuration": 1.323339,
+          "TaskDuration": 171.804765,
+          "JSHeapUsedSize": 38135816,
+          "JSHeapTotalSize": 57892864
+        }
+      },
+      "backend_process": "34274  19408   0.0"
+    },
+    {
+      "elapsed_s": 548.51977772,
+      "cycle": 71,
+      "http": {
+        "status": 200,
+        "ms": 1.4809390000300482
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2823.440143999993,
+        "diagnostics": {
+          "beats": 4255,
+          "maxBeatGap": 3356.699999988079,
+          "longTasks": [
+            {
+              "start": 538397.1000000238,
+              "duration": 183
+            },
+            {
+              "start": 544419.5,
+              "duration": 1485
+            },
+            {
+              "start": 545905.4000000358,
+              "duration": 170
+            },
+            {
+              "start": 552134.1000000238,
+              "duration": 1604
+            },
+            {
+              "start": 553738.5,
+              "duration": 171
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 105,
+          "Nodes": 216296,
+          "LayoutDuration": 80.45048,
+          "ScriptDuration": 1.347201,
+          "TaskDuration": 174.234223,
+          "JSHeapUsedSize": 13130752,
+          "JSHeapTotalSize": 52854784
+        }
+      },
+      "backend_process": "34274  19408   0.0"
+    },
+    {
+      "elapsed_s": 556.361898497,
+      "cycle": 72,
+      "http": {
+        "status": 200,
+        "ms": 1.3560629999265075
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2573.9722530000145,
+        "diagnostics": {
+          "beats": 4315,
+          "maxBeatGap": 3356.699999988079,
+          "longTasks": [
+            {
+              "start": 545905.4000000358,
+              "duration": 170
+            },
+            {
+              "start": 552134.1000000238,
+              "duration": 1604
+            },
+            {
+              "start": 553738.5,
+              "duration": 171
+            },
+            {
+              "start": 559753.5,
+              "duration": 1584
+            },
+            {
+              "start": 561338.2000000477,
+              "duration": 164
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 145,
+          "Nodes": 430933,
+          "LayoutDuration": 81.444378,
+          "ScriptDuration": 1.354188,
+          "TaskDuration": 176.297402,
+          "JSHeapUsedSize": 13131124,
+          "JSHeapTotalSize": 56786944
+        }
+      },
+      "backend_process": "34274  19408   0.0"
+    },
+    {
+      "elapsed_s": 563.9548248919999,
+      "cycle": 73,
+      "http": {
+        "status": 200,
+        "ms": 1.9740250000031665
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2440.899126000004,
+        "diagnostics": {
+          "beats": 4375,
+          "maxBeatGap": 3356.699999988079,
+          "longTasks": [
+            {
+              "start": 553738.5,
+              "duration": 171
+            },
+            {
+              "start": 559753.5,
+              "duration": 1584
+            },
+            {
+              "start": 561338.2000000477,
+              "duration": 164
+            },
+            {
+              "start": 567335.3000000119,
+              "duration": 1459
+            },
+            {
+              "start": 568794.5,
+              "duration": 167
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 161,
+          "Nodes": 432444,
+          "LayoutDuration": 82.434178,
+          "ScriptDuration": 1.360488,
+          "TaskDuration": 178.359365,
+          "JSHeapUsedSize": 38176152,
+          "JSHeapTotalSize": 58679296
+        }
+      },
+      "backend_process": "34274  19452   0.0"
+    },
+    {
+      "elapsed_s": 571.404572329,
+      "cycle": 74,
+      "http": {
+        "status": 200,
+        "ms": 1.731703000026755
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2721.0008910000324,
+        "diagnostics": {
+          "beats": 4435,
+          "maxBeatGap": 3356.699999988079,
+          "longTasks": [
+            {
+              "start": 561338.2000000477,
+              "duration": 164
+            },
+            {
+              "start": 567335.3000000119,
+              "duration": 1459
+            },
+            {
+              "start": 568794.5,
+              "duration": 167
+            },
+            {
+              "start": 574885.2000000477,
+              "duration": 1638
+            },
+            {
+              "start": 576524.1000000238,
+              "duration": 167
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 197,
+          "Nodes": 644059,
+          "LayoutDuration": 83.48003,
+          "ScriptDuration": 1.386691,
+          "TaskDuration": 180.583155,
+          "JSHeapUsedSize": 13131864,
+          "JSHeapTotalSize": 56262656
+        }
+      },
+      "backend_process": "34274  19452   0.0"
+    },
+    {
+      "elapsed_s": 579.144722357,
+      "cycle": 75,
+      "http": {
+        "status": 200,
+        "ms": 1.5923009999096394
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2483.8787839999422,
+        "diagnostics": {
+          "beats": 4493,
+          "maxBeatGap": 3356.699999988079,
+          "longTasks": [
+            {
+              "start": 568794.5,
+              "duration": 167
+            },
+            {
+              "start": 574885.2000000477,
+              "duration": 1638
+            },
+            {
+              "start": 576524.1000000238,
+              "duration": 167
+            },
+            {
+              "start": 582523.2000000477,
+              "duration": 1503
+            },
+            {
+              "start": 584027,
+              "duration": 168
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 161,
+          "Nodes": 432444,
+          "LayoutDuration": 84.476355,
+          "ScriptDuration": 1.393362,
+          "TaskDuration": 182.784913,
+          "JSHeapUsedSize": 38176884,
+          "JSHeapTotalSize": 58679296
+        }
+      },
+      "backend_process": "34274  19452   0.0"
+    },
+    {
+      "elapsed_s": 586.637532989,
+      "cycle": 76,
+      "http": {
+        "status": 200,
+        "ms": 1.4564780000364408
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2576.7575669999933,
+        "diagnostics": {
+          "beats": 4553,
+          "maxBeatGap": 3356.699999988079,
+          "longTasks": [
+            {
+              "start": 576524.1000000238,
+              "duration": 167
+            },
+            {
+              "start": 582523.2000000477,
+              "duration": 1503
+            },
+            {
+              "start": 584027,
+              "duration": 168
+            },
+            {
+              "start": 590100.4000000358,
+              "duration": 1514
+            },
+            {
+              "start": 591615.2000000477,
+              "duration": 165
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 201,
+          "Nodes": 644059,
+          "LayoutDuration": 85.434045,
+          "ScriptDuration": 1.419144,
+          "TaskDuration": 184.868147,
+          "JSHeapUsedSize": 13145372,
+          "JSHeapTotalSize": 57311232
+        }
+      },
+      "backend_process": "34274  20964   0.0"
+    },
+    {
+      "elapsed_s": 594.2285923000001,
+      "cycle": 77,
+      "http": {
+        "status": 200,
+        "ms": 1.9730340000241995
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2435.133114999975,
+        "diagnostics": {
+          "beats": 4612,
+          "maxBeatGap": 3356.699999988079,
+          "longTasks": [
+            {
+              "start": 584027,
+              "duration": 168
+            },
+            {
+              "start": 590100.4000000358,
+              "duration": 1514
+            },
+            {
+              "start": 591615.2000000477,
+              "duration": 165
+            },
+            {
+              "start": 597617.2000000477,
+              "duration": 1441
+            },
+            {
+              "start": 599059.1000000238,
+              "duration": 171
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 161,
+          "Nodes": 432444,
+          "LayoutDuration": 86.383034,
+          "ScriptDuration": 1.425417,
+          "TaskDuration": 187.001974,
+          "JSHeapUsedSize": 38190076,
+          "JSHeapTotalSize": 59203584
+        }
+      },
+      "backend_process": "34274  20964   0.0"
+    },
+    {
+      "elapsed_s": 601.673362494,
+      "cycle": 78,
+      "http": {
+        "status": 200,
+        "ms": 1.1714470000006258
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2615.5302019999363,
+        "diagnostics": {
+          "beats": 4672,
+          "maxBeatGap": 3356.699999988079,
+          "longTasks": [
+            {
+              "start": 591615.2000000477,
+              "duration": 165
+            },
+            {
+              "start": 597617.2000000477,
+              "duration": 1441
+            },
+            {
+              "start": 599059.1000000238,
+              "duration": 171
+            },
+            {
+              "start": 605137.4000000358,
+              "duration": 1553
+            },
+            {
+              "start": 606690.4000000358,
+              "duration": 164
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 192,
+          "Nodes": 642548,
+          "LayoutDuration": 87.352419,
+          "ScriptDuration": 1.450321,
+          "TaskDuration": 189.128927,
+          "JSHeapUsedSize": 13146356,
+          "JSHeapTotalSize": 57311232
+        }
+      },
+      "backend_process": "34274  20964   0.0"
+    },
+    {
+      "elapsed_s": 609.303278984,
+      "cycle": 79,
+      "http": {
+        "status": 200,
+        "ms": 1.3091179999755695
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2412.6361719999695,
+        "diagnostics": {
+          "beats": 4731,
+          "maxBeatGap": 3356.699999988079,
+          "longTasks": [
+            {
+              "start": 599059.1000000238,
+              "duration": 171
+            },
+            {
+              "start": 605137.4000000358,
+              "duration": 1553
+            },
+            {
+              "start": 606690.4000000358,
+              "duration": 164
+            },
+            {
+              "start": 612657.7000000477,
+              "duration": 1457
+            },
+            {
+              "start": 614114.9000000358,
+              "duration": 167
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 161,
+          "Nodes": 432444,
+          "LayoutDuration": 88.343422,
+          "ScriptDuration": 1.456291,
+          "TaskDuration": 191.262499,
+          "JSHeapUsedSize": 38192300,
+          "JSHeapTotalSize": 58941440
+        }
+      },
+      "backend_process": "34274  20964   0.0"
+    },
+    {
+      "elapsed_s": 616.725926762,
+      "cycle": 80,
+      "http": {
+        "status": 200,
+        "ms": 1.5657179999398068
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2580.5453960000305,
+        "diagnostics": {
+          "beats": 4791,
+          "maxBeatGap": 3356.699999988079,
+          "longTasks": [
+            {
+              "start": 606690.4000000358,
+              "duration": 164
+            },
+            {
+              "start": 612657.7000000477,
+              "duration": 1457
+            },
+            {
+              "start": 614114.9000000358,
+              "duration": 167
+            },
+            {
+              "start": 620185.1000000238,
+              "duration": 1520
+            },
+            {
+              "start": 621705.8000000119,
+              "duration": 167
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 201,
+          "Nodes": 642548,
+          "LayoutDuration": 89.307857,
+          "ScriptDuration": 1.481092,
+          "TaskDuration": 193.36419,
+          "JSHeapUsedSize": 13148164,
+          "JSHeapTotalSize": 59146240
+        }
+      },
+      "backend_process": "34274  20964   0.0"
+    },
+    {
+      "elapsed_s": 624.3231744379999,
+      "cycle": 81,
+      "http": {
+        "status": 200,
+        "ms": 1.9352439999347553
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2459.4296310000354,
+        "diagnostics": {
+          "beats": 4850,
+          "maxBeatGap": 3356.699999988079,
+          "longTasks": [
+            {
+              "start": 614114.9000000358,
+              "duration": 167
+            },
+            {
+              "start": 620185.1000000238,
+              "duration": 1520
+            },
+            {
+              "start": 621705.8000000119,
+              "duration": 167
+            },
+            {
+              "start": 627723.5,
+              "duration": 1457
+            },
+            {
+              "start": 629180.9000000358,
+              "duration": 168
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 161,
+          "Nodes": 432444,
+          "LayoutDuration": 90.269952,
+          "ScriptDuration": 1.488111,
+          "TaskDuration": 195.531349,
+          "JSHeapUsedSize": 38196964,
+          "JSHeapTotalSize": 60776448
+        }
+      },
+      "backend_process": "34274  20964   0.0"
+    },
+    {
+      "elapsed_s": 631.7952874069999,
+      "cycle": 82,
+      "http": {
+        "status": 200,
+        "ms": 1.4132489999756217
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2616.612528000027,
+        "diagnostics": {
+          "beats": 4910,
+          "maxBeatGap": 3356.699999988079,
+          "longTasks": [
+            {
+              "start": 621705.8000000119,
+              "duration": 167
+            },
+            {
+              "start": 627723.5,
+              "duration": 1457
+            },
+            {
+              "start": 629180.9000000358,
+              "duration": 168
+            },
+            {
+              "start": 635262,
+              "duration": 1546
+            },
+            {
+              "start": 636808.8000000119,
+              "duration": 169
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 172,
+          "Nodes": 644059,
+          "LayoutDuration": 91.266076,
+          "ScriptDuration": 1.513961,
+          "TaskDuration": 197.667934,
+          "JSHeapUsedSize": 13153144,
+          "JSHeapTotalSize": 57311232
+        }
+      },
+      "backend_process": "34274  20964   0.0"
+    },
+    {
+      "elapsed_s": 639.43089846,
+      "cycle": 83,
+      "http": {
+        "status": 200,
+        "ms": 1.7590240000281483
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2512.2490610000677,
+        "diagnostics": {
+          "beats": 4970,
+          "maxBeatGap": 3356.699999988079,
+          "longTasks": [
+            {
+              "start": 629180.9000000358,
+              "duration": 168
+            },
+            {
+              "start": 635262,
+              "duration": 1546
+            },
+            {
+              "start": 636808.8000000119,
+              "duration": 169
+            },
+            {
+              "start": 642829.3000000119,
+              "duration": 1510
+            },
+            {
+              "start": 644339.5,
+              "duration": 170
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 161,
+          "Nodes": 432444,
+          "LayoutDuration": 92.259711,
+          "ScriptDuration": 1.5205,
+          "TaskDuration": 199.872187,
+          "JSHeapUsedSize": 38198948,
+          "JSHeapTotalSize": 58941440
+        }
+      },
+      "backend_process": "34274  20972   0.0"
+    },
+    {
+      "elapsed_s": 646.957018514,
+      "cycle": 84,
+      "http": {
+        "status": 200,
+        "ms": 1.2541999999666587
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2830.3079529999522,
+        "diagnostics": {
+          "beats": 5032,
+          "maxBeatGap": 3356.699999988079,
+          "longTasks": [
+            {
+              "start": 636808.8000000119,
+              "duration": 169
+            },
+            {
+              "start": 642829.3000000119,
+              "duration": 1510
+            },
+            {
+              "start": 644339.5,
+              "duration": 170
+            },
+            {
+              "start": 650576.2000000477,
+              "duration": 1607
+            },
+            {
+              "start": 652183.3000000119,
+              "duration": 170
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 105,
+          "Nodes": 216296,
+          "LayoutDuration": 93.340367,
+          "ScriptDuration": 1.544637,
+          "TaskDuration": 202.318841,
+          "JSHeapUsedSize": 13161236,
+          "JSHeapTotalSize": 49446912
+        }
+      },
+      "backend_process": "34274  20972   0.0"
+    },
+    {
+      "elapsed_s": 654.80319869,
+      "cycle": 85,
+      "http": {
+        "status": 200,
+        "ms": 1.4654020000016317
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2437.2125409999862,
+        "diagnostics": {
+          "beats": 5091,
+          "maxBeatGap": 3356.699999988079,
+          "longTasks": [
+            {
+              "start": 644339.5,
+              "duration": 170
+            },
+            {
+              "start": 650576.2000000477,
+              "duration": 1607
+            },
+            {
+              "start": 652183.3000000119,
+              "duration": 170
+            },
+            {
+              "start": 658164.3000000119,
+              "duration": 1482
+            },
+            {
+              "start": 659646.7000000477,
+              "duration": 160
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 145,
+          "Nodes": 432444,
+          "LayoutDuration": 94.291612,
+          "ScriptDuration": 1.552515,
+          "TaskDuration": 204.274945,
+          "JSHeapUsedSize": 13161756,
+          "JSHeapTotalSize": 55738368
+        }
+      },
+      "backend_process": "34274  20972   0.0"
+    },
+    {
+      "elapsed_s": 662.2602735359999,
+      "cycle": 86,
+      "http": {
+        "status": 200,
+        "ms": 1.1295379999792203
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2676.0973530000774,
+        "diagnostics": {
+          "beats": 5151,
+          "maxBeatGap": 3356.699999988079,
+          "longTasks": [
+            {
+              "start": 652183.3000000119,
+              "duration": 170
+            },
+            {
+              "start": 658164.3000000119,
+              "duration": 1482
+            },
+            {
+              "start": 659646.7000000477,
+              "duration": 160
+            },
+            {
+              "start": 665696.9000000358,
+              "duration": 1632
+            },
+            {
+              "start": 667329.3000000119,
+              "duration": 173
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 161,
+          "Nodes": 432450,
+          "LayoutDuration": 95.375496,
+          "ScriptDuration": 1.558989,
+          "TaskDuration": 206.526554,
+          "JSHeapUsedSize": 38170164,
+          "JSHeapTotalSize": 57892864
+        }
+      },
+      "backend_process": "34274  20972   0.0"
+    },
+    {
+      "elapsed_s": 669.9472541389999,
+      "cycle": 87,
+      "http": {
+        "status": 200,
+        "ms": 1.1663859999971464
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2761.148484000005,
+        "diagnostics": {
+          "beats": 5210,
+          "maxBeatGap": 3356.699999988079,
+          "longTasks": [
+            {
+              "start": 659646.7000000477,
+              "duration": 160
+            },
+            {
+              "start": 665696.9000000358,
+              "duration": 1632
+            },
+            {
+              "start": 667329.3000000119,
+              "duration": 173
+            },
+            {
+              "start": 673393.9000000358,
+              "duration": 1712
+            },
+            {
+              "start": 675106.8000000119,
+              "duration": 168
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 217,
+          "Nodes": 642554,
+          "LayoutDuration": 96.492632,
+          "ScriptDuration": 1.585149,
+          "TaskDuration": 208.81858,
+          "JSHeapUsedSize": 13163036,
+          "JSHeapTotalSize": 57311232
+        }
+      },
+      "backend_process": "34274  20972   0.0"
+    },
+    {
+      "elapsed_s": 677.723105496,
+      "cycle": 88,
+      "http": {
+        "status": 200,
+        "ms": 1.3253929999191314
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2474.5506199999945,
+        "diagnostics": {
+          "beats": 5269,
+          "maxBeatGap": 3356.699999988079,
+          "longTasks": [
+            {
+              "start": 667329.3000000119,
+              "duration": 173
+            },
+            {
+              "start": 673393.9000000358,
+              "duration": 1712
+            },
+            {
+              "start": 675106.8000000119,
+              "duration": 168
+            },
+            {
+              "start": 681095.7000000477,
+              "duration": 1498
+            },
+            {
+              "start": 682594.1000000238,
+              "duration": 170
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 161,
+          "Nodes": 432450,
+          "LayoutDuration": 97.486953,
+          "ScriptDuration": 1.59132,
+          "TaskDuration": 211.023255,
+          "JSHeapUsedSize": 38208048,
+          "JSHeapTotalSize": 58941440
+        }
+      },
+      "backend_process": "34274  20972   0.0"
+    },
+    {
+      "elapsed_s": 685.210330324,
+      "cycle": 89,
+      "http": {
+        "status": 200,
+        "ms": 1.1271490000654012
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2712.276061999961,
+        "diagnostics": {
+          "beats": 5329,
+          "maxBeatGap": 3356.699999988079,
+          "longTasks": [
+            {
+              "start": 675106.8000000119,
+              "duration": 168
+            },
+            {
+              "start": 681095.7000000477,
+              "duration": 1498
+            },
+            {
+              "start": 682594.1000000238,
+              "duration": 170
+            },
+            {
+              "start": 688679.8000000119,
+              "duration": 1642
+            },
+            {
+              "start": 690321.8000000119,
+              "duration": 167
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 209,
+          "Nodes": 644065,
+          "LayoutDuration": 98.538283,
+          "ScriptDuration": 1.616476,
+          "TaskDuration": 213.249972,
+          "JSHeapUsedSize": 13163792,
+          "JSHeapTotalSize": 57049088
+        }
+      },
+      "backend_process": "34274  20972   0.0"
+    },
+    {
+      "elapsed_s": 692.937536775,
+      "cycle": 90,
+      "http": {
+        "status": 200,
+        "ms": 1.1157270000549033
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2507.378187999944,
+        "diagnostics": {
+          "beats": 5387,
+          "maxBeatGap": 3356.699999988079,
+          "longTasks": [
+            {
+              "start": 682594.1000000238,
+              "duration": 170
+            },
+            {
+              "start": 688679.8000000119,
+              "duration": 1642
+            },
+            {
+              "start": 690321.8000000119,
+              "duration": 167
+            },
+            {
+              "start": 696314.5,
+              "duration": 1523
+            },
+            {
+              "start": 697838.2000000477,
+              "duration": 173
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 161,
+          "Nodes": 432450,
+          "LayoutDuration": 99.544109,
+          "ScriptDuration": 1.622688,
+          "TaskDuration": 215.484341,
+          "JSHeapUsedSize": 38243896,
+          "JSHeapTotalSize": 58941440
+        }
+      },
+      "backend_process": "34274  20976   0.0"
+    },
+    {
+      "elapsed_s": 700.453573955,
+      "cycle": 91,
+      "http": {
+        "status": 200,
+        "ms": 1.3049929999979213
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2706.3482329999097,
+        "diagnostics": {
+          "beats": 5447,
+          "maxBeatGap": 3356.699999988079,
+          "longTasks": [
+            {
+              "start": 690321.8000000119,
+              "duration": 167
+            },
+            {
+              "start": 696314.5,
+              "duration": 1523
+            },
+            {
+              "start": 697838.2000000477,
+              "duration": 173
+            },
+            {
+              "start": 703911.9000000358,
+              "duration": 1646
+            },
+            {
+              "start": 705558.5,
+              "duration": 167
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 217,
+          "Nodes": 642554,
+          "LayoutDuration": 100.600711,
+          "ScriptDuration": 1.647814,
+          "TaskDuration": 217.706342,
+          "JSHeapUsedSize": 13173004,
+          "JSHeapTotalSize": 56524800
+        }
+      },
+      "backend_process": "34274  21000   0.0"
+    },
+    {
+      "elapsed_s": 708.175209375,
+      "cycle": 92,
+      "http": {
+        "status": 200,
+        "ms": 1.17367600009311
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2469.8622960000066,
+        "diagnostics": {
+          "beats": 5506,
+          "maxBeatGap": 3356.699999988079,
+          "longTasks": [
+            {
+              "start": 697838.2000000477,
+              "duration": 173
+            },
+            {
+              "start": 703911.9000000358,
+              "duration": 1646
+            },
+            {
+              "start": 705558.5,
+              "duration": 167
+            },
+            {
+              "start": 711561.9000000358,
+              "duration": 1479
+            },
+            {
+              "start": 713041.2000000477,
+              "duration": 170
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 161,
+          "Nodes": 432450,
+          "LayoutDuration": 101.589952,
+          "ScriptDuration": 1.654162,
+          "TaskDuration": 219.900608,
+          "JSHeapUsedSize": 38221824,
+          "JSHeapTotalSize": 58155008
+        }
+      },
+      "backend_process": "34274  21004   0.0"
+    },
+    {
+      "elapsed_s": 715.655126501,
+      "cycle": 93,
+      "http": {
+        "status": 200,
+        "ms": 1.0696460000472143
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2873.1600529999705,
+        "diagnostics": {
+          "beats": 5565,
+          "maxBeatGap": 3356.699999988079,
+          "longTasks": [
+            {
+              "start": 705558.5,
+              "duration": 167
+            },
+            {
+              "start": 711561.9000000358,
+              "duration": 1479
+            },
+            {
+              "start": 713041.2000000477,
+              "duration": 170
+            },
+            {
+              "start": 719206.1000000238,
+              "duration": 1709
+            },
+            {
+              "start": 720915.4000000358,
+              "duration": 179
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 195,
+          "Nodes": 642554,
+          "LayoutDuration": 102.664649,
+          "ScriptDuration": 1.680482,
+          "TaskDuration": 222.221077,
+          "JSHeapUsedSize": 13177988,
+          "JSHeapTotalSize": 57573376
+        }
+      },
+      "backend_process": "34274  21008   0.0"
+    },
+    {
+      "elapsed_s": 723.543531435,
+      "cycle": 94,
+      "http": {
+        "status": 200,
+        "ms": 1.0451170000014827
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2482.235846000025,
+        "diagnostics": {
+          "beats": 5624,
+          "maxBeatGap": 3356.699999988079,
+          "longTasks": [
+            {
+              "start": 713041.2000000477,
+              "duration": 170
+            },
+            {
+              "start": 719206.1000000238,
+              "duration": 1709
+            },
+            {
+              "start": 720915.4000000358,
+              "duration": 179
+            },
+            {
+              "start": 726944,
+              "duration": 1477
+            },
+            {
+              "start": 728421.4000000358,
+              "duration": 170
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 161,
+          "Nodes": 432450,
+          "LayoutDuration": 103.640458,
+          "ScriptDuration": 1.687054,
+          "TaskDuration": 224.432174,
+          "JSHeapUsedSize": 38249948,
+          "JSHeapTotalSize": 59203584
+        }
+      },
+      "backend_process": "34274  21008   0.0"
+    },
+    {
+      "elapsed_s": 731.0361596920001,
+      "cycle": 95,
+      "http": {
+        "status": 200,
+        "ms": 1.6952439999440685
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2679.323515999946,
+        "diagnostics": {
+          "beats": 5684,
+          "maxBeatGap": 3356.699999988079,
+          "longTasks": [
+            {
+              "start": 720915.4000000358,
+              "duration": 179
+            },
+            {
+              "start": 726944,
+              "duration": 1477
+            },
+            {
+              "start": 728421.4000000358,
+              "duration": 170
+            },
+            {
+              "start": 734497.3000000119,
+              "duration": 1615
+            },
+            {
+              "start": 736112.9000000358,
+              "duration": 169
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 217,
+          "Nodes": 644065,
+          "LayoutDuration": 104.653333,
+          "ScriptDuration": 1.712199,
+          "TaskDuration": 226.627549,
+          "JSHeapUsedSize": 13178768,
+          "JSHeapTotalSize": 57573376
+        }
+      },
+      "backend_process": "34274  21008   0.0"
+    },
+    {
+      "elapsed_s": 738.730405395,
+      "cycle": 96,
+      "http": {
+        "status": 200,
+        "ms": 1.2183120000408962
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2494.0388549999334,
+        "diagnostics": {
+          "beats": 5744,
+          "maxBeatGap": 3356.699999988079,
+          "longTasks": [
+            {
+              "start": 728421.4000000358,
+              "duration": 170
+            },
+            {
+              "start": 734497.3000000119,
+              "duration": 1615
+            },
+            {
+              "start": 736112.9000000358,
+              "duration": 169
+            },
+            {
+              "start": 742127.9000000358,
+              "duration": 1493
+            },
+            {
+              "start": 743621.6000000238,
+              "duration": 169
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 161,
+          "Nodes": 432450,
+          "LayoutDuration": 105.64093,
+          "ScriptDuration": 1.718566,
+          "TaskDuration": 228.827015,
+          "JSHeapUsedSize": 38227652,
+          "JSHeapTotalSize": 59203584
+        }
+      },
+      "backend_process": "34274  21008   0.0"
+    },
+    {
+      "elapsed_s": 746.236111846,
+      "cycle": 97,
+      "http": {
+        "status": 200,
+        "ms": 1.8050509999739006
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2624.4002930000424,
+        "diagnostics": {
+          "beats": 5804,
+          "maxBeatGap": 3356.699999988079,
+          "longTasks": [
+            {
+              "start": 736112.9000000358,
+              "duration": 169
+            },
+            {
+              "start": 742127.9000000358,
+              "duration": 1493
+            },
+            {
+              "start": 743621.6000000238,
+              "duration": 169
+            },
+            {
+              "start": 749716.3000000119,
+              "duration": 1545
+            },
+            {
+              "start": 751261.8000000119,
+              "duration": 165
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 165,
+          "Nodes": 642554,
+          "LayoutDuration": 106.617026,
+          "ScriptDuration": 1.744911,
+          "TaskDuration": 230.959487,
+          "JSHeapUsedSize": 13183404,
+          "JSHeapTotalSize": 56786944
+        }
+      },
+      "backend_process": "34274  21008   0.0"
+    },
+    {
+      "elapsed_s": 753.8814146369999,
+      "cycle": 98,
+      "http": {
+        "status": 200,
+        "ms": 1.801071000052616
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2455.667218000046,
+        "diagnostics": {
+          "beats": 5863,
+          "maxBeatGap": 3356.699999988079,
+          "longTasks": [
+            {
+              "start": 743621.6000000238,
+              "duration": 169
+            },
+            {
+              "start": 749716.3000000119,
+              "duration": 1545
+            },
+            {
+              "start": 751261.8000000119,
+              "duration": 165
+            },
+            {
+              "start": 757243,
+              "duration": 1487
+            },
+            {
+              "start": 758730.5,
+              "duration": 172
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 161,
+          "Nodes": 432450,
+          "LayoutDuration": 107.61549,
+          "ScriptDuration": 1.751389,
+          "TaskDuration": 233.146403,
+          "JSHeapUsedSize": 38255368,
+          "JSHeapTotalSize": 58941440
+        }
+      },
+      "backend_process": "34274  21008   0.0"
+    },
+    {
+      "elapsed_s": 761.346627888,
+      "cycle": 99,
+      "http": {
+        "status": 200,
+        "ms": 1.3590669999830425
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2857.743920000037,
+        "diagnostics": {
+          "beats": 5925,
+          "maxBeatGap": 3356.699999988079,
+          "longTasks": [
+            {
+              "start": 751261.8000000119,
+              "duration": 165
+            },
+            {
+              "start": 757243,
+              "duration": 1487
+            },
+            {
+              "start": 758730.5,
+              "duration": 172
+            },
+            {
+              "start": 765045.2000000477,
+              "duration": 1556
+            },
+            {
+              "start": 766601.9000000358,
+              "duration": 168
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 105,
+          "Nodes": 223910,
+          "LayoutDuration": 108.668174,
+          "ScriptDuration": 1.776087,
+          "TaskDuration": 235.543708,
+          "JSHeapUsedSize": 13184072,
+          "JSHeapTotalSize": 49446912
+        }
+      },
+      "backend_process": "34274  21008   0.0"
+    },
+    {
+      "elapsed_s": 769.220472005,
+      "cycle": 100,
+      "http": {
+        "status": 200,
+        "ms": 1.7879649999085814
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2514.809159999946,
+        "diagnostics": {
+          "beats": 5984,
+          "maxBeatGap": 3356.699999988079,
+          "longTasks": [
+            {
+              "start": 758730.5,
+              "duration": 172
+            },
+            {
+              "start": 765045.2000000477,
+              "duration": 1556
+            },
+            {
+              "start": 766601.9000000358,
+              "duration": 168
+            },
+            {
+              "start": 772604.9000000358,
+              "duration": 1534
+            },
+            {
+              "start": 774139.4000000358,
+              "duration": 162
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 145,
+          "Nodes": 432444,
+          "LayoutDuration": 109.626691,
+          "ScriptDuration": 1.782529,
+          "TaskDuration": 237.551382,
+          "JSHeapUsedSize": 13184928,
+          "JSHeapTotalSize": 55214080
+        }
+      },
+      "backend_process": "34274  21032   0.0"
+    },
+    {
+      "elapsed_s": 776.750577799,
+      "cycle": 101,
+      "http": {
+        "status": 200,
+        "ms": 1.8763959999196231
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2475.851948000025,
+        "diagnostics": {
+          "beats": 6044,
+          "maxBeatGap": 3356.699999988079,
+          "longTasks": [
+            {
+              "start": 766601.9000000358,
+              "duration": 168
+            },
+            {
+              "start": 772604.9000000358,
+              "duration": 1534
+            },
+            {
+              "start": 774139.4000000358,
+              "duration": 162
+            },
+            {
+              "start": 780143.1000000238,
+              "duration": 1477
+            },
+            {
+              "start": 781620.6000000238,
+              "duration": 172
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 161,
+          "Nodes": 432444,
+          "LayoutDuration": 110.604401,
+          "ScriptDuration": 1.788636,
+          "TaskDuration": 239.639094,
+          "JSHeapUsedSize": 38233096,
+          "JSHeapTotalSize": 57630720
+        }
+      },
+      "backend_process": "34274  21032   0.0"
+    },
+    {
+      "elapsed_s": 784.235974529,
+      "cycle": 102,
+      "http": {
+        "status": 200,
+        "ms": 2.187558999983594
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2523.1832530000247,
+        "diagnostics": {
+          "beats": 6104,
+          "maxBeatGap": 3356.699999988079,
+          "longTasks": [
+            {
+              "start": 774139.4000000358,
+              "duration": 162
+            },
+            {
+              "start": 780143.1000000238,
+              "duration": 1477
+            },
+            {
+              "start": 781620.6000000238,
+              "duration": 172
+            },
+            {
+              "start": 787695.2000000477,
+              "duration": 1467
+            },
+            {
+              "start": 789163.1000000238,
+              "duration": 162
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 195,
+          "Nodes": 644059,
+          "LayoutDuration": 111.521122,
+          "ScriptDuration": 1.813957,
+          "TaskDuration": 241.67903,
+          "JSHeapUsedSize": 13199476,
+          "JSHeapTotalSize": 57311232
+        }
+      },
+      "backend_process": "34274  21036   0.0"
+    },
+    {
+      "elapsed_s": 791.7785378440001,
+      "cycle": 103,
+      "http": {
+        "status": 200,
+        "ms": 1.735690000001341
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2424.728126999922,
+        "diagnostics": {
+          "beats": 6163,
+          "maxBeatGap": 3356.699999988079,
+          "longTasks": [
+            {
+              "start": 781620.6000000238,
+              "duration": 172
+            },
+            {
+              "start": 787695.2000000477,
+              "duration": 1467
+            },
+            {
+              "start": 789163.1000000238,
+              "duration": 162
+            },
+            {
+              "start": 795164.6000000238,
+              "duration": 1436
+            },
+            {
+              "start": 796600.9000000358,
+              "duration": 168
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 161,
+          "Nodes": 432444,
+          "LayoutDuration": 112.457598,
+          "ScriptDuration": 1.820464,
+          "TaskDuration": 243.799305,
+          "JSHeapUsedSize": 38244500,
+          "JSHeapTotalSize": 58941440
+        }
+      },
+      "backend_process": "34274  21036   0.0"
+    },
+    {
+      "elapsed_s": 799.213952203,
+      "cycle": 104,
+      "http": {
+        "status": 200,
+        "ms": 1.8433169999625534
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2662.6018460000632,
+        "diagnostics": {
+          "beats": 6223,
+          "maxBeatGap": 3356.699999988079,
+          "longTasks": [
+            {
+              "start": 789163.1000000238,
+              "duration": 162
+            },
+            {
+              "start": 795164.6000000238,
+              "duration": 1436
+            },
+            {
+              "start": 796600.9000000358,
+              "duration": 168
+            },
+            {
+              "start": 802660.9000000358,
+              "duration": 1616
+            },
+            {
+              "start": 804277.6000000238,
+              "duration": 165
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 202,
+          "Nodes": 642548,
+          "LayoutDuration": 113.460589,
+          "ScriptDuration": 1.845447,
+          "TaskDuration": 245.983735,
+          "JSHeapUsedSize": 13200928,
+          "JSHeapTotalSize": 58884096
+        }
+      },
+      "backend_process": "34274  21044   0.0"
+    },
+    {
+      "elapsed_s": 806.8930043649999,
+      "cycle": 105,
+      "http": {
+        "status": 200,
+        "ms": 1.0017009999137372
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2540.4233020000393,
+        "diagnostics": {
+          "beats": 6283,
+          "maxBeatGap": 3356.699999988079,
+          "longTasks": [
+            {
+              "start": 796600.9000000358,
+              "duration": 168
+            },
+            {
+              "start": 802660.9000000358,
+              "duration": 1616
+            },
+            {
+              "start": 804277.6000000238,
+              "duration": 165
+            },
+            {
+              "start": 810422.5,
+              "duration": 1414
+            },
+            {
+              "start": 811836.6000000238,
+              "duration": 163
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 161,
+          "Nodes": 432444,
+          "LayoutDuration": 114.402281,
+          "ScriptDuration": 1.851725,
+          "TaskDuration": 248.088701,
+          "JSHeapUsedSize": 38245960,
+          "JSHeapTotalSize": 60514304
+        }
+      },
+      "backend_process": "34274  21044   0.0"
+    },
+    {
+      "elapsed_s": 814.445933769,
+      "cycle": 106,
+      "http": {
+        "status": 200,
+        "ms": 1.6993699999293312
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 3461.0258140000515,
+        "diagnostics": {
+          "beats": 6344,
+          "maxBeatGap": 3356.699999988079,
+          "longTasks": [
+            {
+              "start": 804277.6000000238,
+              "duration": 165
+            },
+            {
+              "start": 810422.5,
+              "duration": 1414
+            },
+            {
+              "start": 811836.6000000238,
+              "duration": 163
+            },
+            {
+              "start": 817939.7000000477,
+              "duration": 2299
+            },
+            {
+              "start": 820238.9000000358,
+              "duration": 224
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 217,
+          "Nodes": 641037,
+          "LayoutDuration": 115.974395,
+          "ScriptDuration": 1.877414,
+          "TaskDuration": 251.02879,
+          "JSHeapUsedSize": 13201696,
+          "JSHeapTotalSize": 57049088
+        }
+      },
+      "backend_process": "34274  19508   0.0"
+    },
+    {
+      "elapsed_s": 822.9533482109999,
+      "cycle": 107,
+      "http": {
+        "status": 200,
+        "ms": 2.6403779999818653
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2562.6480499999598,
+        "diagnostics": {
+          "beats": 6404,
+          "maxBeatGap": 3356.699999988079,
+          "longTasks": [
+            {
+              "start": 811836.6000000238,
+              "duration": 163
+            },
+            {
+              "start": 817939.7000000477,
+              "duration": 2299
+            },
+            {
+              "start": 820238.9000000358,
+              "duration": 224
+            },
+            {
+              "start": 826409.1000000238,
+              "duration": 1511
+            },
+            {
+              "start": 827920.7000000477,
+              "duration": 161
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 161,
+          "Nodes": 432444,
+          "LayoutDuration": 116.968875,
+          "ScriptDuration": 1.884586,
+          "TaskDuration": 254.136308,
+          "JSHeapUsedSize": 38246728,
+          "JSHeapTotalSize": 58679296
+        }
+      },
+      "backend_process": "34274  19184   0.0"
+    },
+    {
+      "elapsed_s": 830.526088596,
+      "cycle": 108,
+      "http": {
+        "status": 200,
+        "ms": 1.7873319999780506
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2871.5085510000354,
+        "diagnostics": {
+          "beats": 6465,
+          "maxBeatGap": 3356.699999988079,
+          "longTasks": [
+            {
+              "start": 820238.9000000358,
+              "duration": 224
+            },
+            {
+              "start": 826409.1000000238,
+              "duration": 1511
+            },
+            {
+              "start": 827920.7000000477,
+              "duration": 161
+            },
+            {
+              "start": 834051.6000000238,
+              "duration": 1735
+            },
+            {
+              "start": 835787,
+              "duration": 176
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 209,
+          "Nodes": 644059,
+          "LayoutDuration": 118.060062,
+          "ScriptDuration": 1.911472,
+          "TaskDuration": 256.455565,
+          "JSHeapUsedSize": 13202560,
+          "JSHeapTotalSize": 57573376
+        }
+      },
+      "backend_process": "34274  19288   0.0"
+    },
+    {
+      "elapsed_s": 838.4162243510001,
+      "cycle": 109,
+      "http": {
+        "status": 200,
+        "ms": 1.2877709999447688
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2688.0229189998936,
+        "diagnostics": {
+          "beats": 6525,
+          "maxBeatGap": 3356.699999988079,
+          "longTasks": [
+            {
+              "start": 827920.7000000477,
+              "duration": 161
+            },
+            {
+              "start": 834051.6000000238,
+              "duration": 1735
+            },
+            {
+              "start": 835787,
+              "duration": 176
+            },
+            {
+              "start": 841891,
+              "duration": 1597
+            },
+            {
+              "start": 843488.1000000238,
+              "duration": 182
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 161,
+          "Nodes": 432444,
+          "LayoutDuration": 119.119045,
+          "ScriptDuration": 1.918493,
+          "TaskDuration": 258.821497,
+          "JSHeapUsedSize": 38247580,
+          "JSHeapTotalSize": 59203584
+        }
+      },
+      "backend_process": "34274  17376   0.0"
+    },
+    {
+      "elapsed_s": 846.114324132,
+      "cycle": 110,
+      "http": {
+        "status": 200,
+        "ms": 1.0808109999634326
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2804.820416999981,
+        "diagnostics": {
+          "beats": 6585,
+          "maxBeatGap": 3356.699999988079,
+          "longTasks": [
+            {
+              "start": 835787,
+              "duration": 176
+            },
+            {
+              "start": 841891,
+              "duration": 1597
+            },
+            {
+              "start": 843488.1000000238,
+              "duration": 182
+            },
+            {
+              "start": 849571.2000000477,
+              "duration": 1736
+            },
+            {
+              "start": 851307.8000000119,
+              "duration": 177
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 217,
+          "Nodes": 644059,
+          "LayoutDuration": 120.210844,
+          "ScriptDuration": 1.942636,
+          "TaskDuration": 261.138946,
+          "JSHeapUsedSize": 13204792,
+          "JSHeapTotalSize": 59932672
+        }
+      },
+      "backend_process": "34274  17516   0.0"
+    },
+    {
+      "elapsed_s": 853.9339105419999,
+      "cycle": 111,
+      "http": {
+        "status": 200,
+        "ms": 1.6183870000531897
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2674.9578319999855,
+        "diagnostics": {
+          "beats": 6644,
+          "maxBeatGap": 3356.699999988079,
+          "longTasks": [
+            {
+              "start": 843488.1000000238,
+              "duration": 182
+            },
+            {
+              "start": 849571.2000000477,
+              "duration": 1736
+            },
+            {
+              "start": 851307.8000000119,
+              "duration": 177
+            },
+            {
+              "start": 857395.6000000238,
+              "duration": 1606
+            },
+            {
+              "start": 859001.6000000238,
+              "duration": 173
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 161,
+          "Nodes": 432444,
+          "LayoutDuration": 121.281986,
+          "ScriptDuration": 1.949091,
+          "TaskDuration": 263.480219,
+          "JSHeapUsedSize": 38248384,
+          "JSHeapTotalSize": 61562880
+        }
+      },
+      "backend_process": "34274  18056   0.0"
+    },
+    {
+      "elapsed_s": 861.6208051399999,
+      "cycle": 112,
+      "http": {
+        "status": 200,
+        "ms": 1.3911549999611452
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2947.9570650000824,
+        "diagnostics": {
+          "beats": 6704,
+          "maxBeatGap": 3356.699999988079,
+          "longTasks": [
+            {
+              "start": 851307.8000000119,
+              "duration": 177
+            },
+            {
+              "start": 857395.6000000238,
+              "duration": 1606
+            },
+            {
+              "start": 859001.6000000238,
+              "duration": 173
+            },
+            {
+              "start": 865088.6000000238,
+              "duration": 1857
+            },
+            {
+              "start": 866946.5,
+              "duration": 188
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 215,
+          "Nodes": 644059,
+          "LayoutDuration": 122.507745,
+          "ScriptDuration": 1.971387,
+          "TaskDuration": 265.932891,
+          "JSHeapUsedSize": 13204644,
+          "JSHeapTotalSize": 56786944
+        }
+      },
+      "backend_process": "34274  17752   0.0"
+    },
+    {
+      "elapsed_s": 869.583882311,
+      "cycle": 113,
+      "http": {
+        "status": 200,
+        "ms": 1.2344860000303015
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2375.9966179999756,
+        "diagnostics": {
+          "beats": 6763,
+          "maxBeatGap": 3356.699999988079,
+          "longTasks": [
+            {
+              "start": 859001.6000000238,
+              "duration": 173
+            },
+            {
+              "start": 865088.6000000238,
+              "duration": 1857
+            },
+            {
+              "start": 866946.5,
+              "duration": 188
+            },
+            {
+              "start": 872950.1000000238,
+              "duration": 1411
+            },
+            {
+              "start": 874361.4000000358,
+              "duration": 164
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 161,
+          "Nodes": 432444,
+          "LayoutDuration": 123.44817,
+          "ScriptDuration": 1.97991,
+          "TaskDuration": 268.055958,
+          "JSHeapUsedSize": 38249676,
+          "JSHeapTotalSize": 58941440
+        }
+      },
+      "backend_process": "34274  18436   0.0"
+    },
+    {
+      "elapsed_s": 876.969493579,
+      "cycle": 114,
+      "http": {
+        "status": 200,
+        "ms": 1.191389000043273
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2749.6310779999476,
+        "diagnostics": {
+          "beats": 6821,
+          "maxBeatGap": 3356.699999988079,
+          "longTasks": [
+            {
+              "start": 866946.5,
+              "duration": 188
+            },
+            {
+              "start": 872950.1000000238,
+              "duration": 1411
+            },
+            {
+              "start": 874361.4000000358,
+              "duration": 164
+            },
+            {
+              "start": 880419.9000000358,
+              "duration": 1686
+            },
+            {
+              "start": 882106.2000000477,
+              "duration": 179
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 178,
+          "Nodes": 644059,
+          "LayoutDuration": 124.527426,
+          "ScriptDuration": 2.003784,
+          "TaskDuration": 270.332048,
+          "JSHeapUsedSize": 13205412,
+          "JSHeapTotalSize": 57835520
+        }
+      },
+      "backend_process": "34274  18520   0.0"
+    },
+    {
+      "elapsed_s": 884.739744651,
+      "cycle": 115,
+      "http": {
+        "status": 200,
+        "ms": 1.8203450000146404
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2402.305827999953,
+        "diagnostics": {
+          "beats": 6879,
+          "maxBeatGap": 3356.699999988079,
+          "longTasks": [
+            {
+              "start": 874361.4000000358,
+              "duration": 164
+            },
+            {
+              "start": 880419.9000000358,
+              "duration": 1686
+            },
+            {
+              "start": 882106.2000000477,
+              "duration": 179
+            },
+            {
+              "start": 888111,
+              "duration": 1430
+            },
+            {
+              "start": 889541.6000000238,
+              "duration": 166
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 161,
+          "Nodes": 432444,
+          "LayoutDuration": 125.45416,
+          "ScriptDuration": 2.010106,
+          "TaskDuration": 272.464067,
+          "JSHeapUsedSize": 38250424,
+          "JSHeapTotalSize": 59465728
+        }
+      },
+      "backend_process": "34274  18528   0.0"
+    },
+    {
+      "elapsed_s": 892.15155885,
+      "cycle": 116,
+      "http": {
+        "status": 200,
+        "ms": 1.9919020000379533
+      },
+      "mcp_status": "awaiting_user",
+      "browser": {
+        "ms": 2737.3714779999573,
+        "diagnostics": {
+          "beats": 6941,
+          "maxBeatGap": 3356.699999988079,
+          "longTasks": [
+            {
+              "start": 882106.2000000477,
+              "duration": 179
+            },
+            {
+              "start": 888111,
+              "duration": 1430
+            },
+            {
+              "start": 889541.6000000238,
+              "duration": 166
+            },
+            {
+              "start": 895751.8000000119,
+              "duration": 1538
+            },
+            {
+              "start": 897289.8000000119,
+              "duration": 165
+            }
+          ]
+        },
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 105,
+          "Nodes": 222402,
+          "LayoutDuration": 126.487772,
+          "ScriptDuration": 2.033909,
+          "TaskDuration": 274.835909,
+          "JSHeapUsedSize": 13206228,
+          "JSHeapTotalSize": 49184768
+        }
+      },
+      "backend_process": "34274  18568   0.0"
+    },
+    {
+      "elapsed_s": 899.903569853,
+      "cycle": 117,
+      "http": {
+        "error": "fetch failed",
+        "ms": 2.931658999994397
+      },
+      "mcp_status": "expired",
+      "browser": {
+        "error": "page.waitForFunction: Timeout 10000ms exceeded."
+      },
+      "main_thread_probe": {
+        "now": 912784.3000000119,
+        "beats": 7094
+      },
+      "backend_process": "34274  18572   0.0"
+    }
+  ],
+  "errors": [
+    {
+      "route": "submit",
+      "failure": {
+        "errorText": "net::ERR_ABORTED"
+      }
+    },
+    {
+      "route": "submit",
+      "failure": {
+        "errorText": "net::ERR_ABORTED"
+      }
+    },
+    {
+      "route": "browse",
+      "failure": {
+        "errorText": "net::ERR_CONNECTION_REFUSED"
+      }
+    }
+  ],
+  "read_only": true
+}

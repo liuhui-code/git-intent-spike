@@ -67,6 +67,17 @@ try {
   await page.getByRole('button', { name: '使用 AI 提案', exact: true }).click();
   assert.equal(await page.getByRole('textbox', { name: '最终合并结果' }).inputValue(), 'local and incoming greeting\n');
   await page.getByRole('button', { name: '确认此文件的结果', exact: true }).click();
+  await page.context().setOffline(true);
+  await page.evaluate(()=>panelLifecycle.start({...payload.result,expires_at:new Date(Date.now()+100).toISOString()}));
+  await page.waitForFunction(()=>!document.querySelector('#error').hidden&&document.querySelector('#error').textContent.includes('连接'));
+  assert.equal(await page.getByRole('textbox',{name:'最终合并结果'}).inputValue(),'local and incoming greeting\n');
+  assert.equal(await page.getByRole('button',{name:'保存已确认结果，返回 AI'}).isDisabled(),true);
+  assert.equal(git(fixture.worktree,'ls-files','--stage','-z'),originalIndex);
+  await page.context().setOffline(false);
+  await page.evaluate(()=>window.dispatchEvent(new Event('focus')));
+  await page.waitForFunction(()=>document.querySelector('#error').hidden);
+  assert.equal(await page.getByRole('button',{name:'保存已确认结果，返回 AI'}).isDisabled(),false);
+  checks.push({name:'connection loss preserves confirmed merge draft and index, disables saving, and recovers without automatic save',result:'pass'});
   await page.screenshot({ animations: 'disabled', path: join(evidence, 'screenshots', 'conflicts-desktop.png'), fullPage: true });
   await page.setViewportSize({ width: 320, height: 900 }); await noOverflow(page);
   await page.screenshot({ animations: 'disabled', path: join(evidence, 'screenshots', 'conflicts-mobile.png'), fullPage: true });

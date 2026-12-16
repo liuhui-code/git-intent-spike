@@ -133,3 +133,9 @@ ADR-0008 收缩 UI-001 工作台形态。FL-016 / AC-20 是当时版本的历史
 | ID | 功能与边界 | 状态 | 验收 | 证据 |
 | --- | --- | --- | --- | --- |
 | FL-023 | 历史/本地改动/评论与冲突面板统一石墨灰暗色；差异、选择、焦点、禁用、提示与原生输入框同步配色；保留现有布局与操作 | verified（macOS fixture/stdio/Chromium）；Windows 仅交叉构建 | AC-27 | [UI-005](design/UI-005.md)、[暗色证据](spike/evidence/dark-theme/README.md)；无 Windows 原生或人工可访问性验收 |
+
+## 面板性能与持续交互（2026-12-16）
+
+| ID | 功能与边界 | 状态 | 验收 | 证据 |
+| --- | --- | --- | --- | --- |
+| FL-024 | 折叠相同行按需生成、分批展开与过时导航取消；首次详情一次读取；活动续期、空闲到期；断连/超时提示与本页草稿保留；只读内容身份与保存前核验保持 | verified（macOS fixture/Chromium 性能与 16 分钟持续交互）；Windows 仅交叉构建 | AC-28 | [测量与现场证据](spike/evidence/panel-performance/README.md) |

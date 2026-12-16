@@ -1,0 +1,87 @@
+[
+  {
+    "argv": [
+      "/private/tmp/asd-v2-default-tools-20261213/toolchain/go/bin/go",
+      "test",
+      "-race",
+      "-count=1",
+      "./..."
+    ],
+    "cwd": "/Users/liuhui/Documents/code/git-intent-spike",
+    "env_overrides": {
+      "GOCACHE": "/private/tmp/git-intent-go-cache"
+    },
+    "exit_code": 0,
+    "log": "go-test-race.txt",
+    "log_modified_at": "2026-12-16T08:49:21.911393+00:00"
+  },
+  {
+    "argv": [
+      "/private/tmp/asd-v2-default-tools-20261213/toolchain/go/bin/go",
+      "vet",
+      "./..."
+    ],
+    "cwd": "/Users/liuhui/Documents/code/git-intent-spike",
+    "env_overrides": {
+      "GOCACHE": "/private/tmp/git-intent-go-cache"
+    },
+    "exit_code": 0,
+    "log": "go-vet.txt",
+    "log_modified_at": "2026-12-16T08:49:21.912467+00:00"
+  },
+  {
+    "argv": [
+      "/private/tmp/asd-v2-default-tools-20261213/toolchain/go/bin/go",
+      "test",
+      "-count=1",
+      "-v",
+      "./cmd/git-intent",
+      "-run",
+      "TestPanelActivity|TestFirstDetail|TestHistoryHTTPAuthCloseAndExpiry|TestVisualScopeAndListenerLifecycle"
+    ],
+    "cwd": "/Users/liuhui/Documents/code/git-intent-spike",
+    "env_overrides": {
+      "GOCACHE": "/private/tmp/git-intent-go-cache"
+    },
+    "exit_code": 0,
+    "log": "targeted-tests.txt",
+    "log_modified_at": "2026-12-16T08:49:21.913110+00:00"
+  },
+  {
+    "argv": [
+      "/private/tmp/asd-v2-default-tools-20261213/toolchain/go/bin/go",
+      "build",
+      "-o",
+      "output/panel-perf/final3-windows-amd64.exe",
+      "./cmd/git-intent"
+    ],
+    "cwd": "/Users/liuhui/Documents/code/git-intent-spike",
+    "env_overrides": {
+      "GOCACHE": "/private/tmp/git-intent-go-cache",
+      "GOOS": "windows",
+      "GOARCH": "amd64"
+    },
+    "exit_code": 0,
+    "log": "windows-build.txt",
+    "log_modified_at": "2026-12-16T08:54:13.793864+00:00",
+    "binary_sha256": "305d2d9f946e55215e615994162538e466d727e8c78de94269d957e810531325"
+  },
+  {
+    "argv": [
+      "node",
+      "demo/panel-performance.mjs",
+      "--cli",
+      "output/panel-perf/final2",
+      "--evidence",
+      "output/playwright/panel-performance/final-soak",
+      "--seconds",
+      "960",
+      "--regressions",
+      "yes"
+    ],
+    "exit_code": 0,
+    "binary_sha256": "d5ac3ba561cd8cf1a220102d14f98477b68c8059eec85e2138a69ddf3587a2d3",
+    "measurement": "after-continuous.json",
+    "completed": true
+  }
+]
