@@ -1,0 +1,156 @@
+{
+  "time": "2026-12-17T02:12:52.152Z",
+  "platform": "darwin/x64",
+  "os_release": "25.6.0",
+  "binary": "/Users/liuhui/Documents/code/git-intent-spike/output/playwright/local-navigation/pre-790d19f",
+  "binary_sha256": "3130685a9bae7df6daf2fb538d2e2765c66026f1a29feb1affb5a4044142060c",
+  "build_info": "/Users/liuhui/Documents/code/git-intent-spike/output/playwright/local-navigation/pre-790d19f: go1.27.4\n\tpath\tgithub.com/liuhui-code/git-intent-spike/cmd/git-intent\n\tmod\tgithub.com/liuhui-code/git-intent-spike\t(devel)\t\n\tdep\tgithub.com/google/jsonschema-go\tv0.4.3\th1:/DBOLZTfDow7pe2GmaJNhltueGTtDKICi8V8p+DQPd0=\n\tdep\tgithub.com/modelcontextprotocol/go-sdk\tv1.9.0\th1:XVjBrIMg82x7ff2bqwSPgRThLp4TC1lGTX74Ofaie1g=\n\tdep\tgithub.com/segmentio/asm\tv1.1.3\th1:WM03sfUOENvvKexOLp+pCqgb/WDjsi7EK8gIsICtzhc=\n\tdep\tgithub.com/segmentio/encoding\tv0.5.4\th1:OW1VRern8Nw6ITAtwSZ7Idrl3MXCFwXHPgqESYfvNt0=\n\tdep\tgithub.com/yosida95/uritemplate/v3\tv3.0.2\th1:Ed3Oyj9yrmi9087+NczuL5BwkIc4wvTb5zIM+UJPGz4=\n\tdep\tgolang.org/x/oauth2\tv0.35.0\th1:Mv2mzuHuZuY2+bkyWXIHMfhNdJAdwW3FuWeCPYN5GVQ=\n\tdep\tgolang.org/x/sync\tv0.20.0\th1:e0PTpb7pjO8GAtTs2dQ6jYa5BWYlMuX047Dco/pItO4=\n\tdep\tgolang.org/x/sys\tv0.41.0\th1:Ivj+2Cp/ylzLiEU89QhWblYnOE9zerudt9Ftecq2C6k=\n\tdep\tgolang.org/x/time\tv0.15.0\th1:bbrp8t3bGUeFOx08pvsMYRTCVSMk89u4tKbNOZbp88U=\n\tbuild\t-buildmode=exe\n\tbuild\t-compiler=gc\n\tbuild\tDefaultGODEBUG=cryptocustomrand=1,httpservecontentmaxranges=1,tlssecpmlkem=0,tracebacklabels=0,urlstrictcolons=0,x509sslcertoverrideplatform=0\n\tbuild\tCGO_ENABLED=1\n\tbuild\tCGO_CFLAGS=\n\tbuild\tCGO_CPPFLAGS=\n\tbuild\tCGO_CXXFLAGS=\n\tbuild\tCGO_LDFLAGS=\n\tbuild\tGOARCH=amd64\n\tbuild\tGOOS=darwin\n\tbuild\tGOAMD64=v1\n",
+  "fixture": "/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-local-navigation-54jXYK",
+  "commands": [
+    {
+      "args": [
+        "init",
+        "--initial-branch=main"
+      ],
+      "exit_code": 0
+    },
+    {
+      "args": [
+        "config",
+        "user.name",
+        "Navigation Fixture"
+      ],
+      "exit_code": 0
+    },
+    {
+      "args": [
+        "config",
+        "user.email",
+        "fixture@example.invalid"
+      ],
+      "exit_code": 0
+    },
+    {
+      "args": [
+        "add",
+        "--",
+        "."
+      ],
+      "exit_code": 0
+    },
+    {
+      "args": [
+        "commit",
+        "-m",
+        "local navigation base"
+      ],
+      "exit_code": 0
+    },
+    {
+      "args": [
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0
+    },
+    {
+      "args": [
+        "diff",
+        "--binary",
+        "HEAD",
+        "--"
+      ],
+      "exit_code": 0
+    },
+    {
+      "args": [
+        "show-ref"
+      ],
+      "exit_code": 0
+    },
+    {
+      "args": [
+        "diff",
+        "--binary",
+        "HEAD",
+        "--"
+      ],
+      "exit_code": 0
+    },
+    {
+      "args": [
+        "show-ref"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "cases": [
+    {
+      "name": "switch-during-initial-load",
+      "pass": true,
+      "state": {
+        "mcp": {
+          "status": "awaiting_user",
+          "message": "Waiting for the human in the temporary Git view; do not infer completion"
+        },
+        "browser": {
+          "probe": {
+            "beats": 56,
+            "events": [
+              {
+                "type": "pointerdown",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"b-other.ts\"]",
+                "time": 220
+              },
+              {
+                "type": "mousedown",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"b-other.ts\"]",
+                "time": 220
+              },
+              {
+                "type": "mouseup",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"b-other.ts\"]",
+                "time": 221.9000000357628
+              },
+              {
+                "type": "click",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"b-other.ts\"]",
+                "time": 221.9000000357628
+              }
+            ]
+          },
+          "loading": false,
+          "error": "",
+          "finished": false,
+          "title": "未暂存 · b-other.ts",
+          "request_id": 2,
+          "signal_aborted": null,
+          "render_id": null
+        },
+        "events": [
+          {
+            "kind": "response",
+            "status": 200,
+            "path": "a-large.ts"
+          },
+          {
+            "kind": "response",
+            "status": 200,
+            "path": "b-other.ts"
+          }
+        ]
+      }
+    }
+  ],
+  "fixture_head": "cc170a4d8d3a3e69c764c8c1fa68d71433cb2c7b",
+  "service_pid": 77690,
+  "git_delay_ms": 80,
+  "service_process": "77690 77601 /Users/liuhui/Documents/code/git-intent-spike/output/playwright/local-navigation/pre-790d19f",
+  "expected_page_sha256": "c352d145f53a9ed951c662eee12222d1a0a35713b296c87d4f1d333285da55db",
+  "chromium": "149.0.7827.55",
+  "read_only": true
+}

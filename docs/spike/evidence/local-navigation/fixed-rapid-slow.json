@@ -1,0 +1,1012 @@
+{
+  "time": "2026-12-17T02:13:43.658Z",
+  "platform": "darwin/x64",
+  "os_release": "25.6.0",
+  "binary": "/Users/liuhui/Documents/code/git-intent-spike/output/playwright/local-navigation/fixed",
+  "binary_sha256": "8667c856c0652b589d83940222563b2f71a7e4f6ebd2b250e0e3402c6487f67a",
+  "build_info": "/Users/liuhui/Documents/code/git-intent-spike/output/playwright/local-navigation/fixed: go1.27.4\n\tpath\tgithub.com/liuhui-code/git-intent-spike/cmd/git-intent\n\tmod\tgithub.com/liuhui-code/git-intent-spike\tv0.0.0-20261216114838-790d19f0c103+dirty\t\n\tdep\tgithub.com/google/jsonschema-go\tv0.4.3\th1:/DBOLZTfDow7pe2GmaJNhltueGTtDKICi8V8p+DQPd0=\n\tdep\tgithub.com/modelcontextprotocol/go-sdk\tv1.9.0\th1:XVjBrIMg82x7ff2bqwSPgRThLp4TC1lGTX74Ofaie1g=\n\tdep\tgithub.com/segmentio/asm\tv1.1.3\th1:WM03sfUOENvvKexOLp+pCqgb/WDjsi7EK8gIsICtzhc=\n\tdep\tgithub.com/segmentio/encoding\tv0.5.4\th1:OW1VRern8Nw6ITAtwSZ7Idrl3MXCFwXHPgqESYfvNt0=\n\tdep\tgithub.com/yosida95/uritemplate/v3\tv3.0.2\th1:Ed3Oyj9yrmi9087+NczuL5BwkIc4wvTb5zIM+UJPGz4=\n\tdep\tgolang.org/x/oauth2\tv0.35.0\th1:Mv2mzuHuZuY2+bkyWXIHMfhNdJAdwW3FuWeCPYN5GVQ=\n\tdep\tgolang.org/x/sync\tv0.20.0\th1:e0PTpb7pjO8GAtTs2dQ6jYa5BWYlMuX047Dco/pItO4=\n\tdep\tgolang.org/x/sys\tv0.41.0\th1:Ivj+2Cp/ylzLiEU89QhWblYnOE9zerudt9Ftecq2C6k=\n\tdep\tgolang.org/x/time\tv0.15.0\th1:bbrp8t3bGUeFOx08pvsMYRTCVSMk89u4tKbNOZbp88U=\n\tbuild\t-buildmode=exe\n\tbuild\t-compiler=gc\n\tbuild\tDefaultGODEBUG=cryptocustomrand=1,httpservecontentmaxranges=1,tlssecpmlkem=0,tracebacklabels=0,urlstrictcolons=0,x509sslcertoverrideplatform=0\n\tbuild\tCGO_ENABLED=1\n\tbuild\tCGO_CFLAGS=\n\tbuild\tCGO_CPPFLAGS=\n\tbuild\tCGO_CXXFLAGS=\n\tbuild\tCGO_LDFLAGS=\n\tbuild\tGOARCH=amd64\n\tbuild\tGOOS=darwin\n\tbuild\tGOAMD64=v1\n\tbuild\tvcs=git\n\tbuild\tvcs.revision=790d19f0c10348ab092d7bea56f79174480aa0ee\n\tbuild\tvcs.time=2026-12-16T11:48:38Z\n\tbuild\tvcs.modified=true\n",
+  "fixture": "/var/folders/6x/y713d9_n1gl90wk20zms7q5m0000gn/T/git-intent-local-navigation-I1FDeS",
+  "commands": [
+    {
+      "args": [
+        "init",
+        "--initial-branch=main"
+      ],
+      "exit_code": 0
+    },
+    {
+      "args": [
+        "config",
+        "user.name",
+        "Navigation Fixture"
+      ],
+      "exit_code": 0
+    },
+    {
+      "args": [
+        "config",
+        "user.email",
+        "fixture@example.invalid"
+      ],
+      "exit_code": 0
+    },
+    {
+      "args": [
+        "add",
+        "--",
+        "."
+      ],
+      "exit_code": 0
+    },
+    {
+      "args": [
+        "commit",
+        "-m",
+        "local navigation base"
+      ],
+      "exit_code": 0
+    },
+    {
+      "args": [
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0
+    },
+    {
+      "args": [
+        "diff",
+        "--binary",
+        "HEAD",
+        "--"
+      ],
+      "exit_code": 0
+    },
+    {
+      "args": [
+        "show-ref"
+      ],
+      "exit_code": 0
+    },
+    {
+      "args": [
+        "diff",
+        "--binary",
+        "HEAD",
+        "--"
+      ],
+      "exit_code": 0
+    },
+    {
+      "args": [
+        "show-ref"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "cases": [
+    {
+      "name": "rapid-switch",
+      "pass": true,
+      "state": {
+        "mcp": {
+          "status": "awaiting_user",
+          "message": "Waiting for the human in the temporary Git view; do not infer completion"
+        },
+        "browser": {
+          "probe": {
+            "beats": 123,
+            "events": [
+              {
+                "type": "pointerdown",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"c-third.ts\"]",
+                "time": 3229.2999999523163
+              },
+              {
+                "type": "mousedown",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"c-third.ts\"]",
+                "time": 3229.2999999523163
+              },
+              {
+                "type": "mouseup",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"c-third.ts\"]",
+                "time": 3230.399999976158
+              },
+              {
+                "type": "click",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"c-third.ts\"]",
+                "time": 3230.399999976158
+              },
+              {
+                "type": "pointerdown",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"a-large.ts\"]",
+                "time": 3246.5
+              },
+              {
+                "type": "mousedown",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"a-large.ts\"]",
+                "time": 3246.599999964237
+              },
+              {
+                "type": "mouseup",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"a-large.ts\"]",
+                "time": 3247.699999988079
+              },
+              {
+                "type": "click",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"a-large.ts\"]",
+                "time": 3247.699999988079
+              },
+              {
+                "type": "pointerdown",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"b-other.ts\"]",
+                "time": 3263.199999988079
+              },
+              {
+                "type": "mousedown",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"b-other.ts\"]",
+                "time": 3263.199999988079
+              },
+              {
+                "type": "mouseup",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"b-other.ts\"]",
+                "time": 3264.2999999523163
+              },
+              {
+                "type": "click",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"b-other.ts\"]",
+                "time": 3264.2999999523163
+              },
+              {
+                "type": "pointerdown",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"c-third.ts\"]",
+                "time": 3281
+              },
+              {
+                "type": "mousedown",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"c-third.ts\"]",
+                "time": 3281
+              },
+              {
+                "type": "mouseup",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"c-third.ts\"]",
+                "time": 3282.199999988079
+              },
+              {
+                "type": "click",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"c-third.ts\"]",
+                "time": 3282.199999988079
+              },
+              {
+                "type": "pointerdown",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"a-large.ts\"]",
+                "time": 3295.7999999523163
+              },
+              {
+                "type": "mousedown",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"a-large.ts\"]",
+                "time": 3295.7999999523163
+              },
+              {
+                "type": "mouseup",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"a-large.ts\"]",
+                "time": 3296.899999976158
+              },
+              {
+                "type": "click",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"a-large.ts\"]",
+                "time": 3296.899999976158
+              },
+              {
+                "type": "pointerdown",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"b-other.ts\"]",
+                "time": 3315.599999964237
+              },
+              {
+                "type": "mousedown",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"b-other.ts\"]",
+                "time": 3315.599999964237
+              },
+              {
+                "type": "mouseup",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"b-other.ts\"]",
+                "time": 3316.699999988079
+              },
+              {
+                "type": "click",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"b-other.ts\"]",
+                "time": 3316.7999999523163
+              },
+              {
+                "type": "pointerdown",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"c-third.ts\"]",
+                "time": 3331.2999999523163
+              },
+              {
+                "type": "mousedown",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"c-third.ts\"]",
+                "time": 3331.2999999523163
+              },
+              {
+                "type": "mouseup",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"c-third.ts\"]",
+                "time": 3332.699999988079
+              },
+              {
+                "type": "click",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"c-third.ts\"]",
+                "time": 3332.699999988079
+              },
+              {
+                "type": "pointerdown",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"a-large.ts\"]",
+                "time": 3348.099999964237
+              },
+              {
+                "type": "mousedown",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"a-large.ts\"]",
+                "time": 3348.099999964237
+              },
+              {
+                "type": "mouseup",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"a-large.ts\"]",
+                "time": 3349.2999999523163
+              },
+              {
+                "type": "click",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"a-large.ts\"]",
+                "time": 3349.2999999523163
+              },
+              {
+                "type": "pointerdown",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"b-other.ts\"]",
+                "time": 3363.7999999523163
+              },
+              {
+                "type": "mousedown",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"b-other.ts\"]",
+                "time": 3363.7999999523163
+              },
+              {
+                "type": "mouseup",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"b-other.ts\"]",
+                "time": 3365
+              },
+              {
+                "type": "click",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"b-other.ts\"]",
+                "time": 3365
+              },
+              {
+                "type": "pointerdown",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"c-third.ts\"]",
+                "time": 3381.199999988079
+              },
+              {
+                "type": "mousedown",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"c-third.ts\"]",
+                "time": 3381.199999988079
+              },
+              {
+                "type": "mouseup",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"c-third.ts\"]",
+                "time": 3382.5
+              },
+              {
+                "type": "click",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"c-third.ts\"]",
+                "time": 3382.5
+              },
+              {
+                "type": "pointerdown",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"a-large.ts\"]",
+                "time": 3397.699999988079
+              },
+              {
+                "type": "mousedown",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"a-large.ts\"]",
+                "time": 3397.699999988079
+              },
+              {
+                "type": "mouseup",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"a-large.ts\"]",
+                "time": 3398.899999976158
+              },
+              {
+                "type": "click",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"a-large.ts\"]",
+                "time": 3398.899999976158
+              },
+              {
+                "type": "pointerdown",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"b-other.ts\"]",
+                "time": 3413.399999976158
+              },
+              {
+                "type": "mousedown",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"b-other.ts\"]",
+                "time": 3413.5
+              },
+              {
+                "type": "mouseup",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"b-other.ts\"]",
+                "time": 3414.399999976158
+              },
+              {
+                "type": "click",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"b-other.ts\"]",
+                "time": 3414.5
+              },
+              {
+                "type": "pointerdown",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"c-third.ts\"]",
+                "time": 3429.099999964237
+              },
+              {
+                "type": "mousedown",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"c-third.ts\"]",
+                "time": 3429.099999964237
+              },
+              {
+                "type": "mouseup",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"c-third.ts\"]",
+                "time": 3430.199999988079
+              },
+              {
+                "type": "click",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"c-third.ts\"]",
+                "time": 3430.2999999523163
+              },
+              {
+                "type": "pointerdown",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"a-large.ts\"]",
+                "time": 3445.899999976158
+              },
+              {
+                "type": "mousedown",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"a-large.ts\"]",
+                "time": 3445.899999976158
+              },
+              {
+                "type": "mouseup",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"a-large.ts\"]",
+                "time": 3447
+              },
+              {
+                "type": "click",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"a-large.ts\"]",
+                "time": 3447
+              },
+              {
+                "type": "pointerdown",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"b-other.ts\"]",
+                "time": 3464.2999999523163
+              },
+              {
+                "type": "mousedown",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"b-other.ts\"]",
+                "time": 3464.2999999523163
+              },
+              {
+                "type": "mouseup",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"b-other.ts\"]",
+                "time": 3465.599999964237
+              },
+              {
+                "type": "click",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"b-other.ts\"]",
+                "time": 3465.599999964237
+              },
+              {
+                "type": "pointerdown",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"c-third.ts\"]",
+                "time": 3481
+              },
+              {
+                "type": "mousedown",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"c-third.ts\"]",
+                "time": 3481
+              },
+              {
+                "type": "mouseup",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"c-third.ts\"]",
+                "time": 3482.199999988079
+              },
+              {
+                "type": "click",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"c-third.ts\"]",
+                "time": 3482.199999988079
+              },
+              {
+                "type": "pointerdown",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"a-large.ts\"]",
+                "time": 3496
+              },
+              {
+                "type": "mousedown",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"a-large.ts\"]",
+                "time": 3496
+              },
+              {
+                "type": "mouseup",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"a-large.ts\"]",
+                "time": 3497
+              },
+              {
+                "type": "click",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"a-large.ts\"]",
+                "time": 3497
+              },
+              {
+                "type": "pointerdown",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"b-other.ts\"]",
+                "time": 3513
+              },
+              {
+                "type": "mousedown",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"b-other.ts\"]",
+                "time": 3513.099999964237
+              },
+              {
+                "type": "mouseup",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"b-other.ts\"]",
+                "time": 3514.199999988079
+              },
+              {
+                "type": "click",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"b-other.ts\"]",
+                "time": 3514.199999988079
+              },
+              {
+                "type": "pointerdown",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"c-third.ts\"]",
+                "time": 3531
+              },
+              {
+                "type": "mousedown",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"c-third.ts\"]",
+                "time": 3531
+              },
+              {
+                "type": "mouseup",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"c-third.ts\"]",
+                "time": 3532.199999988079
+              },
+              {
+                "type": "click",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"c-third.ts\"]",
+                "time": 3532.199999988079
+              },
+              {
+                "type": "pointerdown",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"a-large.ts\"]",
+                "time": 3546.899999976158
+              },
+              {
+                "type": "mousedown",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"a-large.ts\"]",
+                "time": 3546.899999976158
+              },
+              {
+                "type": "mouseup",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"a-large.ts\"]",
+                "time": 3547.899999976158
+              },
+              {
+                "type": "click",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"a-large.ts\"]",
+                "time": 3547.899999976158
+              },
+              {
+                "type": "pointerdown",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"b-other.ts\"]",
+                "time": 3564.399999976158
+              },
+              {
+                "type": "mousedown",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"b-other.ts\"]",
+                "time": 3564.399999976158
+              },
+              {
+                "type": "mouseup",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"b-other.ts\"]",
+                "time": 3565.5
+              },
+              {
+                "type": "click",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"b-other.ts\"]",
+                "time": 3565.599999964237
+              },
+              {
+                "type": "pointerdown",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"c-third.ts\"]",
+                "time": 3581
+              },
+              {
+                "type": "mousedown",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"c-third.ts\"]",
+                "time": 3581
+              },
+              {
+                "type": "mouseup",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"c-third.ts\"]",
+                "time": 3581.899999976158
+              },
+              {
+                "type": "click",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"c-third.ts\"]",
+                "time": 3582
+              },
+              {
+                "type": "pointerdown",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"a-large.ts\"]",
+                "time": 3597.699999988079
+              },
+              {
+                "type": "mousedown",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"a-large.ts\"]",
+                "time": 3597.699999988079
+              },
+              {
+                "type": "mouseup",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"a-large.ts\"]",
+                "time": 3598.699999988079
+              },
+              {
+                "type": "click",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"a-large.ts\"]",
+                "time": 3598.699999988079
+              },
+              {
+                "type": "pointerdown",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"b-other.ts\"]",
+                "time": 3613
+              },
+              {
+                "type": "mousedown",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"b-other.ts\"]",
+                "time": 3613
+              },
+              {
+                "type": "mouseup",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"b-other.ts\"]",
+                "time": 3614.199999988079
+              },
+              {
+                "type": "click",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"b-other.ts\"]",
+                "time": 3614.199999988079
+              },
+              {
+                "type": "pointerdown",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"c-third.ts\"]",
+                "time": 3629.5
+              },
+              {
+                "type": "mousedown",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"c-third.ts\"]",
+                "time": 3629.5
+              },
+              {
+                "type": "mouseup",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"c-third.ts\"]",
+                "time": 3630.7999999523163
+              },
+              {
+                "type": "click",
+                "trusted": true,
+                "identity": "[\"unstaged\",\"c-third.ts\"]",
+                "time": 3630.7999999523163
+              }
+            ]
+          },
+          "loading": false,
+          "error": "",
+          "finished": false,
+          "title": "未暂存 · c-third.ts",
+          "request_id": 42,
+          "signal_aborted": false,
+          "render_id": 44
+        },
+        "events": [
+          {
+            "kind": "response",
+            "status": 200,
+            "path": "a-large.ts"
+          },
+          {
+            "kind": "failed",
+            "route": "browse",
+            "failure": {
+              "errorText": "net::ERR_ABORTED"
+            }
+          },
+          {
+            "kind": "failed",
+            "route": "browse",
+            "failure": {
+              "errorText": "net::ERR_ABORTED"
+            }
+          },
+          {
+            "kind": "failed",
+            "route": "browse",
+            "failure": {
+              "errorText": "net::ERR_ABORTED"
+            }
+          },
+          {
+            "kind": "failed",
+            "route": "browse",
+            "failure": {
+              "errorText": "net::ERR_ABORTED"
+            }
+          },
+          {
+            "kind": "failed",
+            "route": "browse",
+            "failure": {
+              "errorText": "net::ERR_ABORTED"
+            }
+          },
+          {
+            "kind": "failed",
+            "route": "browse",
+            "failure": {
+              "errorText": "net::ERR_ABORTED"
+            }
+          },
+          {
+            "kind": "failed",
+            "route": "browse",
+            "failure": {
+              "errorText": "net::ERR_ABORTED"
+            }
+          },
+          {
+            "kind": "failed",
+            "route": "browse",
+            "failure": {
+              "errorText": "net::ERR_ABORTED"
+            }
+          },
+          {
+            "kind": "failed",
+            "route": "browse",
+            "failure": {
+              "errorText": "net::ERR_ABORTED"
+            }
+          },
+          {
+            "kind": "failed",
+            "route": "browse",
+            "failure": {
+              "errorText": "net::ERR_ABORTED"
+            }
+          },
+          {
+            "kind": "failed",
+            "route": "browse",
+            "failure": {
+              "errorText": "net::ERR_ABORTED"
+            }
+          },
+          {
+            "kind": "failed",
+            "route": "browse",
+            "failure": {
+              "errorText": "net::ERR_ABORTED"
+            }
+          },
+          {
+            "kind": "failed",
+            "route": "browse",
+            "failure": {
+              "errorText": "net::ERR_ABORTED"
+            }
+          },
+          {
+            "kind": "failed",
+            "route": "browse",
+            "failure": {
+              "errorText": "net::ERR_ABORTED"
+            }
+          },
+          {
+            "kind": "failed",
+            "route": "browse",
+            "failure": {
+              "errorText": "net::ERR_ABORTED"
+            }
+          },
+          {
+            "kind": "failed",
+            "route": "browse",
+            "failure": {
+              "errorText": "net::ERR_ABORTED"
+            }
+          },
+          {
+            "kind": "failed",
+            "route": "browse",
+            "failure": {
+              "errorText": "net::ERR_ABORTED"
+            }
+          },
+          {
+            "kind": "failed",
+            "route": "browse",
+            "failure": {
+              "errorText": "net::ERR_ABORTED"
+            }
+          },
+          {
+            "kind": "failed",
+            "route": "browse",
+            "failure": {
+              "errorText": "net::ERR_ABORTED"
+            }
+          },
+          {
+            "kind": "failed",
+            "route": "browse",
+            "failure": {
+              "errorText": "net::ERR_ABORTED"
+            }
+          },
+          {
+            "kind": "failed",
+            "route": "browse",
+            "failure": {
+              "errorText": "net::ERR_ABORTED"
+            }
+          },
+          {
+            "kind": "failed",
+            "route": "browse",
+            "failure": {
+              "errorText": "net::ERR_ABORTED"
+            }
+          },
+          {
+            "kind": "failed",
+            "route": "browse",
+            "failure": {
+              "errorText": "net::ERR_ABORTED"
+            }
+          },
+          {
+            "kind": "failed",
+            "route": "browse",
+            "failure": {
+              "errorText": "net::ERR_ABORTED"
+            }
+          },
+          {
+            "kind": "failed",
+            "route": "browse",
+            "failure": {
+              "errorText": "net::ERR_ABORTED"
+            }
+          },
+          {
+            "kind": "failed",
+            "route": "browse",
+            "failure": {
+              "errorText": "net::ERR_ABORTED"
+            }
+          },
+          {
+            "kind": "failed",
+            "route": "browse",
+            "failure": {
+              "errorText": "net::ERR_ABORTED"
+            }
+          },
+          {
+            "kind": "failed",
+            "route": "browse",
+            "failure": {
+              "errorText": "net::ERR_ABORTED"
+            }
+          },
+          {
+            "kind": "failed",
+            "route": "browse",
+            "failure": {
+              "errorText": "net::ERR_ABORTED"
+            }
+          },
+          {
+            "kind": "failed",
+            "route": "browse",
+            "failure": {
+              "errorText": "net::ERR_ABORTED"
+            }
+          },
+          {
+            "kind": "failed",
+            "route": "browse",
+            "failure": {
+              "errorText": "net::ERR_ABORTED"
+            }
+          },
+          {
+            "kind": "failed",
+            "route": "browse",
+            "failure": {
+              "errorText": "net::ERR_ABORTED"
+            }
+          },
+          {
+            "kind": "failed",
+            "route": "browse",
+            "failure": {
+              "errorText": "net::ERR_ABORTED"
+            }
+          },
+          {
+            "kind": "failed",
+            "route": "browse",
+            "failure": {
+              "errorText": "net::ERR_ABORTED"
+            }
+          },
+          {
+            "kind": "failed",
+            "route": "browse",
+            "failure": {
+              "errorText": "net::ERR_ABORTED"
+            }
+          },
+          {
+            "kind": "failed",
+            "route": "browse",
+            "failure": {
+              "errorText": "net::ERR_ABORTED"
+            }
+          },
+          {
+            "kind": "failed",
+            "route": "browse",
+            "failure": {
+              "errorText": "net::ERR_ABORTED"
+            }
+          },
+          {
+            "kind": "failed",
+            "route": "browse",
+            "failure": {
+              "errorText": "net::ERR_ABORTED"
+            }
+          },
+          {
+            "kind": "failed",
+            "route": "browse",
+            "failure": {
+              "errorText": "net::ERR_ABORTED"
+            }
+          },
+          {
+            "kind": "failed",
+            "route": "browse",
+            "failure": {
+              "errorText": "net::ERR_ABORTED"
+            }
+          },
+          {
+            "kind": "response",
+            "status": 200,
+            "path": "c-third.ts"
+          }
+        ]
+      }
+    }
+  ],
+  "fixture_head": "f7a15c059bb32bd099375cac203d85bb6177d473",
+  "service_pid": 81932,
+  "git_delay_ms": 80,
+  "service_process": "81932 81897 /Users/liuhui/Documents/code/git-intent-spike/output/playwright/local-navigation/fixed",
+  "expected_page_sha256": "d3c7ca2aa08ee0f3b7eeac4563064bbc927d68f2d82be242e935bcf0fdeb8abe",
+  "chromium": "149.0.7827.55",
+  "read_only": true
+}

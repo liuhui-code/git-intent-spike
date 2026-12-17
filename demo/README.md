@@ -35,3 +35,10 @@ node demo/panel-performance.mjs --cli bin/git-intent --evidence output/playwrigh
 ```
 
 默认 18,000 行、3 处稀疏变化、3 次导航；通过 `demo/node_modules` 中锁定的 Playwright 运行。Windows 没有 `ps` 时后端读数为空，应另用系统工具采集；跨平台构建不能替代当地性能测量。冲突演示另覆盖断连时合并草稿保留及显式恢复保存。[AC-28 证据](../docs/spike/evidence/panel-performance/README.md)。
+
+`local-navigation.mjs` 专门检查未提交改动切文件：真实 mouse.move/down/up（事件 isTrusted），默认 30 次依次切换、30 次快速切换、旧响应延迟、最新请求加载状态、旧展开取消和活动续期。通过 `--source` 提供被测二进制对应源码，返回页面的完整组装 SHA 不符会立即失败；同时记录服务 PID/进程路径、二进制 SHA 和 Go build info。`--git-delay-ms 80` 仅在独立 MCP 子进程为真实 Git 读取增加延迟（POSIX fixture，不支持 Windows），`--only` 可限定一个场景。[AC-29 对照证据](../docs/spike/evidence/local-navigation/README.md)。
+
+```sh
+node demo/local-navigation.mjs --cli bin/git-intent --source . --evidence output/playwright/local-switch --headed yes
+node demo/local-navigation.mjs --cli bin/git-intent --source . --evidence output/playwright/local-switch-slow --git-delay-ms 80 --only rapid-switch --cycles 40 --headed yes
+```

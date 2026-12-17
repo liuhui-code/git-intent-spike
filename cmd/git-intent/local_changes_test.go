@@ -3,12 +3,55 @@ package main
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"os"
 	"path/filepath"
 	"reflect"
 	"strings"
 	"testing"
+	"time"
 )
+
+func TestCanceledLocalBrowseKeepsSessionUsable(t *testing.T) {
+	for _, deadline := range []bool{false, true} {
+		t.Run(map[bool]string{false: "cancelled", true: "deadline"}[deadline], func(t *testing.T) {
+			root := repoFixture(t)
+			write(t, filepath.Join(root, "message.txt"), "first\n")
+			_, s := openLocal(t, root, "")
+			q := localQuery(s, s.history.local.changes[0])
+			ctx, cancel := context.WithCancel(context.Background())
+			want := context.Canceled
+			if deadline {
+				cancel()
+				ctx, cancel = context.WithDeadline(context.Background(), time.Now().Add(-time.Second))
+				want = context.DeadlineExceeded
+			} else {
+				cancel()
+			}
+			defer cancel()
+			if _, err := s.localDetail(ctx, q); !errors.Is(err, want) {
+				t.Fatalf("interrupted read: %v, want %v", err, want)
+			}
+			result, err := s.manager.result(context.Background(), s.result.SessionID, 0)
+			if err != nil || result.Status != "awaiting_user" || result.ContentCurrent {
+				t.Fatalf("cancelled read ended session: %+v %v", result, err)
+			}
+			data, err := s.localDetail(context.Background(), q)
+			if err != nil || data.NewContent != "first\n" {
+				t.Fatal("fresh read cannot continue", data.NewContent, err)
+			}
+			// Cancellation must not mask a real external edit on the next read.
+			write(t, filepath.Join(root, "message.txt"), "other\n")
+			if _, err = s.localDetail(context.Background(), q); err == nil {
+				t.Fatal("external edit accepted")
+			}
+			result, _ = s.manager.result(context.Background(), s.result.SessionID, 0)
+			if result.Status != "stale" {
+				t.Fatal(result.Status)
+			}
+		})
+	}
+}
 
 func openLocal(t *testing.T, root, path string) (*visualManager, *visualSession) {
 	t.Helper()

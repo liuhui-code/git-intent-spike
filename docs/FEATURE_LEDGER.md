@@ -139,3 +139,9 @@ ADR-0008 收缩 UI-001 工作台形态。FL-016 / AC-20 是当时版本的历史
 | ID | 功能与边界 | 状态 | 验收 | 证据 |
 | --- | --- | --- | --- | --- |
 | FL-024 | 折叠相同行按需生成、分批展开与过时导航取消；首次详情一次读取；活动续期、空闲到期；断连/超时提示与本页草稿保留；只读内容身份与保存前核验保持 | verified（macOS fixture/Chromium 性能与 16 分钟持续交互）；Windows 仅交叉构建 | AC-28 | [测量与现场证据](spike/evidence/panel-performance/README.md) |
+
+## 未提交面板切文件回归（2026-12-17）
+
+| ID | 功能与边界 | 状态 | 验收 | 证据 |
+| --- | --- | --- | --- | --- |
+| FL-025 | 导航取消/超时只终止当次读取，保留会话供后续完整核验；真实内容变化/读取失败仍 stale/unknown；立即停止旧渲染，最新请求持有加载状态 | verified（macOS 独立 MCP/headed Chromium 真实鼠标）；Windows 仅交叉构建 | AC-29 | [前版/790d19f/修复版对照](spike/evidence/local-navigation/README.md)；AC-28 的历史长跑未覆盖本地在途取消，本项补齐 |

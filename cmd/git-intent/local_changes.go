@@ -270,8 +270,16 @@ func localPatch(ctx context.Context, old, new string, oldExists, newExists bool,
 	return strings.Join(lines, "\n"), nil
 }
 func (s *visualSession) checkLocal(ctx context.Context) error {
+	if err := ctx.Err(); err != nil {
+		return err
+	}
 	local := s.history.local
 	current, err := captureLocal(ctx, s.snapshot.Worktree, local.path)
+	// Navigating away cancels a read, not the session's content identity.
+	// An interrupted Git command cannot establish stale/unknown repository state.
+	if cancelled := ctx.Err(); cancelled != nil {
+		return cancelled
+	}
 	if err == nil && current.id == local.id {
 		return nil
 	}

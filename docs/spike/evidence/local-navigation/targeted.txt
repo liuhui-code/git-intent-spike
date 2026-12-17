@@ -1,0 +1,24 @@
+=== RUN   TestCanceledLocalBrowseKeepsSessionUsable
+=== RUN   TestCanceledLocalBrowseKeepsSessionUsable/cancelled
+=== RUN   TestCanceledLocalBrowseKeepsSessionUsable/deadline
+--- PASS: TestCanceledLocalBrowseKeepsSessionUsable (1.38s)
+    --- PASS: TestCanceledLocalBrowseKeepsSessionUsable/cancelled (0.68s)
+    --- PASS: TestCanceledLocalBrowseKeepsSessionUsable/deadline (0.70s)
+=== RUN   TestLocalChangesDetectExternalStateAndRecheckResult
+=== RUN   TestLocalChangesDetectExternalStateAndRecheckResult/working
+=== RUN   TestLocalChangesDetectExternalStateAndRecheckResult/index
+=== RUN   TestLocalChangesDetectExternalStateAndRecheckResult/head
+=== RUN   TestLocalChangesDetectExternalStateAndRecheckResult/untracked
+=== RUN   TestLocalChangesDetectExternalStateAndRecheckResult/after_return
+=== RUN   TestLocalChangesDetectExternalStateAndRecheckResult/unknown
+--- PASS: TestLocalChangesDetectExternalStateAndRecheckResult (3.64s)
+    --- PASS: TestLocalChangesDetectExternalStateAndRecheckResult/working (0.45s)
+    --- PASS: TestLocalChangesDetectExternalStateAndRecheckResult/index (0.47s)
+    --- PASS: TestLocalChangesDetectExternalStateAndRecheckResult/head (0.49s)
+    --- PASS: TestLocalChangesDetectExternalStateAndRecheckResult/untracked (0.44s)
+    --- PASS: TestLocalChangesDetectExternalStateAndRecheckResult/after_return (0.77s)
+    --- PASS: TestLocalChangesDetectExternalStateAndRecheckResult/unknown (0.69s)
+=== RUN   TestPanelActivityRenewsIdleLeaseButStatusDoesNot
+--- PASS: TestPanelActivityRenewsIdleLeaseButStatusDoesNot (0.22s)
+PASS
+ok  	github.com/liuhui-code/git-intent-spike/cmd/git-intent	6.547s
